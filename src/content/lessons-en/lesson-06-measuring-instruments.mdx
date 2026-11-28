@@ -1,0 +1,95 @@
+---
+title: "Analog Electrical Measuring Instruments"
+unit: "Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments"
+lesson: 6
+duration: "55 min"
+prerequisites: ["Magnetic Torque", "Resistors Combination", "Ohm's Law"]
+tags: ["galvanometer", "ammeter", "voltmeter", "ohmmeter", "shunt", "multiplier"]
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Analog Electrical Measuring Instruments
+
+## 1. Moving-Coil (Sensitive) Galvanometer
+- **Purpose:** Detects very weak direct currents, measures their intensity, and determines their direction.
+- **Working Principle:** Magnetic torque acting on a current-carrying coil in a magnetic field.
+- **Concave Poles & Iron Core:** Make flux lines radial so the coil plane remains parallel to the field ($\tau = BIAN$).
+- **Sensitivity:** Pointer deflection per unit current ($\text{Sensitivity} = \frac{\theta}{I}$).
+
+## 2. DC Ammeter
+A galvanometer is converted into an ammeter by connecting a very small **shunt resistor ($R_s$)** in **parallel**:
+$$R_s = \frac{I_g R_g}{I - I_g}$$
+- **Ammeter Sensitivity:** $\frac{I_g}{I} = \frac{R_s}{R_s + R_g}$ (decreases as range increases).
+- Connected in **series** in the circuit.
+
+<InteractiveFormula
+  lang="en"
+  formula="R_s = (I_g * R_g) / (I - I_g)"
+  variables={{
+    I_g: { label: "Galvanometer Current (Ig)", unit: "A", default: "0.01" },
+    R_g: { label: "Galvanometer Resistance (Rg)", unit: "Ω", default: "50" },
+    I: { label: "Target Max Current (I)", unit: "A", default: "1" }
+  }}
+/>
+
+## 3. DC Voltmeter
+A galvanometer is converted into a voltmeter by connecting a very large **multiplier resistor ($R_m$)** in **series**:
+$$R_m = \frac{V - V_g}{I_g} = \frac{V - I_g R_g}{I_g}$$
+- Connected in **parallel** in the circuit to avoid drawing significant current.
+
+<InteractiveFormula
+  lang="en"
+  formula="R_m = (V - I_g * R_g) / I_g"
+  variables={{
+    V: { label: "Target Max Voltage (V)", unit: "V", default: "10" },
+    I_g: { label: "Galvanometer Current (Ig)", unit: "A", default: "0.01" },
+    R_g: { label: "Galvanometer Resistance (Rg)", unit: "Ω", default: "50" }
+  }}
+/>
+
+## 4. Ohmmeter
+- **Purpose:** Directly measures an unknown resistance ($R_x$).
+- **Working Principle:** Ohm's law for a closed circuit ($I = \frac{V_B}{R_{total} + R_x}$); current is inversely proportional to total circuit resistance.
+- When probes touch ($R_x = 0$): pointer reaches full-scale current ($I_g = \frac{V_B}{R_{total}}$).
+- When $R_x$ is connected: current drops to $I = \frac{V_B}{R_{total} + R_x}$.
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Analog Measuring Instruments"
+  formulas={[
+    { name: "Shunt Resistor (Ammeter)", latex: "R_s = \\frac{I_g R_g}{I - I_g}", note: "Connected in parallel" },
+    { name: "Multiplier Resistor (Voltmeter)", latex: "R_m = \\frac{V - I_g R_g}{I_g}", note: "Connected in series" },
+    { name: "Galvanometer Sensitivity", latex: "\\text{Sensitivity} = \\frac{\\theta}{I}", note: "deg / μA" },
+    { name: "Ohmmeter Calibration", latex: "\\frac{I}{I_g} = \\frac{R_{total}}{R_{total} + R_x}", note: "Non-uniform scale" }
+  ]}
+  concepts={[
+    { term: "Shunt Resistor (Rs)", definition: "Small parallel resistor that bypasses most current to extend the ammeter range" },
+    { term: "Multiplier Resistor (Rm)", definition: "Large series resistor that protects the coil and extends the voltmeter range" },
+    { term: "Standard Resistors", definition: "Fixed and variable resistors in an ohmmeter used to calibrate zero-ohm full-scale current" }
+  ]}
+  keyPoints={[
+    "The galvanometer has zero at the center to indicate current direction and cannot measure AC",
+    "Smaller Rs increases the ammeter range and measurement accuracy",
+    "Larger Rm increases the voltmeter range and measurement accuracy",
+    "The ohmmeter scale is non-uniform because current is inversely proportional to (Rtotal + Rx), not Rx alone"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Analog Measuring Instruments"
+  totalMinutes={16}
+  sections={[
+    { title: "Moving-Coil Galvanometer", duration: "4 min", content: "Structure, working principle, concave poles, and spiral springs.", visualCue: "Galvanometer diagram" },
+    { title: "Ammeter & Voltmeter", duration: "6 min", content: "Deriving Rs and Rm and testing values with InteractiveFormula.", visualCue: "Compute Rs and Rm live" },
+    { title: "Ohmmeter Calibration", duration: "4 min", content: "Calibration steps and why the ohmmeter scale is reversed and non-uniform.", visualCue: "Ohmmeter scale diagram" },
+    { title: "Summary", duration: "2 min", content: "Compare all four instruments and key exam points.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

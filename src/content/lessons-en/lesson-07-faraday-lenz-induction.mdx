@@ -1,0 +1,96 @@
+---
+title: "Faraday's Law, Lenz's Rule & Moving Wire"
+unit: "Chapter 3: Electromagnetic Induction"
+lesson: 7
+duration: "50 min"
+prerequisites: ["Magnetic Flux", "Magnetic Field"]
+tags: ["induction", "faraday", "lenz", "moving-wire", "fleming-right-hand"]
+simulationUrl: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Electromagnetic Induction & Faraday's Law
+
+## 1. Faraday's Experiment & Electromagnetic Induction
+**Electromagnetic Induction:** The generation of an induced electromotive force ($emf$) and induced current in a conductor due to a change in the magnetic flux cutting it.
+
+## 2. Faraday's Law & Lenz's Rule
+The induced EMF is directly proportional to the time rate of change of magnetic flux and the number of turns ($N$):
+$$emf = -N \frac{\Delta \phi_m}{\Delta t}$$
+- **Lenz's Rule (Negative Sign):** The direction of the induced current is such that it **opposes the change in magnetic flux** that produces it.
+  - Approaching a magnet to a coil → creates a **like pole** (repulsion).
+  - Moving a magnet away from a coil → creates an **opposite pole** (attraction).
+
+<InteractiveFormula
+  lang="en"
+  formula="emf = N * dPhi / dt"
+  variables={{
+    N: { label: "Number of Turns (N)", unit: "turns", default: "200" },
+    dPhi: { label: "Flux Change (Δφm)", unit: "Wb", default: "0.02" },
+    dt: { label: "Time Interval (Δt)", unit: "s", default: "0.5" }
+  }}
+/>
+
+## 3. Induced EMF in a Straight Moving Wire
+When a straight wire of length $\ell$ moves with velocity $v$ across a magnetic field $B$ at angle $\theta$:
+$$emf = B \ell v \sin\theta$$
+- **Direction:** **Fleming's Right-Hand Rule** (Thumb = Motion, First finger = Field, Second finger = Induced Current).
+
+<InteractiveFormula
+  lang="en"
+  formula="emf = B * l * v * sin(theta)"
+  variables={{
+    B: { label: "Flux Density (B)", unit: "T", default: "0.5" },
+    l: { label: "Wire Length (ℓ)", unit: "m", default: "0.4" },
+    v: { label: "Velocity (v)", unit: "m/s", default: "5" },
+    theta: { label: "Angle (θ)", unit: "°", default: "90" }
+  }}
+/>
+
+## 4. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html"
+  title="Faraday's Law Simulation (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Faraday's Law & Lenz's Rule"
+  formulas={[
+    { name: "Faraday's Law", latex: "emf = -N \\frac{\\Delta \\phi_m}{\\Delta t}", note: "Negative sign = Lenz's rule" },
+    { name: "Induced Charge", latex: "Q = \\frac{N \\Delta \\phi_m}{R}", note: "Independent of Δt" },
+    { name: "Moving Straight Wire", latex: "emf = B \\ell v \\sin\\theta", note: "Fleming's Right-Hand Rule" }
+  ]}
+  concepts={[
+    { term: "Electromagnetic Induction", definition: "Generating induced EMF and current from a changing magnetic flux" },
+    { term: "Lenz's Rule", definition: "Induced current opposes the flux change causing it (conservation of energy)" },
+    { term: "Fleming's Right-Hand Rule", definition: "Determines induced current direction in a straight wire moving in a magnetic field" }
+  ]}
+  keyPoints={[
+    "Rotating a coil 90° from perpendicular gives Δφm = BA; rotating 180° gives Δφm = 2BA",
+    "Inside a moving wire acting as a source, current flows from lower to higher potential",
+    "Lenz's rule is a direct manifestation of the law of conservation of energy",
+    "Induced current drops to zero whenever the magnetic flux stops changing (Δφm = 0)"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Faraday's Law & Lenz's Rule"
+  totalMinutes={14}
+  sections={[
+    { title: "Faraday's Experiment", duration: "3 min", content: "Moving a magnet in/out of a coil and ways to change magnetic flux.", visualCue: "PhET Faraday's Law simulation" },
+    { title: "Faraday's Law & Lenz's Rule", duration: "5 min", content: "Formula, negative sign, and determining induced poles.", visualCue: "InteractiveFormula for emf" },
+    { title: "Moving Straight Wire", duration: "4 min", content: "Deriving emf = Bℓv sinθ and Fleming's Right-Hand Rule.", visualCue: "InteractiveFormula for moving wire" },
+    { title: "Summary", duration: "2 min", content: "Review formulas and Δφm cases.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

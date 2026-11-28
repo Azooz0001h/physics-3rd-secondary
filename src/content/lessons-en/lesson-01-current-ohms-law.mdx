@@ -1,0 +1,106 @@
+---
+title: "Basic Concepts of Electric Current & Ohm's Law"
+unit: "Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws"
+lesson: 1
+duration: "45 min"
+prerequisites: ["Electric Charge", "Work & Energy", "Ratios"]
+tags: ["current", "potential", "ohms-law", "resistivity", "conductivity"]
+simulationUrl: "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Basic Concepts of Electric Current & Ohm's Law
+
+## 1. Electric Current & Current Intensity
+**Electric Current:** A flow of electric charges through a conductor.
+- **Conventional Direction:** From the positive pole to the negative pole outside the source.
+- **Actual (Electronic) Direction:** Flow of free electrons from the negative pole to the positive pole.
+
+**Electric Current Intensity ($I$):** The quantity of electric charge passing through a given cross-section of a conductor in one second:
+$$I = \frac{Q}{t}$$
+where $Q = n \cdot e$ ($e = 1.6 \times 10^{-19}\text{ C}$), measured in **Amperes (A) = C/s**.
+
+<InteractiveFormula
+  lang="en"
+  formula="I = Q / t"
+  variables={{
+    Q: { label: "Electric Charge (Q)", unit: "C", default: "10" },
+    t: { label: "Time (t)", unit: "s", default: "2" }
+  }}
+/>
+
+## 2. Electric Potential Difference
+**Potential Difference ($V$):** The work done to transfer a unit charge (1 C) between two points:
+$$V = \frac{W}{Q}$$
+Unit: **Volt (V) = J/C**.
+
+## 3. Ohm's Law
+The current intensity passing through a conductor is directly proportional to the potential difference across its ends at **constant temperature**:
+$$V = I R$$
+where $R$ is the **electric resistance**, measured in **Ohms ($\Omega$)**.
+
+## 4. Factors Affecting Electric Resistance
+The resistance of a conductor depends on its length ($L$), cross-sectional area ($A$), material type, and temperature:
+$$R = \rho_e \frac{L}{A}$$
+- **Resistivity ($\rho_e$):** The resistance of a conductor of unit length (1 m) and unit cross-sectional area (1 m²) at a given temperature, measured in ($\Omega\cdot\text{m}$).
+- **Electrical Conductivity ($\sigma$):** The reciprocal of resistivity ($\sigma = \frac{1}{\rho_e}$), measured in ($\Omega^{-1}\cdot\text{m}^{-1}$), a characteristic property of the material.
+
+<InteractiveFormula
+  lang="en"
+  formula="R = rho_e * L / A"
+  variables={{
+    rho_e: { label: "Resistivity (ρe)", unit: "Ω·m", default: "1.68e-8" },
+    L: { label: "Length (L)", unit: "m", default: "2" },
+    A: { label: "Area (A)", unit: "m²", default: "1e-6" }
+  }}
+/>
+
+## 5. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html"
+  title="Ohm's Law Simulation (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Basic Concepts & Ohm's Law"
+  formulas={[
+    { name: "Current Intensity", latex: "I = \\frac{Q}{t} = \\frac{n e}{t}", note: "Measured in Amperes (A)" },
+    { name: "Potential Difference", latex: "V = \\frac{W}{Q}", note: "Measured in Volts (V)" },
+    { name: "Ohm's Law", latex: "V = I R", note: "At constant temperature" },
+    { name: "Resistance", latex: "R = \\rho_e \\frac{L}{A}", note: "ρe: Resistivity" },
+    { name: "Conductivity", latex: "\\sigma = \\frac{1}{\\rho_e}", note: "Characteristic of material" }
+  ]}
+  concepts={[
+    { term: "Current Intensity (I)", definition: "Quantity of charge passing through a conductor cross-section per second" },
+    { term: "Potential Difference (V)", definition: "Work done to transfer 1 Coulomb of charge between two points" },
+    { term: "Resistivity (ρe)", definition: "Characteristic property of a material depending only on its type and temperature" }
+  ]}
+  keyPoints={[
+    "Resistivity and conductivity do not change when length or area changes",
+    "When a wire is stretched uniformly, volume stays constant so R is proportional to L²",
+    "Ohm's law applies only at constant temperature",
+    "The product of resistivity and conductivity equals 1 (ρe · σ = 1)"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Basic Concepts & Ohm's Law"
+  totalMinutes={14}
+  sections={[
+    { title: "Current & Potential Difference", duration: "3 min", content: "Conventional vs electronic direction, I = Q/t, and V = W/Q.", visualCue: "Use InteractiveFormula for I" },
+    { title: "Ohm's Law", duration: "3 min", content: "Statement, constant temperature condition, and V-I graph slope.", visualCue: "Run PhET Ohm's Law simulation" },
+    { title: "Resistivity & Conductivity", duration: "5 min", content: "Deriving R = ρe L/A, difference between R and ρe, and wire stretching problems.", visualCue: "Adjust L and A in InteractiveFormula" },
+    { title: "Quick Review", duration: "3 min", content: "Recap all five formulas and key exam tips.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

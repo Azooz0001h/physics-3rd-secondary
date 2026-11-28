@@ -1,0 +1,107 @@
+---
+title: "Hot-Wire Ammeter & Simple AC Circuits"
+unit: "Chapter 4: Alternating Current (AC) Circuits"
+lesson: 10
+duration: "55 min"
+prerequisites: ["Alternating Current", "Self Induction", "Effective Value"]
+tags: ["hot-wire-ammeter", "ohmic-resistor", "inductive-reactance", "capacitive-reactance", "capacitors"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Measuring AC & Simple AC Circuits
+
+## 1. Hot-Wire Ammeter
+- **Purpose:** Measures the effective value of AC and the intensity of DC.
+- **Working Principle:** Thermal effect of electric current ($P = I^2 R$).
+- **Disadvantages:** Slow pointer response and sensitivity to ambient temperature (compensated by mounting the wire on a plate with the same thermal expansion coefficient).
+- **Scale:** Non-uniform (divisions widen progressively because heat energy is proportional to $I^2$).
+
+## 2. Simple AC Circuits
+
+### A) Pure Ohmic Resistor ($R$)
+- Voltage and current are **in phase** ($\theta = 0^\circ$).
+- Electrical energy is converted completely into heat ($P = I_{eff}^2 R$).
+
+### B) Pure Inductive Coil ($L$, zero resistance)
+- **Voltage leads current by $90^\circ$** (quarter cycle).
+- **Inductive Reactance ($X_L$):** The opposition offered by a coil to AC due to self-induction:
+$$X_L = \omega L = 2\pi f L$$
+- **Coil Combinations (neglecting mutual induction):**
+  - Series: $L' = L_1 + L_2 + \dots$, $X_L' = X_{L1} + X_{L2} + \dots$
+  - Parallel: $\frac{1}{L'} = \frac{1}{L_1} + \frac{1}{L_2} + \dots$, $\frac{1}{X_L'} = \frac{1}{X_{L1}} + \frac{1}{X_{L2}} + \dots$
+
+<InteractiveFormula
+  lang="en"
+  formula="X_L = 2 * pi * f * L"
+  variables={{
+    f: { label: "Frequency (f)", unit: "Hz", default: "50" },
+    L: { label: "Self Inductance (L)", unit: "H", default: "0.1" }
+  }}
+/>
+
+### C) Pure Capacitor ($C$)
+- **Current leads voltage by $90^\circ$** (voltage lags by a quarter cycle).
+- **Capacitance:** $C = \frac{Q}{V}$, measured in **Farads (F)**.
+- **Capacitive Reactance ($X_C$):** The opposition offered by a capacitor to AC due to charging and discharging:
+$$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
+- **Capacitor Combinations:**
+  - **Series:** $\frac{1}{C'} = \frac{1}{C_1} + \frac{1}{C_2} + \dots$ (while $X_C' = X_{C1} + X_{C2} + \dots$).
+  - **Parallel:** $C' = C_1 + C_2 + \dots$ (while $\frac{1}{X_C'} = \frac{1}{X_{C1}} + \frac{1}{X_{C2}} + \dots$).
+
+<InteractiveFormula
+  lang="en"
+  formula="X_C = 1 / (2 * pi * f * C)"
+  variables={{
+    f: { label: "Frequency (f)", unit: "Hz", default: "50" },
+    C: { label: "Capacitance (C)", unit: "F", default: "0.0001" }
+  }}
+/>
+
+## 3. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+  title="Circuit Construction Kit: AC (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Hot-Wire Ammeter & Simple AC Circuits"
+  formulas={[
+    { name: "Inductive Reactance", latex: "X_L = 2\\pi f L", note: "Directly proportional to f" },
+    { name: "Capacitive Reactance", latex: "X_C = \\frac{1}{2\\pi f C}", note: "Inversely proportional to f" },
+    { name: "Series Capacitors", latex: "\\frac{1}{C'} = \\frac{1}{C_1} + \\frac{1}{C_2}", note: "Charge Q is constant" },
+    { name: "Parallel Capacitors", latex: "C' = C_1 + C_2", note: "Voltage V is constant" }
+  ]}
+  concepts={[
+    { term: "Hot-Wire Ammeter", definition: "Measures effective AC and DC values using the thermal effect of current" },
+    { term: "Inductive Reactance (XL)", definition: "Opposition of a coil to AC due to self-induction (measured in Ohms)" },
+    { term: "Capacitive Reactance (XC)", definition: "Opposition of a capacitor to AC due to charging/discharging (measured in Ohms)" }
+  ]}
+  keyPoints={[
+    "Pure inductors and capacitors consume zero average power (energy is stored in magnetic/electric fields)",
+    "Connected to a DC battery, a capacitor allows only a momentary charging current, then stops (f = 0 ⇒ XC = ∞)",
+    "The hot-wire ammeter scale is non-uniform, widening as current increases",
+    "When a dynamo feeds a pure inductor directly, I_max is independent of frequency because both emf_max and XL are proportional to f"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Hot-Wire Ammeter & Simple AC Circuits"
+  totalMinutes={16}
+  sections={[
+    { title: "Hot-Wire Ammeter", duration: "4 min", content: "Platinum-iridium wire, zero-error compensation, and non-uniform scale.", visualCue: "Hot-wire ammeter diagram" },
+    { title: "Resistor & Inductor", duration: "6 min", content: "Phase relationships, XL = 2πfL, and inductor combinations.", visualCue: "InteractiveFormula for XL" },
+    { title: "Capacitor & XC", duration: "6 min", content: "XC = 1/(2πfC), current lead, and capacitor series/parallel rules.", visualCue: "PhET AC simulation + InteractiveFormula" }
+  ]}
+/>

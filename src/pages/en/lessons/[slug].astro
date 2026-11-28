@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content'
+import LessonLayout from '../../../layouts/LessonLayout.astro'
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessonsEn')
+  return lessons.map(lesson => ({
+    params: { slug: lesson.id },
+    props: { lesson }
+  }))
+}
+
+const { lesson } = Astro.props
+const { Content } = await render(lesson)
+const { title, unit, lesson: lessonNumber, duration, prerequisites, tags, simulationUrl } = lesson.data
+const totalLessons = 12
+---
+
+<LessonLayout title={title} description={`Lesson ${lessonNumber}: ${title}`} lessonNumber={lessonNumber} totalLessons={totalLessons} unit={unit} lang="en">
+  <div class="lesson-meta-tags">
+    <span class="tag">⏱ {duration}</span>
+    {prerequisites.map(p => <span class="tag">📋 {p}</span>)}
+    {tags.map(t => <span class="tag">#{t}</span>)}
+  </div>
+
+  <Content />
+
+  {simulationUrl && (
+    <div class="simulation-link">
+      <a href={simulationUrl} target="_blank" rel="noopener">🔗 Open Simulation in a New Tab</a>
+    </div>
+  )}
+</LessonLayout>
+
+<style>
+  .lesson-meta-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .tag { background: #e0e7ff; color: #3730a3; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+  .simulation-link { margin-top: 2rem; text-align: center; }
+  .simulation-link a { background: #3b82f6; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .simulation-link a:hover { background: #2563eb; }
+</style>

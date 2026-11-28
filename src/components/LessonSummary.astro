@@ -6,20 +6,28 @@ interface Props {
   formulas: Array<{ name: string; latex: string; note: string }>
   concepts: Array<{ term: string; definition: string }>
   keyPoints: string[]
+  lang?: 'ar' | 'en'
 }
-const { title, formulas, concepts, keyPoints } = Astro.props
+const { title, formulas, concepts, keyPoints, lang = 'ar' } = Astro.props
+const isEn = lang === 'en'
 const renderedFormulas = formulas.map(f => ({
   ...f,
   svg: renderLatexToSvg(f.latex, false)
 }))
 ---
-<section class="lesson-summary" aria-labelledby="summary-title">
-  <h2 id="summary-title">📝 ملخص الدرس: {title}</h2>
+<section class:list={['lesson-summary', { 'lang-en': isEn }]} aria-labelledby="summary-title">
+  <h2 id="summary-title">{isEn ? `📝 Lesson Summary: ${title}` : `📝 ملخص الدرس: ${title}`}</h2>
   
   <div class="summary-section">
-    <h3>📐 الصيغ الأساسية</h3>
+    <h3>{isEn ? '📐 Key Formulas' : '📐 الصيغ الأساسية'}</h3>
     <table>
-      <thead><tr><th>المفهوم</th><th>الصيغة</th><th>ملاحظة</th></tr></thead>
+      <thead>
+        <tr>
+          <th>{isEn ? 'Concept' : 'المفهوم'}</th>
+          <th>{isEn ? 'Formula' : 'الصيغة'}</th>
+          <th>{isEn ? 'Note' : 'ملاحظة'}</th>
+        </tr>
+      </thead>
       <tbody>
         {renderedFormulas.map(f => (
           <tr>
@@ -33,7 +41,7 @@ const renderedFormulas = formulas.map(f => ({
   </div>
   
   <div class="summary-section">
-    <h3>💡 المفاهيم الرئيسية</h3>
+    <h3>{isEn ? '💡 Key Concepts' : '💡 المفاهيم الرئيسية'}</h3>
     <dl>
       {concepts.map(c => (
         <>
@@ -45,7 +53,7 @@ const renderedFormulas = formulas.map(f => ({
   </div>
   
   <div class="summary-section">
-    <h3>🎯 نقاط المراجعة السريعة</h3>
+    <h3>{isEn ? '🎯 Quick Review Points' : '🎯 نقاط المراجعة السريعة'}</h3>
     <ul>
       {keyPoints.map(p => <li>{p}</li>)}
     </ul>
@@ -58,8 +66,9 @@ const renderedFormulas = formulas.map(f => ({
   .lesson-summary h3 { color: #b45309; border-bottom: 2px solid #f59e0b; padding-bottom: 0.25rem; margin-top: 1.5rem; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; border-radius: 8px; overflow: hidden; }
   th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid #fde68a; }
+  .lesson-summary.lang-en th, .lesson-summary.lang-en td { text-align: left; }
   th { background: #fef3c7; color: #92400e; }
-  .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center; }
+  .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center !important; }
   dl { display: grid; grid-template-columns: 180px 1fr; gap: 0.5rem 1rem; }
   dt { font-weight: 700; color: #92400e; }
   dd { margin: 0; color: #78350f; }

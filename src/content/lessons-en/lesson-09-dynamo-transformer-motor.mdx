@@ -1,0 +1,93 @@
+---
+title: "AC Generator (Dynamo), Transformer & Electric Motor"
+unit: "Chapter 3: Electromagnetic Induction"
+lesson: 9
+duration: "60 min"
+prerequisites: ["Faraday's Law", "Magnetic Torque"]
+tags: ["dynamo", "ac", "effective-value", "rectification", "transformer", "motor"]
+simulationUrl: "https://phet.colorado.edu/sims/html/generator/latest/generator_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# AC Generator (Dynamo), Transformer & Electric Motor
+
+## 1. Alternating Current Generator (Dynamo)
+Converts mechanical energy into electrical energy via **electromagnetic induction**.
+- **Instantaneous EMF:**
+$$emf = N B A \omega \sin\theta = emf_{max} \sin(2\pi f t)$$
+where $\omega = 2\pi f$ is angular velocity, $\theta$ is the angle between the normal to the coil and the field, and $emf_{max} = N B A \omega$.
+- **Effective Value ($I_{eff}, V_{eff}$):** The DC intensity that produces the same thermal energy in the same resistor in the same time:
+$$I_{eff} = \frac{I_{max}}{\sqrt{2}} = 0.707\, I_{max}, \qquad V_{eff} = \frac{V_{max}}{\sqrt{2}} = 0.707\, V_{max}$$
+- **Rectification:** Replacing the two slip rings with a **split-ring commutator** converts AC into **unidirectional** pulsating current; adding multiple coils at equal angles smooths it into nearly constant DC.
+
+<InteractiveFormula
+  lang="en"
+  formula="emf = N * B * A * 2 * pi * f * sin(theta)"
+  variables={{
+    N: { label: "Turns (N)", unit: "turns", default: "100" },
+    B: { label: "Flux Density (B)", unit: "T", default: "0.2" },
+    A: { label: "Area (A)", unit: "m²", default: "0.05" },
+    f: { label: "Frequency (f)", unit: "Hz", default: "50" },
+    theta: { label: "Angle (θ)", unit: "°", default: "90" }
+  }}
+/>
+
+## 2. Electric Transformer
+Operates on **AC only** to step voltage up or down via **mutual induction**.
+- **Ideal Transformer:** $\frac{V_s}{V_p} = \frac{N_s}{N_p} = \frac{I_p}{I_s}$.
+- **Efficiency ($\eta$):**
+$$\eta = \frac{P_s}{P_p} \times 100\% = \frac{V_s I_s}{V_p I_p} \times 100\%$$
+- **Step-Up Transformer:** $N_s > N_p$, $V_s > V_p$, $I_s < I_p$ (used at power stations to reduce $I^2 R$ transmission losses).
+- **Step-Down Transformer:** $N_s < N_p$, $V_s < V_p$, $I_s > I_p$.
+
+## 3. Electric Motor
+Converts electrical energy into mechanical energy based on **magnetic torque ($\tau = BIAN\sin\theta$)**. A split-ring commutator reverses the current every half-cycle to maintain unidirectional rotation, while **inertia** carries the coil past the vertical zero-torque position.
+
+## 4. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/generator/latest/generator_en.html"
+  title="Generator Simulation (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Dynamo, Transformer & Motor"
+  formulas={[
+    { name: "Instantaneous Dynamo EMF", latex: "emf = N B A \\omega \\sin\\theta", note: "emf_max = NBA(2πf)" },
+    { name: "Effective Value", latex: "V_{eff} = \\frac{V_{max}}{\\sqrt{2}} \\approx 0.707 V_{max}", note: "Also I_eff = 0.707 I_max" },
+    { name: "Average EMF (1/4 cycle)", latex: "emf_{avg} = \\frac{2}{\\pi} emf_{max} = 4 N B A f", note: "And 1/2 cycle from normal" },
+    { name: "Ideal Transformer", latex: "\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}", note: "Works on AC only" },
+    { name: "Transformer Efficiency", latex: "\\eta = \\frac{V_s I_s}{V_p I_p} \\times 100\\%", note: "Non-ideal transformer" }
+  ]}
+  concepts={[
+    { term: "Effective AC Value", definition: "The DC current producing the same heating effect in the same resistor and time" },
+    { term: "Rectification", definition: "Converting AC to unidirectional current using a split-ring commutator" },
+    { term: "Back EMF in a Motor", definition: "Induced EMF opposing applied voltage to regulate motor rotation speed" }
+  ]}
+  keyPoints={[
+    "In a dynamo, flux is zero and EMF is maximum when the coil plane is parallel to the field (θ = 90°)",
+    "Over one full cycle, average EMF = 0 while average power ≠ 0 (calculated with effective values)",
+    "A transformer does not work with DC because steady flux produces no mutual induction",
+    "Transformer losses are reduced using thick copper wires, laminated silicon-iron cores, and coaxial winding"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Dynamo, Transformer & Motor"
+  totalMinutes={18}
+  sections={[
+    { title: "Dynamo & Effective Value", duration: "7 min", content: "Structure, emf = NBAω sinθ, 0.707 effective value, and rectification.", visualCue: "PhET Generator + InteractiveFormula" },
+    { title: "Electric Transformer", duration: "6 min", content: "Step-up/step-down ratios, efficiency η, and high-voltage power transmission.", visualCue: "Power transmission diagram" },
+    { title: "Electric Motor & Review", duration: "5 min", content: "Motor principle, inertia, back EMF, and summary.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

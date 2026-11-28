@@ -1,0 +1,100 @@
+---
+title: "Magnetic Field of Electric Current"
+unit: "Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments"
+lesson: 4
+duration: "50 min"
+prerequisites: ["Electric Current", "Magnetic Flux"]
+tags: ["straight-wire", "circular-coil", "solenoid", "ampere-rule", "right-hand-screw"]
+simulationUrl: "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Magnetic Field of Electric Current
+
+**Magnetic Flux ($\phi_m$):** Total number of magnetic flux lines passing normally through a given area ($\phi_m = B A \sin\theta$, where $\theta$ is the angle between the plane and the field), measured in **Webers (Wb)**. **Magnetic Flux Density ($B$)** is measured in **Tesla (T)**.
+
+## 1. Magnetic Field of a Long Straight Wire
+Flux lines are concentric circles centered at the wire in a plane perpendicular to it:
+$$B = \frac{\mu I}{2\pi d}$$
+where $\mu_0 = 4\pi \times 10^{-7}\text{ Wb/(A}\cdot\text{m)}$ is the permeability of free space.
+- **Direction:** **Ampère's Right-Hand Rule** (thumb points in the direction of current; curled fingers indicate the magnetic field direction).
+
+<InteractiveFormula
+  lang="en"
+  formula="B = (mu * I) / (2 * pi * d)"
+  variables={{
+    I: { label: "Current (I)", unit: "A", default: "10" },
+    d: { label: "Perpendicular Distance (d)", unit: "m", default: "0.1" }
+  }}
+  constantValues={{ mu: "1.256637e-6" }}
+/>
+
+## 2. Magnetic Field of a Circular Coil
+$$B = \frac{\mu N I}{2 r}$$
+where $N$ is the number of turns ($N = \frac{\theta}{360^\circ}$) and $r$ is the coil radius.
+- **Polarity & Direction:** **Maxwell's Right-Hand Screw Rule** or **Clockwise Rule** (clockwise current = South pole $S$, counterclockwise = North pole $N$).
+
+## 3. Magnetic Field of a Solenoid (Helical Coil)
+Inside a solenoid, flux lines are straight, parallel, and uniform along its axis:
+$$B = \frac{\mu N I}{L} = \mu n I$$
+where $L$ is the solenoid length and $n = \frac{N}{L}$ is the number of turns per unit length.
+
+<InteractiveFormula
+  lang="en"
+  formula="B = (mu * N * I) / L"
+  variables={{
+    N: { label: "Number of Turns (N)", unit: "turns", default: "500" },
+    I: { label: "Current (I)", unit: "A", default: "2" },
+    L: { label: "Solenoid Length (L)", unit: "m", default: "0.5" }
+  }}
+  constantValues={{ mu: "1.256637e-6" }}
+/>
+
+## 4. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
+  title="Magnets and Electromagnets (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Magnetic Field of Electric Current"
+  formulas={[
+    { name: "Magnetic Flux", latex: "\\phi_m = B A \\sin\\theta", note: "θ between area and field" },
+    { name: "Straight Wire", latex: "B = \\frac{\\mu I}{2\\pi d}", note: "Ampère's right-hand rule" },
+    { name: "Circular Coil", latex: "B = \\frac{\\mu N I}{2 r}", note: "Right-hand screw rule" },
+    { name: "Solenoid", latex: "B = \\frac{\\mu N I}{L} = \\mu n I", note: "n = N/L" }
+  ]}
+  concepts={[
+    { term: "Ampère's Right-Hand Rule", definition: "Determines the direction of the magnetic field around a current-carrying straight wire" },
+    { term: "Right-Hand Screw Rule", definition: "Determines magnetic field direction at the center of a circular coil or solenoid axis" },
+    { term: "Neutral Point", definition: "A point where the net magnetic field vanishes because two fields are equal and opposite" }
+  ]}
+  keyPoints={[
+    "The neutral point between two parallel wires lies closer to the smaller current",
+    "Rewinding a circular coil from the same wire to N turns makes B proportional to N²",
+    "Stretching a circular coil into a solenoid gives B_coil / B_solenoid = L / 2r",
+    "Inserting a soft iron core increases B due to its high magnetic permeability"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Magnetic Field of Electric Current"
+  totalMinutes={15}
+  sections={[
+    { title: "Oersted & Straight Wire", duration: "4 min", content: "B = μI/2πd, Ampère's right-hand rule, and neutral points.", visualCue: "InteractiveFormula for straight wire" },
+    { title: "Circular Coil", duration: "4 min", content: "B = μNI/2r, right-hand screw rule, and clockwise polarity rule.", visualCue: "Show circular coil field lines" },
+    { title: "Solenoid", duration: "4 min", content: "Uniform interior field, B = μNI/L, and iron core effect.", visualCue: "Explore solenoid in PhET" },
+    { title: "Summary", duration: "3 min", content: "Compare all three formulas and neutral point cases.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

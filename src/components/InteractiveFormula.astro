@@ -5,13 +5,15 @@ interface Props {
   formula: string
   variables: Record<string, { label: string; unit: string; default?: string }>
   constantValues?: Record<string, string>
+  lang?: 'ar' | 'en'
 }
-const { formula, variables, constantValues = {} } = Astro.props
+const { formula, variables, constantValues = {}, lang = 'ar' } = Astro.props
+const isEn = lang === 'en'
 const id = `formula-${Math.random().toString(36).slice(2, 8)}`
 const formulaSvg = renderLatexToSvg(formula, true)
 ---
 
-<div class="formula-card" dir="rtl" id={id}>
+<div class="formula-card" dir={isEn ? 'ltr' : 'rtl'} id={id}>
   <div class="formula-display" dir="ltr">
     <Fragment set:html={formulaSvg} />
   </div>
@@ -32,7 +34,7 @@ const formulaSvg = renderLatexToSvg(formula, true)
   </div>
   
   <div class="result-box" aria-live="polite">
-    <strong>النتيجة:</strong> <span class="result" dir="ltr">—</span>
+    <strong>{isEn ? 'Result:' : 'النتيجة:'}</strong> <span class="result" dir="ltr">—</span>
   </div>
 </div>
 

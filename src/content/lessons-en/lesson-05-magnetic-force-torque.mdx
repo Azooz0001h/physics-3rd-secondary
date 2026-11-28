@@ -1,0 +1,97 @@
+---
+title: "Magnetic Force & Magnetic Torque"
+unit: "Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments"
+lesson: 5
+duration: "50 min"
+prerequisites: ["Magnetic Field of Current", "Right-Hand Rule"]
+tags: ["magnetic-force", "fleming-left-hand", "parallel-wires", "torque", "dipole-moment"]
+simulationUrl: "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Magnetic Force & Magnetic Torque
+
+## 1. Magnetic Force on a Current-Carrying Wire
+When a wire of length $\ell$ carrying current $I$ is placed in a uniform magnetic field $B$ at angle $\theta$:
+$$F = B I \ell \sin\theta$$
+- Zero force when the wire is **parallel** to the field ($\theta = 0^\circ$).
+- Maximum force when **perpendicular** to the field ($\theta = 90^\circ$).
+- **Direction:** **Fleming's Left-Hand Rule** (Thumb = Motion/Force, First finger = Field, Second finger = Current).
+
+<InteractiveFormula
+  lang="en"
+  formula="F = B * I * l * sin(theta)"
+  variables={{
+    B: { label: "Flux Density (B)", unit: "T", default: "0.5" },
+    I: { label: "Current (I)", unit: "A", default: "4" },
+    l: { label: "Wire Length (ℓ)", unit: "m", default: "0.5" },
+    theta: { label: "Angle (θ)", unit: "°", default: "90" }
+  }}
+/>
+
+## 2. Mutual Force Between Two Parallel Wires
+For two parallel wires carrying currents $I_1, I_2$ with common length $\ell$ separated by distance $d$:
+$$F = \frac{\mu I_1 I_2 \ell}{2\pi d}$$
+- Currents in the **same direction** → **Attraction**.
+- Currents in **opposite directions** → **Repulsion**.
+
+## 3. Magnetic Torque & Magnetic Dipole Moment
+A rectangular coil of $N$ turns and area $A$ carrying current $I$ in a magnetic field $B$ experiences a torque:
+$$\tau = B I A N \sin\theta$$
+where $\theta$ is the angle between the **normal to the coil plane** and the magnetic field lines.
+- **Magnetic Dipole Moment ($m_d$):** A vector perpendicular to the coil plane with magnitude:
+$$m_d = I A N$$
+measured in ($\text{A}\cdot\text{m}^2$ or $\text{N}\cdot\text{m/T}$), so $\tau = B m_d \sin\theta$.
+
+<InteractiveFormula
+  lang="en"
+  formula="tau = B * I * A * N * sin(theta)"
+  variables={{
+    B: { label: "Flux Density (B)", unit: "T", default: "0.4" },
+    I: { label: "Current (I)", unit: "A", default: "2" },
+    A: { label: "Coil Area (A)", unit: "m²", default: "0.02" },
+    N: { label: "Turns (N)", unit: "turns", default: "100" },
+    theta: { label: "Angle with Normal (θ)", unit: "°", default: "90" }
+  }}
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Magnetic Force & Torque"
+  formulas={[
+    { name: "Force on Wire", latex: "F = B I \\ell \\sin\\theta", note: "Fleming's Left-Hand Rule" },
+    { name: "Mutual Force", latex: "F = \\frac{\\mu I_1 I_2 \\ell}{2\\pi d}", note: "Same direction: attract" },
+    { name: "Magnetic Torque", latex: "\\tau = B I A N \\sin\\theta", note: "θ with normal to coil" },
+    { name: "Magnetic Dipole Moment", latex: "m_d = I A N = \\frac{\\tau_{max}}{B}", note: "Normal to coil plane" }
+  ]}
+  concepts={[
+    { term: "Fleming's Left-Hand Rule", definition: "Determines the direction of the magnetic force on a current-carrying wire" },
+    { term: "Tesla (T)", definition: "Flux density producing a 1 N force on a 1 m wire carrying 1 A perpendicular to the field" },
+    { term: "Dipole Moment (md)", definition: "Maximum torque when the coil plane is parallel to a 1 T magnetic field" }
+  ]}
+  keyPoints={[
+    "Torque is maximum when the coil plane is parallel to the field (θ = 90°)",
+    "Torque is zero when the coil plane is perpendicular to the field (θ = 0°)",
+    "Magnetic dipole moment md depends only on I, A, and N—not on B",
+    "Mutual forces between two wires are always equal in magnitude and opposite in direction"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Magnetic Force & Torque"
+  totalMinutes={15}
+  sections={[
+    { title: "Force on a Wire", duration: "4 min", content: "F = BIℓ sinθ and Fleming's Left-Hand Rule.", visualCue: "InteractiveFormula for F" },
+    { title: "Parallel Wires", duration: "4 min", content: "Mutual force formula, attraction vs repulsion, and wire equilibrium.", visualCue: "Diagram of two parallel wires" },
+    { title: "Torque & Dipole Moment", duration: "4 min", content: "Force couple on coil sides, normal angle θ, and md = IAN.", visualCue: "Adjust θ in InteractiveFormula" },
+    { title: "Quick Summary", duration: "3 min", content: "Compare force and torque angles.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

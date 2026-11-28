@@ -1,0 +1,108 @@
+---
+title: "Resistors Combination & Ohm's Law for Closed Circuits"
+unit: "Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws"
+lesson: 2
+duration: "50 min"
+prerequisites: ["Ohm's Law", "Potential Difference", "Current Intensity"]
+tags: ["series", "parallel", "closed-circuit", "emf", "internal-resistance"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Resistors Combination & Ohm's Law for Closed Circuits
+
+## 1. Methods of Connecting Resistors
+
+### A) Series Connection
+Used to obtain a **large resistance** from smaller resistors:
+- **Current:** Constant through all resistors ($I = I_1 = I_2 = I_3$).
+- **Potential Difference:** Divides directly with resistance ($V = V_1 + V_2 + V_3$).
+- **Equivalent Resistance:**
+$$R' = R_1 + R_2 + R_3$$
+For $n$ equal resistors of value $R$: $R' = n R$.
+
+### B) Parallel Connection
+Used to obtain a **small resistance** smaller than the smallest resistor:
+- **Potential Difference:** Constant across all branches ($V = V_1 = V_2 = V_3$).
+- **Current:** Divides inversely with resistance ($I = I_1 + I_2 + I_3$).
+- **Equivalent Resistance:**
+$$\frac{1}{R'} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}$$
+For two resistors: $R' = \frac{R_1 R_2}{R_1 + R_2}$; for $n$ equal resistors: $R' = \frac{R}{n}$.
+
+## 2. Ohm's Law for a Closed Circuit
+**Electromotive Force ($V_B$):** Total work done to transfer a unit charge inside and outside the source.
+
+For a battery of EMF $V_B$ and internal resistance $r$ connected to an external equivalent resistance $R$:
+$$I = \frac{V_B}{R + r}$$
+The **terminal potential difference** across the battery (during discharging) is:
+$$V = V_B - I r$$
+- When the circuit is **open** ($I = 0$): $V = V_B$.
+- **Battery Efficiency:** $\eta = \frac{V}{V_B} \times 100\% = \frac{R}{R + r} \times 100\%$.
+
+<InteractiveFormula
+  lang="en"
+  formula="I = V_B / (R + r)"
+  variables={{
+    V_B: { label: "EMF (VB)", unit: "V", default: "12" },
+    R: { label: "External Resistance (R)", unit: "Ω", default: "5.5" },
+    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.5" }
+  }}
+/>
+
+<InteractiveFormula
+  lang="en"
+  formula="V = V_B - I * r"
+  variables={{
+    V_B: { label: "EMF (VB)", unit: "V", default: "12" },
+    I: { label: "Current (I)", unit: "A", default: "2" },
+    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.5" }
+  }}
+/>
+
+## 3. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+  title="Circuit Construction Kit: DC (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Resistors & Closed Circuits"
+  formulas={[
+    { name: "Series Resistors", latex: "R' = R_1 + R_2 + R_3", note: "Same current, voltage divides" },
+    { name: "Parallel Resistors", latex: "\\frac{1}{R'} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}", note: "Same voltage, current divides" },
+    { name: "Closed Circuit Ohm's Law", latex: "I = \\frac{V_B}{R + r}", note: "r: internal resistance" },
+    { name: "Terminal Voltage", latex: "V = V_B - I r", note: "During charging: V = VB + Ir" }
+  ]}
+  concepts={[
+    { term: "EMF (VB)", definition: "Potential difference across the source poles when the circuit is open" },
+    { term: "Voltage Drop (Ir)", definition: "Potential lost to overcome the internal resistance of the cell" },
+    { term: "Equivalent Resistance (R')", definition: "A single resistor that replaces a group without changing the circuit current" }
+  ]}
+  keyPoints={[
+    "In parallel, the equivalent resistance is smaller than the smallest resistor",
+    "Increasing external resistance R decreases I and increases terminal voltage V",
+    "On the (V, I) graph, slope = -r and the V-intercept = VB",
+    "When charging a weaker battery with a stronger one, V = VB + Ir"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Resistors & Closed Circuits"
+  totalMinutes={15}
+  sections={[
+    { title: "Series & Parallel", duration: "5 min", content: "Compare series and parallel connections and practice the nodal reduction method.", visualCue: "Build circuits in PhET" },
+    { title: "Closed Circuit Ohm's Law", duration: "5 min", content: "Define VB and r, derive I = VB/(R+r) and V = VB - Ir, and analyze rheostat changes.", visualCue: "Adjust R and r in InteractiveFormula" },
+    { title: "Meter Readings & Review", duration: "5 min", content: "Ammeter and voltmeter readings when opening/closing switches.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

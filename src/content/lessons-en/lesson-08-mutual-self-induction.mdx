@@ -1,0 +1,90 @@
+---
+title: "Mutual & Self Induction and Eddy Currents"
+unit: "Chapter 3: Electromagnetic Induction"
+lesson: 8
+duration: "45 min"
+prerequisites: ["Faraday's Law", "Lenz's Rule"]
+tags: ["mutual-induction", "self-induction", "henry", "eddy-currents", "induction-furnace"]
+simulationUrl: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Mutual Induction, Self Induction & Eddy Currents
+
+## 1. Mutual Induction Between Two Coils
+The electromagnetic effect between two adjacent or overlapping coils when the current changes in the primary coil, inducing an EMF in the secondary coil:
+$$emf_2 = -M \frac{\Delta I_1}{\Delta t}$$
+where $M$ is the **coefficient of mutual induction**, measured in **Henries (H)**. It depends on coil geometry, size, number of turns, separation distance, and core permeability.
+
+<InteractiveFormula
+  lang="en"
+  formula="emf = M * dI / dt"
+  variables={{
+    M: { label: "Mutual Inductance (M)", unit: "H", default: "0.2" },
+    dI: { label: "Current Change (ΔI1)", unit: "A", default: "5" },
+    dt: { label: "Time (Δt)", unit: "s", default: "0.1" }
+  }}
+/>
+
+## 2. Self Induction of a Coil
+The electromagnetic effect in the same coil when its own current changes, inducing a back/forward EMF that opposes the change:
+$$emf = -L \frac{\Delta I}{\Delta t}$$
+where $L$ is the **self-inductance** of the coil, measured in **Henries (H)**:
+$$L = \frac{\mu N^2 A}{\ell}$$
+- **Note:** Current growth time in a coil is longer than current decay time (back EMF opposes growth, whereas forward EMF on opening is large and can cause a spark).
+
+<InteractiveFormula
+  lang="en"
+  formula="emf = L * dI / dt"
+  variables={{
+    L: { label: "Self Inductance (L)", unit: "H", default: "0.5" },
+    dI: { label: "Current Change (ΔI)", unit: "A", default: "4" },
+    dt: { label: "Time (Δt)", unit: "s", default: "0.2" }
+  }}
+/>
+
+## 3. Eddy Currents
+**Definition:** Induced currents generated inside solid metal pieces when exposed to a changing magnetic flux.
+- **Harmful Effects:** Overheating of iron cores and energy loss as heat.
+- **Mitigation:** Laminating the iron core into **thin insulated sheets** parallel to the flux lines.
+- **Applications:** **Induction furnaces** for melting metals.
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Mutual & Self Induction and Eddy Currents"
+  formulas={[
+    { name: "Mutual Induction", latex: "emf_2 = -M \\frac{\\Delta I_1}{\\Delta t}", note: "M measured in Henries (H)" },
+    { name: "Self Induction", latex: "emf = -L \\frac{\\Delta I}{\\Delta t}", note: "L measured in Henries (H)" },
+    { name: "Coil Self-Inductance", latex: "L = \\frac{\\mu N^2 A}{\\ell}", note: "Depends on geometry & μ" },
+    { name: "Unit of Henry", latex: "1\\text{ H} = 1\\text{ V}\\cdot\\text{s/A} = 1\\text{ }\\Omega\\cdot\\text{s}", note: "= Wb/A" }
+  ]}
+  concepts={[
+    { term: "Henry (H)", definition: "Inductance of a coil in which 1 V is induced when current changes at 1 A/s" },
+    { term: "Eddy Currents", definition: "Induced currents circulating in solid metallic cores under changing magnetic flux" },
+    { term: "Induction Furnaces", definition: "Furnaces that use heat from eddy currents to melt metals" }
+  ]}
+  keyPoints={[
+    "In a fluorescent lamp, a large forward self-induced EMF ionizes the gas to light the tube",
+    "Standard resistors are double-wound (non-inductive winding) to eliminate self-induction",
+    "Doubling the turns N of a solenoid at constant length increases L by a factor of 4",
+    "Cores are made of laminated insulated silicon-iron sheets to minimize eddy current losses"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Mutual & Self Induction and Eddy Currents"
+  totalMinutes={13}
+  sections={[
+    { title: "Mutual Induction", duration: "4 min", content: "Primary & secondary coil experiment, M, and the Henry unit.", visualCue: "InteractiveFormula for M" },
+    { title: "Self Induction", duration: "5 min", content: "Neon lamp experiment, L = μN²A/ℓ, and double winding.", visualCue: "InteractiveFormula for L" },
+    { title: "Eddy Currents", duration: "4 min", content: "Origin, induction furnaces, and laminated core mitigation.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

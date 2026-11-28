@@ -1,0 +1,81 @@
+---
+title: "Oscillating Circuit & Resonance Circuit"
+unit: "Chapter 4: Alternating Current (AC) Circuits"
+lesson: 12
+duration: "50 min"
+prerequisites: ["RLC Circuit", "Impedance", "Reactances"]
+tags: ["oscillating-circuit", "resonance-circuit", "resonant-frequency", "energy-exchange"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Oscillating Circuit & Resonance Circuit
+
+## 1. Oscillating Circuit (LC Tank Circuit)
+Consists of an **inductor** and a **capacitor** connected in parallel with a DC source to charge the capacitor, used in **wireless transmitters** to generate high-frequency electromagnetic oscillations.
+- **Working Principle:** Continuous exchange of energy between the capacitor (as **electric energy** between its plates) and the inductor (as **magnetic energy** inside its coil).
+- In real circuits, oscillations gradually damp out due to the ohmic resistance of the wires (sustained by periodically feeding extra charge to the capacitor).
+
+## 2. Resonance (Tuning) Circuit
+Consists of an AC source, an inductor, a variable capacitor, and an ohmic resistor connected in series, used in **wireless receivers (radios)** to select a specific station.
+
+### Conditions for Resonance in an $RLC$ Circuit:
+1. Inductive reactance equals capacitive reactance: **$X_L = X_C$** (hence $V_L = V_C$).
+2. Total impedance is **minimum** and equals ohmic resistance only: **$Z = R$**.
+3. Current intensity is **maximum**: **$I_{max} = \frac{V}{R}$**.
+4. Total voltage and current are **in phase**: **$\theta = 0^\circ$** (purely ohmic behavior).
+
+## 3. Resonant Frequency
+From the resonance condition ($X_L = X_C$):
+$$2\pi f L = \frac{1}{2\pi f C} \implies f = \frac{1}{2\pi \sqrt{L C}}$$
+Comparing the resonant frequencies of two circuits:
+$$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
+
+<InteractiveFormula
+  lang="en"
+  formula="f = 1 / (2 * pi * sqrt(L * C))"
+  variables={{
+    L: { label: "Self Inductance (L)", unit: "H", default: "0.01" },
+    C: { label: "Capacitance (C)", unit: "F", default: "0.00001" }
+  }}
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Oscillating & Resonance Circuits"
+  formulas={[
+    { name: "Resonant Frequency", latex: "f = \\frac{1}{2\\pi \\sqrt{L C}}", note: "At XL = XC" },
+    { name: "Minimum Impedance", latex: "Z_{min} = R", note: "At resonance" },
+    { name: "Maximum Current", latex: "I_{max} = \\frac{V}{R}", note: "At resonance" },
+    { name: "Frequency Ratio", latex: "\\frac{f_1}{f_2} = \\sqrt{\\frac{L_2 C_2}{L_1 C_1}}", note: "Comparing two circuits" }
+  ]}
+  concepts={[
+    { term: "Oscillating Circuit", definition: "Circuit exchanging energy between capacitor and inductor to generate EM waves" },
+    { term: "Resonance Circuit", definition: "Series RLC circuit tuned to allow maximum current only at its natural frequency" },
+    { term: "Resonant Frequency", definition: "Frequency at which XL = XC and circuit current reaches its peak" }
+  ]}
+  keyPoints={[
+    "At resonance, maximum current depends only on the ohmic resistance R and source voltage V",
+    "The resonance curve becomes sharper as the ohmic resistance R decreases",
+    "Changing the source frequency away from resonance (up or down) increases Z and reduces current",
+    "A radio receiver tunes into a station only when the wave frequency matches f = 1/(2π√LC)"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Oscillating & Resonance Circuits"
+  totalMinutes={14}
+  sections={[
+    { title: "Oscillating Circuit", duration: "4 min", content: "Energy exchange between capacitor and inductor and damping cause.", visualCue: "4-stage energy exchange diagram" },
+    { title: "Resonance Conditions", duration: "5 min", content: "Five conditions of resonance, current-frequency curve, and radio tuning.", visualCue: "Resonance curve graph" },
+    { title: "Resonant Frequency & Review", duration: "5 min", content: "Deriving f = 1/(2π√LC) and full Chapter 4 review.", visualCue: "InteractiveFormula + LessonSummary" }
+  ]}
+/>

@@ -1,0 +1,90 @@
+---
+title: "Kirchhoff's Laws"
+unit: "Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws"
+lesson: 3
+duration: "50 min"
+prerequisites: ["Closed Circuit Ohm's Law", "Simultaneous Equations"]
+tags: ["kirchhoff", "charge-conservation", "energy-conservation", "networks"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Kirchhoff's Laws
+
+Kirchhoff's laws are used to analyze complex electric circuits that cannot be simplified using series and parallel rules alone.
+
+## 1. Kirchhoff's First Law (Conservation of Charge)
+**Statement:** At any junction (node) in a closed circuit, the algebraic sum of currents entering equals the sum of currents leaving, or the algebraic sum of currents at a node equals zero:
+$$\Sigma I_{in} = \Sigma I_{out} \quad \text{or} \quad \Sigma I = 0$$
+**Scientific Basis:** Law of Conservation of Electric Charge.
+
+## 2. Kirchhoff's Second Law (Conservation of Energy)
+**Statement:** In any closed loop, the algebraic sum of electromotive forces equals the algebraic sum of potential differences (IR drops):
+$$\Sigma V_B = \Sigma I R$$
+**Scientific Basis:** Law of Conservation of Energy.
+
+### Steps to Apply Kirchhoff's Laws:
+1. Assign arbitrary current directions ($I_1, I_2, I_3$) in each branch.
+2. Apply Kirchhoff's First Law at a junction to relate the currents.
+3. Choose two closed loops and pick a traversal direction (clockwise or counterclockwise).
+4. Apply Kirchhoff's Second Law: $\Sigma V_B = \Sigma I R$ with consistent signs.
+5. Solve the simultaneous equations (a negative current means its actual direction is opposite to the assumed one).
+
+## 3. Interactive Branch Voltage Calculator
+<InteractiveFormula
+  lang="en"
+  formula="V = V_B - I * R"
+  variables={{
+    V_B: { label: "EMF (VB)", unit: "V", default: "10" },
+    I: { label: "Branch Current (I)", unit: "A", default: "1.5" },
+    R: { label: "Branch Resistance (R)", unit: "Ω", default: "4" }
+  }}
+/>
+
+## 4. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+  title="Circuit Construction Kit: DC (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Kirchhoff's Laws"
+  formulas={[
+    { name: "Kirchhoff's 1st Law", latex: "\\Sigma I_{in} = \\Sigma I_{out}", note: "Conservation of charge" },
+    { name: "Kirchhoff's 2nd Law", latex: "\\Sigma V_B = \\Sigma I R", note: "Conservation of energy" },
+    { name: "General Loop Form", latex: "\\Sigma \\Delta V = 0", note: "Around any closed loop" }
+  ]}
+  concepts={[
+    { term: "Junction (Node)", definition: "A branching point where three or more conductors meet" },
+    { term: "Closed Loop", definition: "Any closed path starting and ending at the same point" },
+    { term: "Branch", definition: "A section of a circuit carrying the same current between two junctions" }
+  ]}
+  keyPoints={[
+    "Kirchhoff's First Law is based on conservation of electric charge",
+    "Kirchhoff's Second Law is based on conservation of energy",
+    "A negative sign for a solved current simply means its actual direction is reversed",
+    "Power supplied and dissipated in Kirchhoff circuits is checked via P = VB·I and P = I²R"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Kirchhoff's Laws"
+  totalMinutes={15}
+  sections={[
+    { title: "Why Kirchhoff?", duration: "2 min", content: "Example of a two-battery multi-loop circuit that series/parallel cannot solve.", visualCue: "Draw the multi-loop circuit" },
+    { title: "First & Second Laws", duration: "4 min", content: "Charge conservation at nodes and energy conservation around loops with sign conventions.", visualCue: "Show sign convention diagram" },
+    { title: "Full Worked Problem", duration: "6 min", content: "Write the 3 equations step-by-step and solve for I1, I2, I3.", visualCue: "Verify values in PhET" },
+    { title: "Summary", duration: "3 min", content: "Review the scientific basis and exam tips.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

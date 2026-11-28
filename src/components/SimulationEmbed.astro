@@ -3,8 +3,10 @@ interface Props {
   src: string
   title: string
   height?: number
+  lang?: 'ar' | 'en'
 }
-const { src, title, height = 500 } = Astro.props
+const { src, title, height = 500, lang = 'ar' } = Astro.props
+const isEn = lang === 'en'
 const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);`
 ---
 <div class="simulation-wrapper">
@@ -15,7 +17,11 @@ const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radi
     loading="lazy"
     style={iframeStyle}
   ></iframe>
-  <p class="sim-caption">🔬 محاكاة تفاعلية: {title} — غيّر القيم وراقب النتيجة</p>
+  <p class="sim-caption">
+    {isEn
+      ? `🔬 Interactive Simulation: ${title} — Change the values and observe the result`
+      : `🔬 محاكاة تفاعلية: ${title} — غيّر القيم وراقب النتيجة`}
+  </p>
 </div>
 
 <style>

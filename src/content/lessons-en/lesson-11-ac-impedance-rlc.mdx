@@ -1,0 +1,95 @@
+---
+title: "Combined AC Circuits & Impedance"
+unit: "Chapter 4: Alternating Current (AC) Circuits"
+lesson: 11
+duration: "50 min"
+prerequisites: ["Inductive Reactance", "Capacitive Reactance", "Vectors"]
+tags: ["impedance", "RL", "RC", "RLC", "phase-angle"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Combined AC Circuits & Impedance ($Z$)
+
+In series AC circuits, the same current flows through all components, but voltages must be added **vectorially (phasor addition)** due to phase differences.
+
+## 1. $RL$ Circuit (Resistor & Inductor)
+- **Total Voltage:** $V = \sqrt{V_R^2 + V_L^2}$
+- **Total Impedance ($Z$):** $Z = \sqrt{R^2 + X_L^2}$
+- **Phase Angle ($\theta$):** $\tan\theta = \frac{V_L}{V_R} = \frac{X_L}{R}$ (total voltage leads current by an acute positive angle).
+
+## 2. $RC$ Circuit (Resistor & Capacitor)
+- **Total Voltage:** $V = \sqrt{V_R^2 + V_C^2}$
+- **Total Impedance ($Z$):** $Z = \sqrt{R^2 + X_C^2}$
+- **Phase Angle ($\theta$):** $\tan\theta = -\frac{V_C}{V_R} = -\frac{X_C}{R}$ (total voltage lags current by an acute negative angle).
+
+## 3. $RLC$ Circuit (Resistor, Inductor & Capacitor)
+- **Total Voltage:**
+$$V = \sqrt{V_R^2 + (V_L - V_C)^2}$$
+- **Impedance ($Z$):** The combined vector opposition of resistance and reactances, measured in Ohms ($\Omega$):
+$$Z = \sqrt{R^2 + (X_L - X_C)^2}$$
+- **Total Current:** $I = \frac{V}{Z}$.
+- **Phase Angle ($\theta$):**
+$$\tan\theta = \frac{V_L - V_C}{V_R} = \frac{X_L - X_C}{R}$$
+  - If $X_L > X_C$: **inductive properties** ($\theta > 0$).
+  - If $X_C > X_L$: **capacitive properties** ($\theta < 0$).
+  - If $X_L = X_C$: **purely ohmic properties** ($\theta = 0$, **resonance**).
+
+<InteractiveFormula
+  lang="en"
+  formula="Z = sqrt(R^2 + (X_L - X_C)^2)"
+  variables={{
+    R: { label: "Ohmic Resistance (R)", unit: "Ω", default: "30" },
+    X_L: { label: "Inductive Reactance (XL)", unit: "Ω", default: "70" },
+    X_C: { label: "Capacitive Reactance (XC)", unit: "Ω", default: "30" }
+  }}
+/>
+
+## 4. Interactive Simulation
+<SimulationEmbed
+  lang="en"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+  title="RLC Circuit Simulation (PhET)"
+/>
+
+---
+
+<LessonSummary
+  lang="en"
+  title="Combined AC Circuits & Impedance"
+  formulas={[
+    { name: "RL Impedance", latex: "Z = \\sqrt{R^2 + X_L^2}", note: "tanθ = XL / R" },
+    { name: "RC Impedance", latex: "Z = \\sqrt{R^2 + X_C^2}", note: "tanθ = -XC / R" },
+    { name: "RLC Impedance", latex: "Z = \\sqrt{R^2 + (X_L - X_C)^2}", note: "Total voltage V = I·Z" },
+    { name: "RLC Phase Angle", latex: "\\tan\\theta = \\frac{X_L - X_C}{R}", note: "Power P = I²R only" }
+  ]}
+  concepts={[
+    { term: "Impedance (Z)", definition: "Equivalent opposition of resistance, inductive reactance, and capacitive reactance in AC" },
+    { term: "Phasor Vectors", definition: "Perpendicular vector representation of voltages and reactances to find resultant and phase" },
+    { term: "Power Factor", definition: "cosθ = R / Z, ratio of active power consumed in the ohmic resistor" }
+  ]}
+  keyPoints={[
+    "The algebraic sum of component voltages is greater than the total voltage (V < VR + VL + VC)",
+    "Electrical power is dissipated only in the ohmic resistor (P = I²R = V·I cosθ)",
+    "Adding a resistor, inductor, or capacitor changes Z, total current I, and phase angle θ",
+    "Impedance reaches its minimum value (Z = R) when XL = XC"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lang="en"
+  lessonTitle="Combined AC Circuits & Impedance"
+  totalMinutes={15}
+  sections={[
+    { title: "Phasor Addition", duration: "3 min", content: "Why voltages add vectorially; drawing VR, VL, and VC phasors.", visualCue: "Phasor diagram" },
+    { title: "RL & RC Circuits", duration: "5 min", content: "Calculating impedance Z and phase angle θ in RL and RC.", visualCue: "Compare RL and RC" },
+    { title: "RLC Circuit", duration: "5 min", content: "Z = √(R² + (XL - XC)²) and inductive/capacitive/ohmic behavior.", visualCue: "InteractiveFormula for Z" },
+    { title: "Summary", duration: "2 min", content: "Review formulas and power dissipation.", visualCue: "Walk through LessonSummary" }
+  ]}
+/>

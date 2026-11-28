@@ -1,0 +1,91 @@
+---
+title: "قانون فاراداي وقاعدة لنز والسلك المتحرك"
+unit: "الفصل الثالث: الحث الكهرومغناطيسي"
+lesson: 7
+duration: "50 min"
+prerequisites: ["الفيض المغناطيسي", "المجال المغناطيسي"]
+tags: ["حث كهرومغناطيسي", "فاراداي", "لنز", "سلك مستقيم", "فلمنج لليد اليمنى"]
+simulationUrl: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_ar.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# ظاهرة الحث الكهرومغناطيسي وقانون فاراداي
+
+## 1. تجربة فاراداي وظاهرة الحث الكهرومغناطيسي
+**الحث الكهرومغناطيسي:** ظاهرة تولد قوة دافعة كهربية مستحثة ($emf$) وتيار مستحث في موصل نتيجة تغير الفيض المغناطيسي الذي يقطعه.
+
+## 2. قانون فاراداي وقاعدة لنز
+يتناسب مقدار القوة الدافعة الكهربية المستحثة طردياً مع المعدل الزمني الذي يقطع به الموصل خطوط الفيض المغناطيسي، ومع عدد لفات الملف ($N$):
+$$emf = -N \frac{\Delta \phi_m}{\Delta t}$$
+- **قاعدة لنز (الإشارة السالبة):** يكون اتجاه التيار المستحث بحيث **يعاكس التغير في الفيض المغناطيسي** المسبب له.
+  - عند تقريب مغناطيس من ملف: يتكون قطب **مشابه** للتنافر.
+  - عند إبعاد مغناطيس عن ملف: يتكون قطب **مخالف** للتجاذب.
+
+<InteractiveFormula
+  formula="emf = N * dPhi / dt"
+  variables={{
+    N: { label: "عدد اللفات (N)", unit: "لفة", default: "200" },
+    dPhi: { label: "التغير في الفيض (Δφm)", unit: "Wb", default: "0.02" },
+    dt: { label: "زمن التغير (Δt)", unit: "s", default: "0.5" }
+  }}
+/>
+
+## 3. القوة الدافعة المستحثة في سلك مستقيم متحرك
+عند تحريك سلك طوله $\ell$ بسرعة $v$ في مجال مغناطيسي كثافته $B$ بزاوية $\theta$:
+$$emf = B \ell v \sin\theta$$
+- **تحديد الاتجاه:** **قاعدة اليد اليمنى لفلمنج** (الإبهام للحركة، السبابة للمجال، والوسطى للتيار المستحث).
+
+<InteractiveFormula
+  formula="emf = B * l * v * sin(theta)"
+  variables={{
+    B: { label: "كثافة الفيض (B)", unit: "T", default: "0.5" },
+    l: { label: "طول السلك (ℓ)", unit: "m", default: "0.4" },
+    v: { label: "السرعة (v)", unit: "m/s", default: "5" },
+    theta: { label: "الزاوية (θ)", unit: "°", default: "90" }
+  }}
+/>
+
+## 4. محاكاة تفاعلية
+<SimulationEmbed 
+  src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_ar.html"
+  title="محاكاة قانون فاراداي (PhET بالعربي)"
+/>
+
+---
+
+<LessonSummary
+  title="قانون فاراداي وقاعدة لنز"
+  formulas={[
+    { name: "قانون فاراداي", latex: "emf = -N \\frac{\\Delta \\phi_m}{\\Delta t}", note: "الإشارة السالبة تعني قاعدة لنز" },
+    { name: "كمية الشحنة المستحثة", latex: "Q = \\frac{N \\Delta \\phi_m}{R}", note: "لا تعتمد على الزمن Δt" },
+    { name: "السلك المستقيم", latex: "emf = B \\ell v \\sin\\theta", note: "قاعدة اليد اليمنى لفلمنج" }
+  ]}
+  concepts={[
+    { term: "الحث الكهرومغناطيسي", definition: "تولد emf مستحثة وتيار مستحث نتيجة تغير الفيض المغناطيسي" },
+    { term: "قاعدة لنز", definition: "اتجاه التيار المستحث يعاكس التغير في الفيض المسبب له (تطبيق لحفظ الطاقة)" },
+    { term: "قاعدة اليد اليمنى لفلمنج", definition: "تحديد اتجاه التيار المستحث في سلك مستقيم يتحرك في مجال مغناطيسي" }
+  ]}
+  keyPoints={[
+    "عند دوران ملف من الوضع العمودي 90° يكون Δφm = BA، وعند دورانه 180° يكون Δφm = 2BA",
+    "داخل السلك المستقيم يعمل السلك كمصدر كهربي فيتحرك التيار من الجهد الأقل إلى الجهد الأعلى",
+    "قاعدة لنز تُعد صورة من صور قانون بقاء الطاقة",
+    "ينعدم التيار المستحث إذا توقف التغير في الفيض المغناطيسي (Δφm = 0)"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lessonTitle="قانون فاراداي وقاعدة لنز"
+  totalMinutes={14}
+  sections={[
+    { title: "تجربة فاراداي", duration: "3 د", content: "إدخال وإخراج المغناطيس في ملف، وحالات تغير الفيض.", visualCue: "محاكاة PhET لقانون فاراداي" },
+    { title: "قانون فاراداي وقاعدة لنز", duration: "5 د", content: "شرح القانون، الإشارة السالبة، وتحديد الأقطاب المستحثة.", visualCue: "InteractiveFormula لحساب emf" },
+    { title: "السلك المتحرك", duration: "4 د", content: "استنتاج emf = Bℓv sinθ وقاعدة فلمنج لليد اليمنى.", visualCue: "InteractiveFormula للسلك المتحرك" },
+    { title: "ملخص ومراجعة", duration: "2 د", content: "مراجعة القوانين وحالات Δφm.", visualCue: "استعراض LessonSummary" }
+  ]}
+/>

@@ -1,0 +1,91 @@
+---
+title: "دوائر التيار المتردد المركبة والمعاوقة"
+unit: "الفصل الرابع: دوائر التيار المتردد"
+lesson: 11
+duration: "50 min"
+prerequisites: ["المفاعلة الحثية", "المفاعلة السعوية", "المتجهات"]
+tags: ["معاوقة", "RL", "RC", "RLC", "زاوية الطور"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_ar.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# دوائر التيار المتردد المركبة والمعاوقة ($Z$)
+
+في الدوائر المركبة الموصلة على التوالي يمر نفس التيار في جميع المكونات، ولكن فروق الجهد تُجمع **جمعاً اتجاهياً** وليس جبرياً بسبب اختلاف الطور.
+
+## 1. دائرة ($RL$) — مقاومة وملف حث
+- **الجهد الكلي:** $V = \sqrt{V_R^2 + V_L^2}$
+- **المعاوقة الكلية ($Z$):** $Z = \sqrt{R^2 + X_L^2}$
+- **زاوية الطور ($\theta$):** $\tan\theta = \frac{V_L}{V_R} = \frac{X_L}{R}$ (الجهد الكلي يتقدم على التيار بزاوية حادة موجبة).
+
+## 2. دائرة ($RC$) — مقاومة ومكثف
+- **الجهد الكلي:** $V = \sqrt{V_R^2 + V_C^2}$
+- **المعاوقة الكلية ($Z$):** $Z = \sqrt{R^2 + X_C^2}$
+- **زاوية الطور ($\theta$):** $\tan\theta = -\frac{V_C}{V_R} = -\frac{X_C}{R}$ (الجهد الكلي يتأخر عن التيار بزاوية حادة سالبة).
+
+## 3. دائرة ($RLC$) — مقاومة وملف حث ومكثف
+- **الجهد الكلي:**
+$$V = \sqrt{V_R^2 + (V_L - V_C)^2}$$
+- **المعاوقة ($Z$):** المكافئ لجمع المقاومة والمفاعلات اتجاهياً، وتُقاس بالأوم ($\Omega$):
+$$Z = \sqrt{R^2 + (X_L - X_C)^2}$$
+- **شدة التيار الكلي:** $I = \frac{V}{Z}$.
+- **زاوية الطور ($\theta$):**
+$$\tan\theta = \frac{V_L - V_C}{V_R} = \frac{X_L - X_C}{R}$$
+  - إذا كان $X_L > X_C$: للدائرة **خواص حثية** ($\theta$ موجبة).
+  - إذا كان $X_C > X_L$: للدائرة **خواص سعوية** ($\theta$ سالبة).
+  - إذا كان $X_L = X_C$: للدائرة **خواص أومية** ($\theta = 0$، وتصبح في حالة **رنين**).
+
+<InteractiveFormula
+  formula="Z = sqrt(R^2 + (X_L - X_C)^2)"
+  variables={{
+    R: { label: "المقاومة الأومية (R)", unit: "Ω", default: "30" },
+    X_L: { label: "المفاعلة الحثية (XL)", unit: "Ω", default: "70" },
+    X_C: { label: "المفاعلة السعوية (XC)", unit: "Ω", default: "30" }
+  }}
+/>
+
+## 4. محاكاة تفاعلية
+<SimulationEmbed 
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_ar.html"
+  title="محاكاة دائرة RLC (PhET بالعربي)"
+/>
+
+---
+
+<LessonSummary
+  title="الدوائر المركبة والمعاوقة"
+  formulas={[
+    { name: "معاوقة دائرة RL", latex: "Z = \\sqrt{R^2 + X_L^2}", note: "tanθ = XL / R" },
+    { name: "معاوقة دائرة RC", latex: "Z = \\sqrt{R^2 + X_C^2}", note: "tanθ = -XC / R" },
+    { name: "معاوقة دائرة RLC", latex: "Z = \\sqrt{R^2 + (X_L - X_C)^2}", note: "الجهد الكلي V = I·Z" },
+    { name: "زاوية الطور في RLC", latex: "\\tan\\theta = \\frac{X_L - X_C}{R}", note: "القدرة المستنفدة P = I²R فقط" }
+  ]}
+  concepts={[
+    { term: "المعاوقة (Z)", definition: "مكافئ المقاومة والمفاعلة الحثية والسعوية معاً في دائرة التيار المتردد" },
+    { term: "المتجهات الطورية", definition: "تمثيل فروق الجهد والمفاعلات بمتجهات متعامدة لحساب المحصلة وزاوية الطور" },
+    { term: "معامل القدرة", definition: "cosθ = R / Z، يحدد نسبة القدرة الفعالة المستهلكة في المقاومة الأومية" }
+  ]}
+  keyPoints={[
+    "في الدوائر المركبة المجموع الجبري لفروق الجهد أكبر من فرق الجهد الكلي (V < VR + VL + VC)",
+    "القدرة الكهربية تُستنفد في المقاومة الأومية فقط (P = I²R = V·I cosθ)",
+    "عند إضافة مقاومة أو ملف أو مكثف يتغير كل من المعاوقة Z والتيار الكلي وزاوية الطور",
+    "تقل المعاوقة إلى أقل قيمة لها (Z = R) عندما يتساوى XL و XC"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lessonTitle="الدوائر المركبة والمعاوقة"
+  totalMinutes={15}
+  sections={[
+    { title: "الجمع الاتجاهي للجهود", duration: "3 د", content: "لماذا لا نجمع الجهود جبرياً؟ رسم المتجهات الطورية لـ VR, VL, VC.", visualCue: "رسم مخطط المتجهات" },
+    { title: "دوائر RL و RC", duration: "5 د", content: "حساب المعاوقة Z وزاوية الطور في كل دائرة.", visualCue: "مقارنة RL و RC" },
+    { title: "دائرة RLC", duration: "5 د", content: "حساب Z = √(R² + (XL - XC)²)، والخواص الحثية والسعوية والأومية.", visualCue: "تجربة القيم في InteractiveFormula" },
+    { title: "ملخص ومراجعة", duration: "2 د", content: "مراجعة القوانين وحساب القدرة المستنفدة.", visualCue: "استعراض LessonSummary" }
+  ]}
+/>

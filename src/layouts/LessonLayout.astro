@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content'
+
+interface Props {
+  title: string
+  description: string
+  lessonNumber: number
+  totalLessons: number
+  unit: string
+}
+const { title, description, lessonNumber, totalLessons, unit } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+const allLessons = (await getCollection('lessons')).sort((a, b) => a.data.lesson - b.data.lesson)
+const currentIndex = allLessons.findIndex(l => l.data.lesson === lessonNumber)
+const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null
+const nextLesson = currentIndex >= 0 && currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null
+
+const prev = prevLesson ? `${base}/lessons/${prevLesson.id}` : null
+const next = nextLesson ? `${base}/lessons/${nextLesson.id}` : null
+const isHome = lessonNumber === 0
+---
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} | فيزياء ٣ ثانوي - الكهربية التيارية والكهرومغناطيسية</title>
+  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="lesson-page">
+  <header class="site-header">
+    <div class="container">
+      <a href={`${base}/`} class="logo">⚡ فيزياء ٣ ثانوي</a>
+      <nav><a href={`${base}/`}>المنهج</a></nav>
+    </div>
+  </header>
+  
+  <main class="container">
+    {!isHome && (
+      <nav class="breadcrumb" aria-label="مسار التنقل">
+        <a href={`${base}/`}>الرئيسية</a> › <span>{unit}</span> › <span>{title}</span>
+      </nav>
+    )}
+    
+    <article class="lesson-content">
+      {!isHome && (
+        <header class="lesson-header">
+          <span class="lesson-badge">الدرس {lessonNumber} من {totalLessons}</span>
+          <h1>{title}</h1>
+          <p class="lesson-meta">الوحدة: {unit} • المدة المتوقعة: ٤٥-٦٠ دقيقة</p>
+        </header>
+      )}
+      
+      <slot />
+      
+      {!isHome && (
+        <nav class="lesson-nav" aria-label="تنقل الدروس">
+          {prev ? <a href={prev} class="nav-btn prev">← الدرس السابق: {prevLesson?.data.title}</a> : <span />}
+          {next && <a href={next} class="nav-btn next">الدرس التالي: {nextLesson?.data.title} →</a>}
+        </nav>
+      )}
+    </article>
+  </main>
+  
+  <footer class="site-footer">
+    <p>مصمم لطلاب الثانوية العامة المصرية • مفتوح المصدر</p>
+  </footer>
+</body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Cairo', system-ui; margin: 0; line-height: 1.7; color: #1e293b; background: #f8fafc; }
+  .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+  .site-header { background: white; border-bottom: 1px solid #e2e8f0; padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+  .site-header .container { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 800; font-size: 1.25rem; color: #3b82f6; text-decoration: none; }
+  nav a { margin-right: 1rem; color: #64748b; text-decoration: none; font-weight: 600; }
+  nav a:hover { color: #3b82f6; }
+  .breadcrumb { padding: 1rem 0; font-size: 0.875rem; color: #64748b; }
+  .breadcrumb a { color: #3b82f6; text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .lesson-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; }
+  .lesson-badge { background: #3b82f6; color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+  .lesson-header h1 { font-size: 2rem; margin: 1rem 0 0.5rem; color: #0f172a; }
+  .lesson-meta { color: #64748b; font-size: 1rem; }
+  .lesson-content { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.5rem; }
+  .lesson-content :global(h2) { color: #1e293b; border-right: 4px solid #3b82f6; padding-right: 1rem; margin-top: 2.5rem; }
+  .lesson-content :global(h3) { color: #334155; margin-top: 1.5rem; }
+  .lesson-content :global(p) { margin: 1rem 0; }
+  .lesson-content :global(ul), .lesson-content :global(ol) { padding-right: 1.5rem; }
+  .lesson-content :global(li) { margin: 0.5rem 0; }
+  .lesson-content :global(code) { background: #f1f5f9; padding: 0.125rem 0.375rem; border-radius: 4px; font-family: monospace; }
+  .lesson-content :global(pre) { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  .lesson-content :global(mjx-container) { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: middle; }
+  .lesson-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; }
+  .nav-btn { background: #3b82f6; color: white; padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; font-size: 0.9rem; }
+  .nav-btn:hover { background: #2563eb; }
+  .site-footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.875rem; }
+  .site-footer a { color: #3b82f6; }
+  @media (max-width: 640px) {
+    .lesson-content { padding: 1.5rem; }
+    .lesson-header h1 { font-size: 1.5rem; }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import { renderLatexToSvg } from '../utils/mathjax'
+
+interface Props {
+  formula: string
+  variables: Record<string, { label: string; unit: string; default?: string }>
+  constantValues?: Record<string, string>
+}
+const { formula, variables, constantValues = {} } = Astro.props
+const id = `formula-${Math.random().toString(36).slice(2, 8)}`
+const formulaSvg = renderLatexToSvg(formula, true)
+---
+
+<div class="formula-card" dir="rtl" id={id}>
+  <div class="formula-display" dir="ltr">
+    <Fragment set:html={formulaSvg} />
+  </div>
+  
+  <div class="variables-grid">
+    {Object.entries(variables).map(([key, v]) => (
+      <div class="var-input">
+        <label>{v.label} ({v.unit})</label>
+        <input 
+          type="number" step="any" 
+          data-key={key} 
+          value={v.default || constantValues[key] || ''}
+          placeholder={v.label}
+          aria-label={v.label}
+        />
+      </div>
+    ))}
+  </div>
+  
+  <div class="result-box" aria-live="polite">
+    <strong>النتيجة:</strong> <span class="result" dir="ltr">—</span>
+  </div>
+</div>
+
+<script is:inline define:vars={{ id, formula, constantValues }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById(id)
+    if (!container) return
+    const inputs = container.querySelectorAll('.var-input input')
+    const resultEl = container.querySelector('.result')
+
+    function evalFormula() {
+      const eqIdx = formula.indexOf('=')
+      let expr = eqIdx >= 0 ? formula.slice(eqIdx + 1) : formula
+
+      for (let i = 0; i < 3; i++) {
+        expr = expr.replace(/\\+frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, '(($1)/($2))')
+      }
+
+      expr = expr
+        .replace(/\|([^|]+)\|/g, 'abs($1)')
+        .replace(/\\+pi/g, '3.141592653589793')
+        .replace(/\\+times/g, '*')
+        .replace(/\\+cdot/g, '*')
+        .replace(/\^(\d+)/g, '**$1')
+        .replace(/\\+sqrt\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g, 'sqrt($1)')
+        .replace(/([a-zA-Z0-9_)])\s+(?=[a-zA-Z_(])/g, '$1 * ')
+
+      const consts = constantValues || {}
+      const builtins = new Set(['abs', 'sin', 'cos', 'sqrt'])
+      expr = expr.replace(/([a-zA-Z_][a-zA-Z0-9_]*)/g, function(m) {
+        if (builtins.has(m)) return m
+        if (consts[m] !== undefined) return consts[m]
+        return 'vars["' + m + '"]'
+      })
+
+      try {
+        const vars = {}
+        inputs.forEach(function(i) { vars[i.dataset.key] = parseFloat(i.value) || 0 })
+        const abs = Math.abs
+        const sqrt = Math.sqrt
+        const sin = function(d) { return Math.sin(d * Math.PI / 180) }
+        const cos = function(d) { return Math.cos(d * Math.PI / 180) }
+        const val = new Function('vars', 'abs', 'sqrt', 'sin', 'cos', 'return ' + expr)(vars, abs, sqrt, sin, cos)
+        if (isFinite(val)) {
+          const formatted = (val !== 0 && (Math.abs(val) < 0.001 || Math.abs(val) >= 1e6))
+            ? val.toExponential(3)
+            : Number(val.toPrecision(4)).toString()
+          resultEl.textContent = formatted + ' ' + getUnit(formula)
+        } else {
+          resultEl.textContent = '—'
+        }
+      } catch(e) { resultEl.textContent = '—' }
+    }
+
+    function getUnit(f) {
+      if (f.includes('F =') || f.includes('F=')) return 'N'
+      if (f.includes('B =') || f.includes('B=')) return 'T'
+      if (f.includes('emf') || f.includes('V =') || f.includes('V=')) return 'V'
+      if (f.includes('tau')) return 'N·m'
+      if (f.includes('I =') || f.includes('I=')) return 'A'
+      if (f.includes('R =') || f.includes('R_s') || f.includes('R_m') || f.includes('X_L') || f.includes('X_C') || f.includes('Z =')) return 'Ω'
+      if (f.includes('f =') || f.includes('f_0')) return 'Hz'
+      if (f.includes('P =') || f.includes('P=')) return 'W'
+      if (f.includes('Phi')) return 'Wb'
+      return ''
+    }
+
+    inputs.forEach(function(i) { i.addEventListener('input', evalFormula) })
+    evalFormula()
+  })
+</script>
+
+<style>
+  .formula-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin: 1rem 0; font-family: 'Cairo', system-ui; }
+  .formula-display { font-size: 1.25rem; text-align: center; margin-bottom: 1rem; color: #1e293b; }
+  .variables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+  .var-input { display: flex; flex-direction: column; gap: 0.25rem; }
+  .var-input label { font-size: 0.75rem; color: #64748b; font-weight: 600; }
+  .var-input input { padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; text-align: center; }
+  .var-input input:focus { outline: 2px solid #3b82f6; border-color: #3b82f6; }
+  .result-box { background: #1e293b; color: #22c55e; padding: 0.75rem; border-radius: 8px; text-align: center; font-family: monospace; font-size: 1.1rem; }
+</style>

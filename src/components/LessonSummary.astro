@@ -1,0 +1,69 @@
+---
+import { renderLatexToSvg } from '../utils/mathjax'
+
+interface Props {
+  title: string
+  formulas: Array<{ name: string; latex: string; note: string }>
+  concepts: Array<{ term: string; definition: string }>
+  keyPoints: string[]
+}
+const { title, formulas, concepts, keyPoints } = Astro.props
+const renderedFormulas = formulas.map(f => ({
+  ...f,
+  svg: renderLatexToSvg(f.latex, false)
+}))
+---
+<section class="lesson-summary" aria-labelledby="summary-title">
+  <h2 id="summary-title">📝 ملخص الدرس: {title}</h2>
+  
+  <div class="summary-section">
+    <h3>📐 الصيغ الأساسية</h3>
+    <table>
+      <thead><tr><th>المفهوم</th><th>الصيغة</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        {renderedFormulas.map(f => (
+          <tr>
+            <td>{f.name}</td>
+            <td class="formula-cell"><Fragment set:html={f.svg} /></td>
+            <td>{f.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="summary-section">
+    <h3>💡 المفاهيم الرئيسية</h3>
+    <dl>
+      {concepts.map(c => (
+        <>
+          <dt>{c.term}</dt>
+          <dd>{c.definition}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+  
+  <div class="summary-section">
+    <h3>🎯 نقاط المراجعة السريعة</h3>
+    <ul>
+      {keyPoints.map(p => <li>{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lesson-summary { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 2px solid #f59e0b; }
+  .lesson-summary h2 { color: #92400e; margin-bottom: 1.5rem; text-align: center; border: none; padding: 0; }
+  .lesson-summary h3 { color: #b45309; border-bottom: 2px solid #f59e0b; padding-bottom: 0.25rem; margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid #fde68a; }
+  th { background: #fef3c7; color: #92400e; }
+  .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center; }
+  dl { display: grid; grid-template-columns: 180px 1fr; gap: 0.5rem 1rem; }
+  dt { font-weight: 700; color: #92400e; }
+  dd { margin: 0; color: #78350f; }
+  ul { columns: 2; column-gap: 2rem; }
+  li { margin: 0.5rem 0; color: #78350f; }
+  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } ul { columns: 1; } }
+</style>

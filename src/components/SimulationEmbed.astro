@@ -1,0 +1,25 @@
+---
+interface Props {
+  src: string
+  title: string
+  height?: number
+}
+const { src, title, height = 500 } = Astro.props
+const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);`
+---
+<div class="simulation-wrapper">
+  <iframe
+    src={src}
+    title={title}
+    allowfullscreen
+    loading="lazy"
+    style={iframeStyle}
+  ></iframe>
+  <p class="sim-caption">🔬 محاكاة تفاعلية: {title} — غيّر القيم وراقب النتيجة</p>
+</div>
+
+<style>
+  .simulation-wrapper { margin: 1.5rem 0; }
+  .sim-caption { text-align: center; color: #64748b; font-size: 0.875rem; margin-top: 0.5rem; }
+  @media (max-width: 640px) { iframe { height: 350px !important; } }
+</style>

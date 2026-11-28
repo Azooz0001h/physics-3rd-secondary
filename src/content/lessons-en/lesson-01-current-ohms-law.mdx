@@ -9,57 +9,147 @@ simulationUrl: "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
 import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
 # Basic Concepts of Electric Current & Ohm's Law
 
-## 1. Electric Current & Current Intensity
-**Electric Current:** A flow of electric charges through a conductor.
-- **Conventional Direction:** From the positive pole to the negative pole outside the source.
-- **Actual (Electronic) Direction:** Flow of free electrons from the negative pole to the positive pole.
+## 1. Electric Current & Electric Charge
+- **Electric Current:** A flow of electric charges (free electrons) moving through metallic conductors from one point to another.
+- **Electric Current Intensity ($I$):** The quantity of electric charge ($Q$) in Coulombs passing through a given cross-section of a conductor in one second ($t$).
 
-**Electric Current Intensity ($I$):** The quantity of electric charge passing through a given cross-section of a conductor in one second:
 $$I = \frac{Q}{t}$$
-where $Q = n \cdot e$ ($e = 1.6 \times 10^{-19}\text{ C}$), measured in **Amperes (A) = C/s**.
+
+- **Unit:** Measured in **Amperes (A)**, where:
+$$1\text{ Ampere} = \frac{1\text{ Coulomb}}{1\text{ Second}} = 1\text{ C/s}$$
+- **Definition of the Ampere:** The current intensity produced when a quantity of electric charge of $1\text{ C}$ passes through a cross-section of a conductor in one second.
 
 <InteractiveFormula
   lang="en"
   formula="I = Q / t"
   variables={{
-    Q: { label: "Electric Charge (Q)", unit: "C", default: "10" },
-    t: { label: "Time (t)", unit: "s", default: "2" }
+    Q: { label: "Electric Charge (Q)", unit: "C", default: "180" },
+    t: { label: "Time (t)", unit: "s", default: "60" }
   }}
 />
 
-## 2. Electric Potential Difference
-**Potential Difference ($V$):** The work done to transfer a unit charge (1 C) between two points:
+---
+
+## 2. Electric Potential Difference & Work Done
+- **Potential Difference between two points ($V$):** The work done ($W$) in Joules to transfer a quantity of electricity equal to $1\text{ C}$ ($Q$) between those two points.
+
 $$V = \frac{W}{Q}$$
-Unit: **Volt (V) = J/C**.
 
-## 3. Ohm's Law
-The current intensity passing through a conductor is directly proportional to the potential difference across its ends at **constant temperature**:
-$$V = I R$$
-where $R$ is the **electric resistance**, measured in **Ohms ($\Omega$)**.
-
-## 4. Factors Affecting Electric Resistance
-The resistance of a conductor depends on its length ($L$), cross-sectional area ($A$), material type, and temperature:
-$$R = \rho_e \frac{L}{A}$$
-- **Resistivity ($\rho_e$):** The resistance of a conductor of unit length (1 m) and unit cross-sectional area (1 m²) at a given temperature, measured in ($\Omega\cdot\text{m}$).
-- **Electrical Conductivity ($\sigma$):** The reciprocal of resistivity ($\sigma = \frac{1}{\rho_e}$), measured in ($\Omega^{-1}\cdot\text{m}^{-1}$), a characteristic property of the material.
+- **Unit:** Measured in **Volts (V)**, where:
+$$1\text{ Volt} = \frac{1\text{ Joule}}{1\text{ Coulomb}} = 1\text{ J/C}$$
+- **Definition of the Volt:** The potential difference between two points when $1\text{ J}$ of work is required to transfer $1\text{ C}$ of charge between them.
 
 <InteractiveFormula
   lang="en"
-  formula="R = rho_e * L / A"
+  formula="V = W / Q"
   variables={{
-    rho_e: { label: "Resistivity (ρe)", unit: "Ω·m", default: "1.68e-8" },
-    L: { label: "Length (L)", unit: "m", default: "2" },
-    A: { label: "Area (A)", unit: "m²", default: "1e-6" }
+    W: { label: "Work Done (W)", unit: "J", default: "24" },
+    Q: { label: "Electric Charge (Q)", unit: "C", default: "4" }
   }}
 />
 
-## 5. Interactive Simulation
+---
+
+## 3. Conventional vs. Actual (Electronic) Current Direction
+When an electric source (battery) is connected in a closed circuit, two current directions are distinguished:
+1. **Conventional Direction:** The flow of positive charges from the positive pole to the negative pole outside the source (through the external circuit).
+2. **Actual (Electronic) Direction:** The flow of negative electrons from the negative pole to the positive pole outside the source, opposite to the conventional direction.
+
+---
+
+## 4. Electric Resistance & Its Factors
+- **Electric Resistance ($R$):** The opposition encountered by an electric current as it passes through a conductor, measured in **Ohms ($\Omega$)**.
+- **Factors affecting the resistance of a homogeneous conductor:**
+  1. **Conductor length ($l$):** Directly proportional to length ($R \propto l$).
+  2. **Cross-sectional area ($A$):** Inversely proportional to cross-sectional area ($R \propto \frac{1}{A}$).
+  3. **Material type & temperature:** Depends on the resistivity ($\rho_e$) of the material.
+
+$$R = \rho_e \frac{l}{A}$$
+
+- **Resistivity ($\rho_e$):** The resistance of a conductor of the material of length $1\text{ m}$ and cross-sectional area $1\text{ m}^2$ at a given temperature:
+$$\rho_e = \frac{R \cdot A}{l} \quad (\text{unit: } \Omega \cdot \text{m})$$
+
+- **Electrical Conductivity ($\sigma$):** The reciprocal of resistivity at a given temperature, expressing the material's ability to conduct electricity:
+$$\sigma = \frac{1}{\rho_e} = \frac{l}{R \cdot A} \quad (\text{unit: } \Omega^{-1} \cdot \text{m}^{-1})$$
+
+<InteractiveFormula
+  lang="en"
+  formula="R = rho_e * l / A"
+  variables={{
+    rho_e: { label: "Resistivity (ρe)", unit: "Ω·m", default: "1.79e-8" },
+    l: { label: "Length (l)", unit: "m", default: "30" },
+    A: { label: "Cross-sectional Area (A)", unit: "m²", default: "1e-6" }
+  }}
+/>
+
+<InteractiveFormula
+  lang="en"
+  formula="sigma = 1 / rho_e"
+  variables={{
+    rho_e: { label: "Resistivity (ρe)", unit: "Ω·m", default: "1.79e-8" }
+  }}
+/>
+
+---
+
+## 5. Ohm's Law
+- **Statement:** The current intensity passing through a conductor is directly proportional to the potential difference across its ends at **constant temperature**.
+- **Mathematical Form:**
+$$V = I R \quad \iff \quad I = \frac{V}{R} \quad \iff \quad R = \frac{V}{I}$$
+
+<InteractiveFormula
+  lang="en"
+  formula="I = V / R"
+  variables={{
+    V: { label: "Potential Difference (V)", unit: "V", default: "6" },
+    R: { label: "Resistance (R)", unit: "Ω", default: "2" }
+  }}
+/>
+
+---
+
+## 6. Interactive Practice Quiz
+<InteractiveQuiz
+  lang="en"
+  title="Check Your Understanding: Current, Voltage & Ohm's Law"
+  questions={[
+    {
+      question: "When an electric current of 3 A passes through a point in a circuit, the electric charge passing in one minute equals:",
+      options: ["0.05 C", "20 C", "180 C", "60 C"],
+      correctIndex: 2,
+      explanation: "Q = I × t = 3 × 60 = 180 C."
+    },
+    {
+      question: "The potential difference in Volts required to pass a current of 3 A through a 6 Ω resistor equals:",
+      options: ["2 V", "0.5 V", "9 V", "18 V"],
+      correctIndex: 3,
+      explanation: "From Ohm's law: V = I × R = 3 × 6 = 18 V."
+    },
+    {
+      question: "If the potential difference across a 2 Ω resistor is 6 V, the current intensity passing through it equals:",
+      options: ["3 A", "12 A", "4 A", "0.33 A"],
+      correctIndex: 0,
+      explanation: "I = V / R = 6 / 2 = 3 A."
+    },
+    {
+      question: "A wire is made from the same material as another wire, with half its diameter and twice its length. What is the ratio of the second wire's resistance to the first?",
+      options: ["2", "4", "8", "16"],
+      correctIndex: 2,
+      explanation: "Half the diameter gives A₂ = A₁/4, and double the length gives l₂ = 2l₁. Thus R₂/R₁ = 2 / (1/4) = 8."
+    }
+  ]}
+/>
+
+---
+
+## 7. Interactive Simulation
 <SimulationEmbed
   lang="en"
   src="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html"
@@ -72,22 +162,23 @@ $$R = \rho_e \frac{L}{A}$$
   lang="en"
   title="Basic Concepts & Ohm's Law"
   formulas={[
-    { name: "Current Intensity", latex: "I = \\frac{Q}{t} = \\frac{n e}{t}", note: "Measured in Amperes (A)" },
-    { name: "Potential Difference", latex: "V = \\frac{W}{Q}", note: "Measured in Volts (V)" },
-    { name: "Ohm's Law", latex: "V = I R", note: "At constant temperature" },
-    { name: "Resistance", latex: "R = \\rho_e \\frac{L}{A}", note: "ρe: Resistivity" },
-    { name: "Conductivity", latex: "\\sigma = \\frac{1}{\\rho_e}", note: "Characteristic of material" }
+    { name: "Current Intensity", latex: "I = \\frac{Q}{t}", note: "Measured in Amperes (A = C/s)" },
+    { name: "Potential Difference", latex: "V = \\frac{W}{Q}", note: "Measured in Volts (V = J/C)" },
+    { name: "Ohm's Law", latex: "R = \\frac{V}{I}", note: "Measured in Ohms (Ω = V/A)" },
+    { name: "Resistivity", latex: "\\rho_e = \\frac{R \\cdot A}{l}", note: "Unit: Ω·m" },
+    { name: "Conductivity", latex: "\\sigma = \\frac{1}{\\rho_e} = \\frac{l}{R \\cdot A}", note: "Unit: Ω⁻¹·m⁻¹" }
   ]}
   concepts={[
-    { term: "Current Intensity (I)", definition: "Quantity of charge passing through a conductor cross-section per second" },
+    { term: "Current Intensity (I)", definition: "Quantity of electric charge passing through a conductor cross-section per second" },
     { term: "Potential Difference (V)", definition: "Work done to transfer 1 Coulomb of charge between two points" },
-    { term: "Resistivity (ρe)", definition: "Characteristic property of a material depending only on its type and temperature" }
+    { term: "Resistivity (ρe)", definition: "Resistance of a 1 m long, 1 m² cross-section conductor of the material at a given temperature" },
+    { term: "Conductivity (σ)", definition: "Reciprocal of resistivity, measuring how well a material conducts electricity" }
   ]}
   keyPoints={[
-    "Resistivity and conductivity do not change when length or area changes",
-    "When a wire is stretched uniformly, volume stays constant so R is proportional to L²",
-    "Ohm's law applies only at constant temperature",
-    "The product of resistivity and conductivity equals 1 (ρe · σ = 1)"
+    "Conventional current flows from + to - outside the source, opposite to electron flow",
+    "Resistivity and conductivity are characteristic material properties depending only on material and temperature",
+    "Conductor resistance is directly proportional to length and inversely proportional to cross-sectional area",
+    "Ohm's law applies to ohmic conductors at constant temperature"
   ]}
 />
 
@@ -98,9 +189,9 @@ $$R = \rho_e \frac{L}{A}$$
   lessonTitle="Basic Concepts & Ohm's Law"
   totalMinutes={14}
   sections={[
-    { title: "Current & Potential Difference", duration: "3 min", content: "Conventional vs electronic direction, I = Q/t, and V = W/Q.", visualCue: "Use InteractiveFormula for I" },
-    { title: "Ohm's Law", duration: "3 min", content: "Statement, constant temperature condition, and V-I graph slope.", visualCue: "Run PhET Ohm's Law simulation" },
-    { title: "Resistivity & Conductivity", duration: "5 min", content: "Deriving R = ρe L/A, difference between R and ρe, and wire stretching problems.", visualCue: "Adjust L and A in InteractiveFormula" },
-    { title: "Quick Review", duration: "3 min", content: "Recap all five formulas and key exam tips.", visualCue: "Walk through LessonSummary" }
+    { title: "Current & Potential Difference", duration: "3 min", content: "Define I = Q/t (Ampere), V = W/Q (Volt), and conventional vs electronic direction.", visualCue: "Use InteractiveFormula for I and V" },
+    { title: "Ohm's Law", duration: "3 min", content: "State Ohm's law, constant temperature condition, and equivalent forms V = IR, I = V/R, R = V/I.", visualCue: "Run PhET Ohm's Law simulation" },
+    { title: "Resistivity & Conductivity", duration: "5 min", content: "Factors affecting R = ρe l/A, calculating ρe and σ, and wire diameter/length ratio problems.", visualCue: "Adjust l and A in InteractiveFormula" },
+    { title: "Quiz & Review", duration: "3 min", content: "Solve interactive questions and recap all five formulas.", visualCue: "Walk through InteractiveQuiz & LessonSummary" }
   ]}
 />

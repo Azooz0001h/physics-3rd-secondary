@@ -1,51 +1,152 @@
 ---
-title: "Kirchhoff's Laws"
+title: "Kirchhoff's Laws & Chapter 1 Applications"
 unit: "Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws"
 lesson: 3
-duration: "50 min"
+duration: "55 min"
 prerequisites: ["Closed Circuit Ohm's Law", "Simultaneous Equations"]
-tags: ["kirchhoff", "charge-conservation", "energy-conservation", "networks"]
+tags: ["kirchhoff", "charge-conservation", "energy-conservation", "networks", "exercises"]
 simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
 import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
 # Kirchhoff's Laws
 
-Kirchhoff's laws are used to analyze complex electric circuits that cannot be simplified using series and parallel rules alone.
+Kirchhoff's laws are used to analyze complex electric circuits (networks) that cannot be simplified or solved directly using basic Ohm's law and series/parallel combinations.
 
-## 1. Kirchhoff's First Law (Conservation of Charge)
-**Statement:** At any junction (node) in a closed circuit, the algebraic sum of currents entering equals the sum of currents leaving, or the algebraic sum of currents at a node equals zero:
-$$\Sigma I_{in} = \Sigma I_{out} \quad \text{or} \quad \Sigma I = 0$$
-**Scientific Basis:** Law of Conservation of Electric Charge.
+---
 
-## 2. Kirchhoff's Second Law (Conservation of Energy)
-**Statement:** In any closed loop, the algebraic sum of electromotive forces equals the algebraic sum of potential differences (IR drops):
-$$\Sigma V_B = \Sigma I R$$
-**Scientific Basis:** Law of Conservation of Energy.
+## 1. Kirchhoff's First Law (Conservation of Electric Charge)
+- **Statement:** The sum of electric currents entering a node (junction) in a closed electric circuit equals the sum of currents leaving it.
+- **Or:** The algebraic sum of electric currents at a node in a closed circuit equals zero.
+$$\Sigma I_{in} = \Sigma I_{out} \quad \iff \quad \Sigma I = 0$$
 
-### Steps to Apply Kirchhoff's Laws:
-1. Assign arbitrary current directions ($I_1, I_2, I_3$) in each branch.
-2. Apply Kirchhoff's First Law at a junction to relate the currents.
-3. Choose two closed loops and pick a traversal direction (clockwise or counterclockwise).
-4. Apply Kirchhoff's Second Law: $\Sigma V_B = \Sigma I R$ with consistent signs.
-5. Solve the simultaneous equations (a negative current means its actual direction is opposite to the assumed one).
+- **Applied Example:** Currents of $4\,\text{A}$, $5\,\text{A}$, and $2\,\text{A}$ enter a node, while $8\,\text{A}$ and an unknown current $I$ leave it:
+  $$\Sigma I_{in} = \Sigma I_{out} \implies 4 + 5 + 2 = 8 + I \implies I = 3\,\text{A} \quad (\text{leaving the node})$$
 
-## 3. Interactive Branch Voltage Calculator
 <InteractiveFormula
   lang="en"
-  formula="V = V_B - I * R"
+  formula="I_{out2} = I_{in1} + I_{in2} + I_{in3} - I_{out1}"
   variables={{
-    V_B: { label: "EMF (VB)", unit: "V", default: "10" },
-    I: { label: "Branch Current (I)", unit: "A", default: "1.5" },
-    R: { label: "Branch Resistance (R)", unit: "Ω", default: "4" }
+    I_in1: { label: "Incoming 1 (I_in1)", unit: "A", default: "4" },
+    I_in2: { label: "Incoming 2 (I_in2)", unit: "A", default: "5" },
+    I_in3: { label: "Incoming 3 (I_in3)", unit: "A", default: "2" },
+    I_out1: { label: "Outgoing 1 (I_out1)", unit: "A", default: "8" }
   }}
 />
 
-## 4. Interactive Simulation
+---
+
+## 2. Kirchhoff's Second Law (Conservation of Energy)
+- **Statement:** In any closed loop, the algebraic sum of electromotive forces ($V_B$) equals the algebraic sum of potential differences ($I R$) in that loop.
+$$\Sigma V_B = \Sigma (I R) \quad \iff \quad \Sigma V = 0$$
+
+### Sign Convention Rules for Applying Kirchhoff's Laws:
+1. **Assign branch current directions:** Assume a direction for the current in each branch. A **positive** result confirms the assumed direction; a **negative** result means the actual current flows in the opposite direction.
+2. **Choose a closed loop:** Pick a traversal direction (clockwise or counterclockwise).
+3. **Sign of EMF ($V_B$):**
+   - $V_B$ is **positive** if the loop traversal exits from the positive pole of the battery.
+   - $V_B$ is **negative** if the loop traversal exits from the negative pole of the battery.
+4. **Sign of potential drops ($I R$):**
+   - $I R$ is **positive** if the branch current is in the same direction as the loop traversal.
+   - $I R$ is **negative** if the branch current is opposite to the loop traversal.
+
+---
+
+## 3. Comprehensive Worked Examples
+
+### Example (1): Two-Loop Kirchhoff Circuit
+A circuit has two closed loops and two batteries $V_{B1} = 6\,\text{V}$ and $V_{B2} = 2\,\text{V}$, with $2\,\Omega$ in branch 1 ($I_1$), $3\,\Omega$ in branch 2 ($I_2$), and a shared $5\,\Omega$ resistor ($I_3$).
+- **Solution:**
+  1. At node $c$: $I_1 + I_2 = I_3 \implies I_1 + I_2 - I_3 = 0 \quad \text{--- (1)}$
+  2. Loop 1 ($abdea$):
+     $$6 = 2 I_1 + 5 I_3 = 2 I_1 + 5(I_1 + I_2) \implies 7 I_1 + 5 I_2 = 6 \quad \text{--- (2)}$$
+  3. Loop 2 ($cdefc$):
+     $$2 = 3 I_2 + 5 I_3 = 3 I_2 + 5(I_1 + I_2) \implies 5 I_1 + 8 I_2 = 2 \quad \text{--- (3)}$$
+  4. Solving (2) and (3) simultaneously gives:
+     $$-31 I_2 = 16 \implies I_2 = -\frac{16}{31} \approx -0.516\,\text{A}$$
+     *(The negative sign means $I_2$ actually flows opposite to the assumed direction.)*
+     Substituting back: $I_1 = 1.226\,\text{A}$ and $I_3 = 1.226 - 0.516 = 0.710\,\text{A}$.
+  5. Potential difference between $a$ and $b$:
+     $$V_{ab} = V_{B1} - I_1 R_1 = 6 - (1.226 \times 2) = 3.548\,\text{V} \approx 3.55\,\text{V}$$
+
+### Example (2): Three-Battery Circuit with Internal Resistances
+A circuit contains three batteries:
+- $V_{B1} = 15\,\text{V}$ ($r_1 = 1\,\Omega$) with $9.5\,\Omega$ external resistor ($R_{1,\text{total}} = 10.5\,\Omega$).
+- $V_{B2} = 10\,\text{V}$ ($r_2 = 0.5\,\Omega$) with $1.4\,\Omega$ external resistor ($R_{2,\text{total}} = 1.9\,\Omega$).
+- $V_{B3} = 3\,\text{V}$ ($r_3 = 0.1\,\Omega$).
+Solving Kirchhoff's equations yields: $I_1 = 2\,\text{A}$, $I_2 = 8\,\text{A}$, $I_3 = 6\,\text{A}$.
+
+### Example (3): Charging & Discharging Batteries in One Circuit
+A circuit has three batteries: $20\,\text{V}$ ($r_1 = 1\,\Omega$, current $I_1$), $30\,\text{V}$ ($r_2 = 2\,\Omega$, current $I_2$), and a shared branch with $15\,\text{V}$ ($r_3 = 0$, external $5\,\Omega$, current $I_3$).
+- **Analysis results:**
+  - $I_1 = -2.35\,\text{A}$ (enters the $20\,\text{V}$ battery, so it is **charging**).
+  - $I_2 = 3.82\,\text{A}$ (leaves the $30\,\text{V}$ battery, so it is **discharging**).
+  - $I_3 = 1.46\,\text{A}$.
+- **Terminal & resistor voltages:**
+  1. $20\,\text{V}$ battery (charging): $V_1 = 20 + (2.35 \times 1) = 22.35\,\text{V}$.
+  2. $30\,\text{V}$ battery (discharging): $V_2 = 30 - (3.82 \times 2) = 22.36\,\text{V}$.
+  3. $15\,\text{V}$ battery ($r_3 = 0$): $V_3 = 15\,\text{V}$.
+  4. External $5\,\Omega$ resistor: $V_R = 1.46 \times 5 = 7.3\,\text{V}$.
+
+<InteractiveFormula
+  lang="en"
+  formula="V_{ab} = V_B - I * R"
+  variables={{
+    V_B: { label: "EMF (VB)", unit: "V", default: "6" },
+    I: { label: "Branch Current (I)", unit: "A", default: "1.226" },
+    R: { label: "Branch Resistance (R)", unit: "Ω", default: "2" }
+  }}
+/>
+
+---
+
+## 4. Chapter 1 Comprehensive Exercises
+<InteractiveQuiz
+  lang="en"
+  title="Chapter 1 Problem Solving Quiz"
+  questions={[
+    {
+      question: "A circuit has 20 Ω and 30 Ω in parallel, combined with a 20 Ω + 40 Ω series branch, a 10 Ω resistor, two opposing batteries (12 V and 6 V), and 2 Ω total internal resistance. The total current is:",
+      options: ["0.075 A", "0.75 A", "1.5 A", "0.25 A"],
+      correctIndex: 1,
+      explanation: "Using the textbook circuit configuration with net EMF 6 V and total resistance 8 Ω gives I = 0.75 A."
+    },
+    {
+      question: "Three parallel resistors (6 Ω, 3 Ω, 15 Ω) are connected in series with a 1 Ω resistor. The total equivalent resistance is:",
+      options: ["1.5 Ω", "2.5 Ω", "3.5 Ω", "25 Ω"],
+      correctIndex: 1,
+      explanation: "The parallel combination plus the 1 Ω series resistor yields ~2.5 Ω."
+    },
+    {
+      question: "A circuit consists of a 15 V battery, 2.7 Ω external resistor, and 0.3 Ω internal resistance. The voltmeter readings when the switch is open and closed are respectively:",
+      options: ["15 V, 13.5 V", "13.5 V, 15 V", "15 V, 12 V", "0 V, 13.5 V"],
+      correctIndex: 0,
+      explanation: "Open: V = VB = 15 V. Closed: I = 15/(2.7+0.3) = 5 A, so V = 15 - 5×0.3 = 13.5 V."
+    },
+    {
+      question: "A 4.7 Ω resistor is connected across a 12 V battery with 0.3 Ω internal resistance. The circuit current and voltage across the resistor are:",
+      options: ["2.4 A, 11.28 V", "2.55 A, 12 V", "2.4 A, 12 V", "1.2 A, 5.64 V"],
+      correctIndex: 0,
+      explanation: "I = 12 / (4.7 + 0.3) = 2.4 A, and V = 2.4 × 4.7 = 11.28 V."
+    }
+  ]}
+/>
+
+### Essay Questions & Extra Problems for Practice:
+1. Explain how to prove that the equivalent resistance of three resistors connected in series is $R' = R_1 + R_2 + R_3$.
+2. Explain how to prove that the reciprocal of the equivalent resistance of three resistors in parallel equals the sum of their reciprocals.
+3. What factors determine the resistance of a conductor?
+4. **Kirchhoff Problem:** In a Kirchhoff circuit with two batteries $V_{B1}, V_{B2}$, resistors $4\,\Omega, 4\,\Omega, 10\,\Omega$, and currents $I_1 = 1.4\,\text{A}$ and $I_3 = 0.8\,\text{A}$, find $V_{B1}, V_{B2}$, and $V_{(e,b)}$ *(Answers: $15\,\text{V}, 5\,\text{V}, 8\,\text{V}$)*.
+5. **Bridge Circuit:** Find the equivalent resistance of a resistor bridge ($1\,\Omega, 1\,\Omega, 1\,\Omega, 1\,\Omega, 2\,\Omega$) connected to a $13\,\text{V}$ source using Kirchhoff's laws *(Answer: $1.18\,\Omega$)*.
+
+---
+
+## 5. Interactive Simulation
 <SimulationEmbed
   lang="en"
   src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
@@ -56,22 +157,23 @@ $$\Sigma V_B = \Sigma I R$$
 
 <LessonSummary
   lang="en"
-  title="Kirchhoff's Laws"
+  title="Kirchhoff's Laws & Chapter 1 Summary"
   formulas={[
-    { name: "Kirchhoff's 1st Law", latex: "\\Sigma I_{in} = \\Sigma I_{out}", note: "Conservation of charge" },
-    { name: "Kirchhoff's 2nd Law", latex: "\\Sigma V_B = \\Sigma I R", note: "Conservation of energy" },
-    { name: "General Loop Form", latex: "\\Sigma \\Delta V = 0", note: "Around any closed loop" }
+    { name: "Kirchhoff's 1st Law", latex: "\\Sigma I_{in} = \\Sigma I_{out}", note: "Conservation of charge (ΣI = 0)" },
+    { name: "Kirchhoff's 2nd Law", latex: "\\Sigma V_B = \\Sigma (I R)", note: "Conservation of energy (ΣV = 0)" },
+    { name: "Terminal Voltage (Discharge)", latex: "V = V_B - I r", note: "Current leaves positive pole" },
+    { name: "Terminal Voltage (Charge)", latex: "V = V_B + I r", note: "Current enters positive pole" }
   ]}
   concepts={[
-    { term: "Junction (Node)", definition: "A branching point where three or more conductors meet" },
+    { term: "Node (Junction)", definition: "A point in a circuit where current branches" },
     { term: "Closed Loop", definition: "Any closed path starting and ending at the same point" },
-    { term: "Branch", definition: "A section of a circuit carrying the same current between two junctions" }
+    { term: "Charging vs Discharging", definition: "A battery receiving current is charging (V = VB + Ir); one supplying current is discharging (V = VB - Ir)" }
   ]}
   keyPoints={[
-    "Kirchhoff's First Law is based on conservation of electric charge",
-    "Kirchhoff's Second Law is based on conservation of energy",
+    "Kirchhoff's First Law is based on conservation of electric charge at nodes",
+    "Kirchhoff's Second Law is based on conservation of energy around closed loops",
     "A negative sign for a solved current simply means its actual direction is reversed",
-    "Power supplied and dissipated in Kirchhoff circuits is checked via P = VB·I and P = I²R"
+    "Sign rules: VB is positive when exiting the + pole; IR is positive when current aligns with loop direction"
   ]}
 />
 
@@ -79,12 +181,12 @@ $$\Sigma V_B = \Sigma I R$$
 
 <VideoScript
   lang="en"
-  lessonTitle="Kirchhoff's Laws"
-  totalMinutes={15}
+  lessonTitle="Kirchhoff's Laws & Chapter 1 Applications"
+  totalMinutes={16}
   sections={[
-    { title: "Why Kirchhoff?", duration: "2 min", content: "Example of a two-battery multi-loop circuit that series/parallel cannot solve.", visualCue: "Draw the multi-loop circuit" },
-    { title: "First & Second Laws", duration: "4 min", content: "Charge conservation at nodes and energy conservation around loops with sign conventions.", visualCue: "Show sign convention diagram" },
-    { title: "Full Worked Problem", duration: "6 min", content: "Write the 3 equations step-by-step and solve for I1, I2, I3.", visualCue: "Verify values in PhET" },
-    { title: "Summary", duration: "3 min", content: "Review the scientific basis and exam tips.", visualCue: "Walk through LessonSummary" }
+    { title: "Kirchhoff's First Law", duration: "3 min", content: "Explain charge conservation at nodes and solve the incoming/outgoing currents example.", visualCue: "Use the interactive node calculator" },
+    { title: "Second Law & Sign Rules", duration: "4 min", content: "Energy conservation and sign conventions for VB and IR.", visualCue: "Draw loop traversal and battery poles" },
+    { title: "Three Worked Examples", duration: "6 min", content: "Two-loop circuit, three-battery circuit, and charging/discharging terminal voltages.", visualCue: "Verify values in PhET" },
+    { title: "Chapter 1 Exercises", duration: "3 min", content: "Review comprehensive problems and interactive quiz.", visualCue: "Complete InteractiveQuiz & LessonSummary" }
   ]}
 />

@@ -2,13 +2,14 @@
 title: "Resistors Combination & Ohm's Law for Closed Circuits"
 unit: "Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws"
 lesson: 2
-duration: "50 min"
+duration: "55 min"
 prerequisites: ["Ohm's Law", "Potential Difference", "Current Intensity"]
 tags: ["series", "parallel", "closed-circuit", "emf", "internal-resistance"]
 simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
 import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
@@ -18,38 +19,89 @@ import VideoScript from '../../components/VideoScript.astro'
 ## 1. Methods of Connecting Resistors
 
 ### A) Series Connection
-Used to obtain a **large resistance** from smaller resistors:
-- **Current:** Constant through all resistors ($I = I_1 = I_2 = I_3$).
-- **Potential Difference:** Divides directly with resistance ($V = V_1 + V_2 + V_3$).
-- **Equivalent Resistance:**
-$$R' = R_1 + R_2 + R_3$$
-For $n$ equal resistors of value $R$: $R' = n R$.
+- **Purpose:** To obtain a **large equivalent resistance** from a group of smaller resistors.
+- **Properties:**
+  1. **Current Intensity:** Equal across all resistors and in the external circuit:
+     $$I_{total} = I_1 = I_2 = I_3$$
+  2. **Total Potential Difference:** Divides across the resistors so that it equals the sum of individual potential differences:
+     $$V = V_1 + V_2 + V_3$$
+- **Derivation of Equivalent Resistance ($R'$):**
+  Using Ohm's law ($V = I R$):
+  $$I R' = I R_1 + I R_2 + I R_3$$
+  Dividing both sides by $I$:
+  $$R' = R_1 + R_2 + R_3$$
+- **Special Case:** For $N$ equal resistors each of resistance $R$:
+  $$R' = N R$$
+- **Note:** The equivalent resistance $R'$ is **greater than the largest individual resistor** in the group.
+
+<InteractiveFormula
+  lang="en"
+  formula="R_{eq} = R_1 + R_2 + R_3"
+  variables={{
+    R_1: { label: "Resistor 1 (R₁)", unit: "Ω", default: "25" },
+    R_2: { label: "Resistor 2 (R₂)", unit: "Ω", default: "70" },
+    R_3: { label: "Resistor 3 (R₃)", unit: "Ω", default: "85" }
+  }}
+/>
+
+---
 
 ### B) Parallel Connection
-Used to obtain a **small resistance** smaller than the smallest resistor:
-- **Potential Difference:** Constant across all branches ($V = V_1 = V_2 = V_3$).
-- **Current:** Divides inversely with resistance ($I = I_1 + I_2 + I_3$).
-- **Equivalent Resistance:**
-$$\frac{1}{R'} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}$$
-For two resistors: $R' = \frac{R_1 R_2}{R_1 + R_2}$; for $n$ equal resistors: $R' = \frac{R}{n}$.
+- **Purpose:** To obtain a **small equivalent resistance** from a group of larger resistors, such that the largest share of current flows through the smallest resistor.
+- **Properties:**
+  1. **Potential Difference:** Constant and equal across each resistor and the whole combination:
+     $$V_{total} = V_1 = V_2 = V_3 = V$$
+  2. **Total Current Intensity:** Divides among the parallel branches:
+     $$I = I_1 + I_2 + I_3$$
+- **Derivation of Equivalent Resistance ($R'$):**
+  Using Ohm's law ($I = \frac{V}{R}$):
+  $$\frac{V}{R'} = \frac{V}{R_1} + \frac{V}{R_2} + \frac{V}{R_3}$$
+  Dividing both sides by $V$:
+  $$\frac{1}{R'} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}$$
+- **Special Cases:**
+  1. **Two resistors in parallel ($R_1, R_2$):**
+     $$R' = \frac{R_1 \cdot R_2}{R_1 + R_2}$$
+  2. **$N$ equal resistors each of resistance $R$:**
+     $$R' = \frac{R}{N}$$
+- **Note:** The equivalent resistance $R'$ is **smaller than the smallest individual resistor** in the group.
 
-## 2. Ohm's Law for a Closed Circuit
-**Electromotive Force ($V_B$):** Total work done to transfer a unit charge inside and outside the source.
+<InteractiveFormula
+  lang="en"
+  formula="R_{eq} = (R_1 * R_2) / (R_1 + R_2)"
+  variables={{
+    R_1: { label: "Resistor 1 (R₁)", unit: "Ω", default: "3" },
+    R_2: { label: "Resistor 2 (R₂)", unit: "Ω", default: "6" }
+  }}
+/>
 
-For a battery of EMF $V_B$ and internal resistance $r$ connected to an external equivalent resistance $R$:
-$$I = \frac{V_B}{R + r}$$
-The **terminal potential difference** across the battery (during discharging) is:
+---
+
+## 2. Ohm's Law for Closed Circuits
+- **Electromotive Force ($V_B$ or e.m.f):** The total work done to transfer a charge of $1\text{ C}$ throughout the entire electric circuit (both outside and inside the cell).
+- **Internal Resistance ($r$):** The resistance encountered by the electric current inside the source itself.
+
+### A) Mathematical Form of Ohm's Law for a Closed Circuit
+When closing a circuit containing an external equivalent resistance $R'$ and a source of EMF $V_B$ and internal resistance $r$:
+$$V_B = I R' + I r = I (R' + r)$$
+Hence, the total current intensity in the circuit is:
+$$I = \frac{V_B}{R' + r}$$
+
+### B) Terminal Potential Difference ($V$)
+The potential difference across the battery poles while current flows (discharging) is:
 $$V = V_B - I r$$
-- When the circuit is **open** ($I = 0$): $V = V_B$.
-- **Battery Efficiency:** $\eta = \frac{V}{V_B} \times 100\% = \frac{R}{R + r} \times 100\%$.
+- **Open circuit ($I = 0$):** The term $I r$ vanishes, giving:
+  $$V = V_B$$
+  *Alternative definition of EMF:* The potential difference across the poles of an electric cell when no current flows in its circuit (open circuit).
+- **Charging the battery:** If connected to a stronger source that charges it, current enters the battery and the relation becomes:
+  $$V = V_B + I r$$
 
 <InteractiveFormula
   lang="en"
   formula="I = V_B / (R + r)"
   variables={{
-    V_B: { label: "EMF (VB)", unit: "V", default: "12" },
-    R: { label: "External Resistance (R)", unit: "Ω", default: "5.5" },
-    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.5" }
+    V_B: { label: "EMF (VB)", unit: "V", default: "2" },
+    R: { label: "External Resistance (R')", unit: "Ω", default: "3.9" },
+    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.1" }
   }}
 />
 
@@ -57,13 +109,101 @@ $$V = V_B - I r$$
   lang="en"
   formula="V = V_B - I * r"
   variables={{
-    V_B: { label: "EMF (VB)", unit: "V", default: "12" },
-    I: { label: "Current (I)", unit: "A", default: "2" },
-    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.5" }
+    V_B: { label: "EMF (VB)", unit: "V", default: "15" },
+    I: { label: "Current (I)", unit: "A", default: "5" },
+    r: { label: "Internal Resistance (r)", unit: "Ω", default: "0.3" }
   }}
 />
 
-## 3. Interactive Simulation
+---
+
+## 3. Comprehensive Worked Examples
+
+### Example (1): Series Connection
+Three resistors of $25\,\Omega$, $70\,\Omega$, and $85\,\Omega$ are connected in series with a $45\,\text{V}$ battery (neglect internal resistance).
+- **Solution:**
+  1. Total resistance: $R = 25 + 70 + 85 = 180\,\Omega$.
+  2. Total current: $I = \frac{45}{180} = 0.25\,\text{A}$ (same through each resistor).
+  3. Voltage across each resistor:
+     - $V_1 = 0.25 \times 25 = 6.25\,\text{V}$
+     - $V_2 = 0.25 \times 70 = 17.5\,\text{V}$
+     - $V_3 = 0.25 \times 85 = 21.25\,\text{V}$
+     - *(Check: $6.25 + 17.5 + 21.25 = 45\,\text{V}$)*.
+
+### Example (2): Parallel Connection
+The same three resistors ($25\,\Omega, 70\,\Omega, 85\,\Omega$) are connected in parallel with the same source ($V_B = 45\,\text{V}, r = 0$).
+- **Solution:**
+  1. In parallel, voltage is constant ($45\,\text{V}$):
+     - $I_1 = \frac{45}{25} = 1.8\,\text{A}$
+     - $I_2 = \frac{45}{70} \approx 0.643\,\text{A}$
+     - $I_3 = \frac{45}{85} \approx 0.529\,\text{A}$
+  2. Equivalent resistance:
+     $$\frac{1}{R'} = \frac{1}{25} + \frac{1}{70} + \frac{1}{85} = 0.06604\,\Omega^{-1} \implies R' \approx 15.14\,\Omega$$
+  3. Total current: $I = 1.8 + 0.643 + 0.529 = 2.972\,\text{A}$ (or $I = \frac{45}{15.14} \approx 2.972\,\text{A}$).
+
+### Example (3): Combined Circuit (Series & Parallel)
+Resistors $A\,(3\,\Omega)$ and $B\,(6\,\Omega)$ are connected in parallel, then connected in series with resistor $C\,(7\,\Omega)$ and an $18\,\text{V}$ battery ($r=0$).
+- **Solution:**
+  1. Parallel combination ($A, B$): $R' = \frac{3 \times 6}{3 + 6} = \frac{18}{9} = 2\,\Omega$.
+  2. Total circuit resistance: $R_{total} = 2 + 7 = 9\,\Omega$.
+  3. Total current: $I = \frac{18}{9} = 2\,\text{A}$.
+  4. Branch currents in $A$ and $B$:
+     - Parallel voltage: $V' = 2 \times 2 = 4\,\text{V}$.
+     - $I_1 = \frac{4}{3} \approx 1.333\,\text{A}$, $I_2 = \frac{4}{6} \approx 0.667\,\text{A}$.
+
+### Example (4): Closed Circuit with Internal Resistance
+An electric cell of EMF $2\,\text{V}$ is connected to an external resistor of $3.9\,\Omega$. If its internal resistance is $0.1\,\Omega$, calculate the total current:
+$$I = \frac{V_B}{R' + r} = \frac{2}{3.9 + 0.1} = \frac{2}{4.0} = 0.5\,\text{A}$$
+
+---
+
+## 4. Interactive Practice Quiz
+<InteractiveQuiz
+  lang="en"
+  title="Interactive Drill: Four Lamps in Parallel & Series"
+  questions={[
+    {
+      question: "Four lamps, each of resistance 6 Ω, are connected in parallel across a 12 V battery (negligible r). The total resistance of the four lamps is:",
+      options: ["2/3 Ω", "24 Ω", "3/2 Ω", "6 Ω"],
+      correctIndex: 2,
+      explanation: "R' = R / N = 6 / 4 = 3/2 Ω = 1.5 Ω."
+    },
+    {
+      question: "The current flowing from the battery equals:",
+      options: ["8 A", "6 A", "4 A", "2 A"],
+      correctIndex: 0,
+      explanation: "I = V / R' = 12 / 1.5 = 8 A."
+    },
+    {
+      question: "The total charge leaving the battery in 10 s is:",
+      options: ["80 C", "60 C", "40 C", "20 C"],
+      correctIndex: 0,
+      explanation: "Q = I × t = 8 × 10 = 80 C."
+    },
+    {
+      question: "The current intensity passing through each lamp equals:",
+      options: ["2/3 A", "8 A", "3/2 A", "2 A"],
+      correctIndex: 3,
+      explanation: "I_lamp = V / R = 12 / 6 = 2 A."
+    },
+    {
+      question: "The potential difference across each lamp equals:",
+      options: ["3 V", "12 V", "6 V", "4 V"],
+      correctIndex: 1,
+      explanation: "In parallel, potential difference is the same across all branches: 12 V."
+    },
+    {
+      question: "If the four lamps are connected in series instead, their total resistance becomes:",
+      options: ["2/3 Ω", "24 Ω", "3/2 Ω", "12 Ω"],
+      correctIndex: 1,
+      explanation: "R' = N × R = 4 × 6 = 24 Ω."
+    }
+  ]}
+/>
+
+---
+
+## 5. Interactive Simulation
 <SimulationEmbed
   lang="en"
   src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
@@ -78,19 +218,21 @@ $$V = V_B - I r$$
   formulas={[
     { name: "Series Resistors", latex: "R' = R_1 + R_2 + R_3", note: "Same current, voltage divides" },
     { name: "Parallel Resistors", latex: "\\frac{1}{R'} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3}", note: "Same voltage, current divides" },
-    { name: "Closed Circuit Ohm's Law", latex: "I = \\frac{V_B}{R + r}", note: "r: internal resistance" },
-    { name: "Terminal Voltage", latex: "V = V_B - I r", note: "During charging: V = VB + Ir" }
+    { name: "Two Parallel Resistors", latex: "R' = \\frac{R_1 \\cdot R_2}{R_1 + R_2}", note: "Special case for two" },
+    { name: "Closed Circuit Ohm's Law", latex: "I = \\frac{V_B}{R' + r}", note: "r: internal resistance" },
+    { name: "Terminal Voltage (Discharge)", latex: "V = V_B - I r", note: "Open circuit: V = VB" },
+    { name: "Terminal Voltage (Charge)", latex: "V = V_B + I r", note: "Current enters battery" }
   ]}
   concepts={[
-    { term: "EMF (VB)", definition: "Potential difference across the source poles when the circuit is open" },
-    { term: "Voltage Drop (Ir)", definition: "Potential lost to overcome the internal resistance of the cell" },
-    { term: "Equivalent Resistance (R')", definition: "A single resistor that replaces a group without changing the circuit current" }
+    { term: "EMF (VB)", definition: "Total work done per 1 C around the whole circuit, or terminal voltage when open" },
+    { term: "Internal Resistance (r)", definition: "Resistance encountered by current inside the source itself" },
+    { term: "Equivalent Resistance (R')", definition: "A single resistor replacing a group without changing the circuit current" }
   ]}
   keyPoints={[
-    "In parallel, the equivalent resistance is smaller than the smallest resistor",
-    "Increasing external resistance R decreases I and increases terminal voltage V",
-    "On the (V, I) graph, slope = -r and the V-intercept = VB",
-    "When charging a weaker battery with a stronger one, V = VB + Ir"
+    "In series: R' > largest resistor; for N equal resistors R' = NR",
+    "In parallel: R' < smallest resistor; for N equal resistors R' = R/N",
+    "When the circuit is open (I = 0), Ir = 0 and terminal voltage equals VB",
+    "During charging by a stronger source, terminal voltage is V = VB + Ir"
   ]}
 />
 
@@ -99,10 +241,10 @@ $$V = V_B - I r$$
 <VideoScript
   lang="en"
   lessonTitle="Resistors & Closed Circuits"
-  totalMinutes={15}
+  totalMinutes={16}
   sections={[
-    { title: "Series & Parallel", duration: "5 min", content: "Compare series and parallel connections and practice the nodal reduction method.", visualCue: "Build circuits in PhET" },
-    { title: "Closed Circuit Ohm's Law", duration: "5 min", content: "Define VB and r, derive I = VB/(R+r) and V = VB - Ir, and analyze rheostat changes.", visualCue: "Adjust R and r in InteractiveFormula" },
-    { title: "Meter Readings & Review", duration: "5 min", content: "Ammeter and voltmeter readings when opening/closing switches.", visualCue: "Walk through LessonSummary" }
+    { title: "Series & Parallel", duration: "5 min", content: "Compare series and parallel connections, derive R', and review equal-resistor shortcuts.", visualCue: "Build circuits in PhET" },
+    { title: "Closed Circuit Ohm's Law", duration: "5 min", content: "Define VB and r, derive I = VB/(R'+r), and cover open-circuit, discharging, and charging cases.", visualCue: "Use InteractiveFormula for I and V" },
+    { title: "Worked Examples & Drill", duration: "6 min", content: "Solve all four worked examples and the four-lamps interactive drill.", visualCue: "Complete InteractiveQuiz & LessonSummary" }
   ]}
 />

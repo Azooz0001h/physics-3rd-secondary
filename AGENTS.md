@@ -39,3 +39,5 @@ prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool
 - Browse docs.astro.build unless the task is Astro config itself
 - Explore the repo. AGENTS.md + STATE.md is ALL the context you need
 - Update STATE.md (5 lines: done / next / issues / last commit) before finishing any task
+- Read package-lock.json, dist/, node_modules/, .astro/
+- Explore the repo. AGENTS.md + STATE.md is ALL the context you need

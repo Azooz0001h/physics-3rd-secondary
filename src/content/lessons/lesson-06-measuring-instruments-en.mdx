@@ -1,0 +1,256 @@
+---
+title: "Electrical Measuring Instruments: Galvanometer, Ammeter, and Voltmeter"
+unit: "Chapter 2: Magnetic Effect of Electric Current and Electrical Measuring Instruments"
+lesson: 6
+duration: "50 min"
+prerequisites: ["Ohm's Law", "Force on current-carrying wire", "Torque", "Series and parallel"]
+tags: ["Galvanometer", "Ammeter", "Voltmeter", "Shunt", "Multiplier", "Ohms per volt", "Sensitivity"]
+simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
+---
+
+import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
+import LessonSummary from '../../components/LessonSummary.astro'
+import VideoScript from '../../components/VideoScript.astro'
+
+# Electrical Measuring Instruments: Converting Galvanometer to Ammeter and Voltmeter
+
+> **Basis:** The moving coil galvanometer is the **heart** of analog measuring instruments. It is a very sensitive device that measures small currents (microampere - milliampere). By connecting appropriate resistors to it, we convert it into:
+> - **Ammeter:** For measuring large currents (connected in parallel with a shunt resistor)
+> - **Voltmeter:** For measuring potential differences (connected in series with a multiplier resistor)
+
+---
+
+## 1. Moving Coil Galvanometer — Quick Review
+
+- **Principle:** A coil suspended in a radial magnetic field; when current $I_g$ passes through it, it produces torque $\tau = B I_g A N$, balanced by restoring torque $c\theta$.
+- **Deflection-current relation:** $\theta = \frac{B A N}{c} I_g = S I_g$, where $S$ is sensitivity.
+- **Full-scale deflection current ($I_g$):** Maximum current passing through the galvanometer coil causing maximum deflection (maximum reading).
+- **Galvanometer coil resistance ($R_g$):** Ohmic resistance of the galvanometer coil itself.
+- **Voltage across galvanometer at full-scale deflection:** $V_g = I_g R_g$ (a very small voltage, e.g., $50\text{ mV}$).
+
+---
+
+## 2. Converting Galvanometer to Ammeter — Shunt Resistor
+
+**Idea:** We pass **most of the current** through a small resistance $R_s$ (shunt) connected **in parallel** with the galvanometer, and only a small current $I_g$ passes through the galvanometer.
+
+### Circuit diagram:
+```
+      I (total current)
+       │
+       ├───[ R_s ]───┤
+       │             │
+       └───[ R_g ]───┘  ← galvanometer (I_g)
+```
+
+### Derivation of shunt resistance $R_s$:
+At full-scale deflection, current through galvanometer is $I_g$, and through shunt is $I - I_g$, and voltage across both is equal (parallel):
+$$V_g = V_s$$
+$$I_g R_g = (I - I_g) R_s$$
+$$\therefore R_s = \frac{I_g R_g}{I - I_g} \approx \frac{I_g R_g}{I} \quad (\text{since } I \gg I_g)$$
+
+### Important notes:
+1. **$R_s$ is a very small resistance** (fractions of an ohm) so it takes most of the current.
+2. **Equivalent resistance of ammeter:** $R_A = \frac{R_g R_s}{R_g + R_s} \approx R_s$ (very small).
+3. **Connection rule:** Ammeter is connected **in series** in the circuit being measured.
+4. **Measurement range:** Can make a multi-range ammeter using multiple shunts (range selector switch).
+
+<InteractiveFormula
+  formula="R_s = (I_g * R_g) / (I - I_g)"
+  variables={{
+    I_g: { label: "Galvanometer full-scale current (I_g)", unit: "A", default: "0.001" },
+    R_g: { label: "Galvanometer resistance (R_g)", unit: "Ω", default: "50" },
+    I: { label: "Required ammeter range (I)", unit: "A", default: "10" }
+  }}
+/>
+
+---
+
+## 3. Converting Galvanometer to Voltmeter — Multiplier Resistor
+
+**Idea:** We connect a large resistance $R_m$ (multiplier) **in series** with the galvanometer, so it takes most of the voltage, and only a small current $I_g$ passes through the galvanometer.
+
+### Circuit diagram:
+```
+   V (measured voltage)
+    │
+    ├───[ R_m ]───[ R_g ]───┤  ← galvanometer (I_g)
+    │                       │
+    └───────────────────────┘
+```
+
+### Derivation of multiplier resistance $R_m$:
+At full-scale deflection, current in circuit is $I_g$, and total voltage is $V$:
+$$V = I_g (R_m + R_g)$$
+$$\therefore R_m = \frac{V}{I_g} - R_g \approx \frac{V}{I_g} \quad (\text{since } R_m \gg R_g)$$
+
+### Important notes:
+1. **$R_m$ is a very large resistance** (kilo-ohms) so it takes most of the voltage.
+2. **Equivalent resistance of voltmeter:** $R_V = R_m + R_g \approx R_m$ (very large).
+3. **Connection rule:** Voltmeter is connected **in parallel** across the element whose voltage is measured.
+4. **Voltmeter sensitivity (ohms/volt):** $\frac{R_V}{V} = \frac{1}{I_g}$ — **measure of voltmeter quality**. Higher sensitivity (ohms/volt) → less current drawn from circuit → less effect on measurement.
+
+<InteractiveFormula
+  formula="R_m = V / I_g - R_g"
+  variables={{
+    V: { label: "Required voltmeter range (V)", unit: "V", default: "100" },
+    I_g: { label: "Galvanometer full-scale current (I_g)", unit: "A", default: "0.001" },
+    R_g: { label: "Galvanometer resistance (R_g)", unit: "Ω", default: "50" }
+  }}
+/>
+
+---
+
+## 4. Summary Comparison: Ammeter vs. Voltmeter
+
+| Property | **Ammeter** | **Voltmeter** |
+|----------|-------------|---------------|
+| **Added resistance** | Shunt $R_s$ (small) | Multiplier $R_m$ (large) |
+| **Connection method** | **In series** with load | **In parallel** across load |
+| **Equivalent resistance** | $R_A \approx R_s$ (very small) | $R_V \approx R_m$ (very large) |
+| **Calculated value** | $R_s = \frac{I_g R_g}{I - I_g}$ | $R_m = \frac{V}{I_g} - R_g$ |
+| **Purpose** | Most current passes through $R_s$ | Most voltage drops across $R_m$ |
+| **Sensitivity (ohms/volt)** | — | $\frac{1}{I_g}$ |
+
+---
+
+## 5. Multi-range Ammeter and Voltmeter
+
+### Multi-range ammeter:
+- Uses **multiple shunt resistors** $R_{s1}, R_{s2}, R_{s3}...$ with a range selector switch.
+- Each shunt gives a different range: $I_1, I_2, I_3...$
+- **Note:** When changing range, galvanometer remains connected to circuit (make-before-break switch).
+
+### Multi-range voltmeter:
+- Uses **multiple multiplier resistors** $R_{m1}, R_{m2}, R_{m3}...$ in series with galvanometer.
+- Each multiplier gives a different range: $V_1, V_2, V_3...$
+- Can also use **cumulative multiplier** (single resistor added successively).
+
+---
+
+## 6. Digital Measuring Instruments (Digital Multimeters - DMM)
+
+In modern digital devices:
+- No moving coil galvanometer.
+- Current is measured by measuring voltage across a **precision resistor (shunt)** inside the device.
+- Voltage is measured directly by an **analog-to-digital converter (ADC)** circuit.
+- **Advantages:** High accuracy, very high input resistance ($10\text{ M}\Omega$ for voltmeter), no mechanical errors, digital display.
+
+---
+
+## 7. Solved Examples
+
+### Example (1): Designing an ammeter
+Galvanometer $R_g = 50\,\Omega$, $I_g = 1\text{ mA}$. Required to convert it to an ammeter measuring up to $10\text{ A}$. Calculate shunt resistance $R_s$ and ammeter equivalent resistance.
+
+**Solution:**
+$$R_s = \frac{I_g R_g}{I - I_g} = \frac{0.001 \times 50}{10 - 0.001} = \frac{0.05}{9.999} \approx 0.005\,\Omega = 5\text{ m}\Omega$$
+$$R_A = \frac{R_g R_s}{R_g + R_s} = \frac{50 \times 0.005}{50.005} \approx 0.005\,\Omega$$
+
+---
+
+### Example (2): Designing a voltmeter
+Same galvanometer ($R_g = 50\,\Omega$, $I_g = 1\text{ mA}$). Required to convert it to a voltmeter measuring up to $100\text{ V}$. Calculate multiplier resistance $R_m$, voltmeter equivalent resistance, and sensitivity (ohms/volt).
+
+**Solution:**
+$$R_m = \frac{V}{I_g} - R_g = \frac{100}{0.001} - 50 = 100000 - 50 = 99950\,\Omega \approx 100\,\text{k}\Omega$$
+$$R_V = R_m + R_g \approx 100\,\text{k}\Omega$$
+$$\text{Sensitivity} = \frac{R_V}{V} = \frac{100000}{100} = 1000\,\Omega/\text{V} \quad (\text{or } \frac{1}{I_g} = \frac{1}{0.001} = 1000\,\Omega/\text{V})$$
+
+---
+
+### Example (3): Multi-range voltmeter
+Galvanometer $R_g = 20\,\Omega$, $I_g = 50\,\mu\text{A}$. Required to make it a voltmeter with three ranges: $10\text{ V}$, $50\text{ V}$, $250\text{ V}$. Calculate values of three multipliers (using cumulative method).
+
+**Solution:**
+- For $10\text{ V}$ range: $R_1 = \frac{10}{50 \times 10^{-6}} - 20 = 200000 - 20 = 199980\,\Omega \approx 200\,\text{k}\Omega$
+- For $50\text{ V}$ range: total resistance $= \frac{50}{50 \times 10^{-6}} = 1\,\text{M}\Omega$, so $R_2 = 1\,\text{M}\Omega - 200\,\text{k}\Omega - 20 \approx 800\,\text{k}\Omega$
+- For $250\text{ V}$ range: total resistance $= \frac{250}{50 \times 10^{-6}} = 5\,\text{M}\Omega$, so $R_3 = 5\,\text{M}\Omega - 1\,\text{M}\Omega = 4\,\text{M}\Omega$
+
+---
+
+### Example (4): Voltmeter effect on circuit (measurement errors)
+Circuit has a $12\text{ V}$ battery and two resistors $R_1 = 10\,\text{k}\Omega$ and $R_2 = 10\,\text{k}\Omega$ in series. A voltmeter with sensitivity $20\,\text{k}\Omega/\text{V}$ on $15\text{ V}$ range is connected to measure voltage across $R_2$. Calculate the reading and percentage error.
+
+**Solution:**
+- Voltmeter resistance: $R_V = 20000 \times 15 = 300\,\text{k}\Omega$
+- Without voltmeter: $V_2 = \frac{10}{20} \times 12 = 6\text{ V}$
+- With voltmeter (in parallel with $R_2$): $R_{2,\text{eq}} = \frac{10 \times 300}{310} = 9.68\,\text{k}\Omega$
+- Reading: $V_2' = \frac{9.68}{19.68} \times 12 = 5.9\text{ V}$
+- Percentage error: $\frac{6 - 5.9}{6} \times 100\% = 1.67\%$
+
+---
+
+<InteractiveQuiz
+  title="Quick Quiz: Measuring Instruments"
+  questions={[
+    {
+      question: "To convert a galvanometer to an ammeter, shunt resistance is connected:",
+      options: ["In series with galvanometer", "In parallel with galvanometer", "Instead of galvanometer", "In series with load only"],
+      correctIndex: 1,
+      explanation: "Shunt (current divider) is connected in parallel to bypass most current"
+    },
+    {
+      question: "Equivalent resistance of ammeter is:",
+      options: ["Very large", "Very small", "Equal to galvanometer resistance", "Infinite"],
+      correctIndex: 1,
+      explanation: "R_A ≈ R_s (small shunt) so it doesn't affect circuit current"
+    },
+    {
+      question: "Voltmeter sensitivity (ohms/volt) equals:",
+      options: ["I_g", "1/I_g", "R_g/I_g", "V/I_g"],
+      correctIndex: 1,
+      explanation: "Sensitivity = R_V/V = 1/I_g; higher sensitivity = less current drawn = less circuit effect"
+    },
+    {
+      question: "A voltmeter with sensitivity 1000 Ω/V on 100 V range, equivalent resistance:",
+      options: ["100 Ω", "1 kΩ", "100 kΩ", "1 MΩ"],
+      correctIndex: 2,
+      explanation: "R_V = sensitivity × range = 1000 × 100 = 100 kΩ"
+    }
+  ]}
+/>
+
+---
+
+<LessonSummary
+  title="Electrical Measuring Instruments: Galvanometer, Ammeter, Voltmeter"
+  formulas={[
+    { name: "Shunt resistance", latex: "R_s = \\frac{I_g R_g}{I - I_g} \\approx \\frac{I_g R_g}{I}", note: "In parallel, small resistance" },
+    { name: "Ammeter resistance", latex: "R_A = \\frac{R_g R_s}{R_g + R_s} \\approx R_s", note: "Very small" },
+    { name: "Multiplier resistance", latex: "R_m = \\frac{V}{I_g} - R_g \\approx \\frac{V}{I_g}", note: "In series, large resistance" },
+    { name: "Voltmeter resistance", latex: "R_V = R_m + R_g \\approx R_m", note: "Very large" },
+    { name: "Voltmeter sensitivity", latex: "\\text{Sensitivity} = \\frac{R_V}{V} = \\frac{1}{I_g}", note: "Unit: ohms/volt, quality measure" },
+    { name: "Multi-range (cumulative)", latex: "R_{\\text{total}} = \\frac{V_{\\text{range}}}{I_g}", note: "Multipliers added successively" }
+  ]}
+  concepts={[
+    { term: "Full-scale deflection current (I_g)", definition: "Maximum current in galvanometer coil causing maximum deflection" },
+    { term: "Shunt resistor", definition: "Small resistance in parallel that bypasses most current (for ammeter)" },
+    { term: "Multiplier resistor", definition: "Large resistance in series that takes most voltage (for voltmeter)" },
+    { term: "Voltmeter sensitivity", definition: "Ohms/volt = 1/I_g; higher = better quality, less circuit loading" },
+    { term: "Make-before-break switch", definition: "Range switch that doesn't disconnect galvanometer while changing ranges" }
+  ]}
+  keyPoints={[
+    "Ammeter: shunt R_s in parallel → R_A small → connect in series",
+    "Voltmeter: multiplier R_m in series → R_V large → connect in parallel",
+    "R_s = I_g R_g / (I - I_g), R_m = V/I_g - R_g",
+    "Voltmeter sensitivity = 1/I_g (ohms/volt) — key quality spec",
+    "Multi-range ammeter: multiple shunts, multi-range voltmeter: multiple multipliers",
+    "Digital multimeter (DMM): no galvanometer, 10 MΩ input, high accuracy"
+  ]}
+/>
+
+---
+
+<VideoScript
+  lessonTitle="Electrical Measuring Instruments: Galvanometer, Ammeter, and Voltmeter"
+  totalMinutes={16}
+  sections={[
+    { title: "From galvanometer to ammeter", duration: "4 min", content: "Galvanometer review, shunt resistor R_s in parallel, derivation R_s = I_g R_g/(I-I_g), ammeter resistance is small.", visualCue: "Build ammeter circuit in PhET" },
+    { title: "From galvanometer to voltmeter", duration: "4 min", content: "Multiplier resistor R_m in series, derivation R_m = V/I_g - R_g, voltmeter resistance is large, sensitivity = 1/I_g.", visualCue: "Change voltmeter range in PhET" },
+    { title: "Comparison and multi-range instruments", duration: "4 min", content: "Comparison table, multi-range ammeter/voltmeter, range selector switches, digital multimeters DMM.", visualCue: "Show real/simulated DMM" },
+    { title: "Examples and review", duration: "4 min", content: "Four solved examples (ammeter, voltmeter, multi-range, measurement error), InteractiveQuiz, LessonSummary.", visualCue: "InteractiveQuiz + LessonSummary" }
+  ]}
+/>

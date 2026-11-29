@@ -58,6 +58,7 @@ const t = isEn
 </div>
 
 <style>
+  .overlay, .overlay * { box-sizing: border-box; }
   .overlay {
     position: fixed;
     inset: 0;
@@ -69,6 +70,8 @@ const t = isEn
     font-family: 'Cairo', system-ui;
   }
   html[lang="en"] .overlay { font-family: 'Inter', system-ui, sans-serif; }
+
+  .overlay[hidden] { display: none; }
 
   .scrim {
     position: absolute;
@@ -84,7 +87,6 @@ const t = isEn
     background: white;
     border-radius: 16px;
     padding: 2rem;
-    max-width: 92vw;
     width: 100%;
     max-width: 420px;
     box-shadow: 0 24px 48px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);

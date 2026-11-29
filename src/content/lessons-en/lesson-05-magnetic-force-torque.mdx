@@ -1,97 +1,267 @@
 ---
-title: "Magnetic Force & Magnetic Torque"
-unit: "Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments"
+title: "Magnetic Force and Torque on a Current-Carrying Conductor"
+unit: "Chapter 2: Magnetic Effect of Electric Current and Electrical Measuring Instruments"
 lesson: 5
-duration: "50 min"
-prerequisites: ["Magnetic Field of Current", "Right-Hand Rule"]
-tags: ["magnetic-force", "fleming-left-hand", "parallel-wires", "torque", "dipole-moment"]
-simulationUrl: "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
+duration: "55 min"
+prerequisites: ["Magnetic field of current", "Lorentz force", "Vectors", "Torque"]
+tags: ["Magnetic force", "Current-carrying wire", "Fleming's left-hand rule", "Torque", "Coil in field", "Moving coil galvanometer"]
+simulationUrl: "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html"
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
-# Magnetic Force & Magnetic Torque
+# Magnetic Force on a Conductor Carrying Electric Current
 
-## 1. Magnetic Force on a Current-Carrying Wire
-When a wire of length $\ell$ carrying current $I$ is placed in a uniform magnetic field $B$ at angle $\theta$:
-$$F = B I \ell \sin\theta$$
-- Zero force when the wire is **parallel** to the field ($\theta = 0^\circ$).
-- Maximum force when **perpendicular** to the field ($\theta = 90^\circ$).
-- **Direction:** **Fleming's Left-Hand Rule** (Thumb = Motion/Force, First finger = Field, Second finger = Current).
+> **Physical basis:** A magnetic field exerts force on moving charges (electrons in a wire). Since current is moving charges, a wire carrying current placed in a magnetic field experiences a **magnetic force**.
+
+---
+
+## 1. Force on a Straight Wire in a Uniform Magnetic Field
+
+### Mathematical expression:
+$$F = B I \ell \sin\theta = B I \ell \sin\alpha$$
+Where:
+- $B$: Magnetic flux density (tesla)
+- $I$: Current intensity (ampere)
+- $\ell$: Length of the wire **inside the field** (meter)
+- $\theta$: Angle between **current direction** and **magnetic field lines**
+- $\alpha$: Angle between **wire** and **field lines** (for a straight wire, $\alpha = \theta$)
+
+### Special cases:
+| Wire position | Angle | Force value | Force direction |
+|---------------|-------|-------------|-----------------|
+| **Perpendicular to field** | $\theta = 90^\circ$ | **$F_{\max} = B I \ell$** (maximum) | Perpendicular to wire and field |
+| **Parallel to field** | $\theta = 0^\circ$ or $180^\circ$ | **$F = 0$** (zero) | — |
+
+### Determining force direction: **Fleming's Left-Hand Rule**
+> Extend your left hand so that:
+> - **First finger (index finger):** points in the direction of the **magnetic field** (from N to S)
+> - **Second finger (middle finger):** points in the direction of **conventional current** (from + to -)
+> - **Thumb:** points in the direction of the **magnetic force** (motion)
+
+**Note:** This rule is for current-carrying wires. For positive moving charges, use the same rule. For negative charges (electrons) → reverse thumb direction.
 
 <InteractiveFormula
-  lang="en"
   formula="F = B * I * l * sin(theta)"
   variables={{
-    B: { label: "Flux Density (B)", unit: "T", default: "0.5" },
-    I: { label: "Current (I)", unit: "A", default: "4" },
-    l: { label: "Wire Length (ℓ)", unit: "m", default: "0.5" },
-    theta: { label: "Angle (θ)", unit: "°", default: "90" }
+    B: { label: "Flux density (B)", unit: "T", default: "0.5" },
+    I: { label: "Current intensity (I)", unit: "A", default: "10" },
+    l: { label: "Wire length in field (ℓ)", unit: "m", default: "0.2" },
+    theta: { label: "Angle (θ)", unit: "degree", default: "90" }
   }}
 />
 
-## 2. Mutual Force Between Two Parallel Wires
-For two parallel wires carrying currents $I_1, I_2$ with common length $\ell$ separated by distance $d$:
-$$F = \frac{\mu I_1 I_2 \ell}{2\pi d}$$
-- Currents in the **same direction** → **Attraction**.
-- Currents in **opposite directions** → **Repulsion**.
+---
 
-## 3. Magnetic Torque & Magnetic Dipole Moment
-A rectangular coil of $N$ turns and area $A$ carrying current $I$ in a magnetic field $B$ experiences a torque:
-$$\tau = B I A N \sin\theta$$
-where $\theta$ is the angle between the **normal to the coil plane** and the magnetic field lines.
-- **Magnetic Dipole Moment ($m_d$):** A vector perpendicular to the coil plane with magnitude:
-$$m_d = I A N$$
-measured in ($\text{A}\cdot\text{m}^2$ or $\text{N}\cdot\text{m/T}$), so $\tau = B m_d \sin\theta$.
+## 2. Force Between Two Parallel Wires Carrying Currents
+
+When currents $I_1$ and $I_2$ pass through two straight parallel wires of length $\ell$ each, separated by distance $d$, each wire produces a magnetic field that exerts force on the other.
+
+### Mathematical expression:
+$$F = \frac{\mu_0 I_1 I_2 \ell}{2\pi d}$$
+
+### Nature of force:
+| Current directions | Force | Explanation |
+|-------------------|-------|-------------|
+| **Same direction** | **Attraction** | Fields between wires oppose → less pressure → attraction |
+| **Opposite directions** | **Repulsion** | Fields between wires add → more pressure → repulsion |
+
+### Definition of the **ampere** (SI unit of current):
+> One ampere is that constant current which, if maintained in two straight parallel conductors of infinite length, negligible circular cross-section, placed 1 m apart in vacuum, would produce a force equal to $2 \times 10^{-7}\text{ N}$ per meter of length on each conductor.
+
+That is: when $I_1 = I_2 = 1\text{ A}$, $d = 1\text{ m}$, $\ell = 1\text{ m}$:
+$$\frac{F}{\ell} = \frac{\mu_0}{2\pi} = 2 \times 10^{-7}\text{ N/m}$$
 
 <InteractiveFormula
-  lang="en"
+  formula="F = mu_0 * I1 * I2 * l / (2 * pi * d)"
+  variables={{
+    I1: { label: "Current 1 (I₁)", unit: "A", default: "10" },
+    I2: { label: "Current 2 (I₂)", unit: "A", default: "15" },
+    l: { label: "Length (ℓ)", unit: "m", default: "1" },
+    d: { label: "Distance (d)", unit: "m", default: "0.05" }
+  }}
+  constantValues={{ mu_0: "1.256637e-6" }}
+/>
+
+---
+
+## 3. Torque on a Current-Carrying Coil in a Uniform Magnetic Field
+
+When a rectangular (or any shaped) coil carrying current $I$, with $N$ turns and area $A$, is placed in a uniform magnetic field $B$, it experiences a torque that tends to rotate it.
+
+### Mathematical expression:
+$$\tau = B I A N \sin\theta = B I A N \sin\alpha$$
+Where:
+- $A$: Area of one face of the coil ($A = a \times b$ for rectangular)
+- $\theta$: Angle between the **normal to the coil plane** and the **magnetic field direction**
+- $\alpha$: Angle between the **coil plane** and the **magnetic field** ($\alpha = 90^\circ - \theta$)
+
+### Special cases:
+| Coil position | $\theta$ (between normal and field) | $\alpha$ (between plane and field) | Torque |
+|---------------|-------------------------------------|------------------------------------|--------|
+| **Coil plane parallel to field** | $90^\circ$ | $0^\circ$ | **$\tau_{\max} = B I A N$** (maximum) |
+| **Coil plane perpendicular to field** | $0^\circ$ | $90^\circ$ | **$\tau = 0$** (stable equilibrium) |
+
+### Torque direction: **Right-Hand Rule for Torque**
+> Curl the fingers of your right hand in the direction of **current** in the coil, then your **thumb** points in the direction of the **normal to the coil plane** (magnetic direction of the coil — north pole). The torque tries to align this vector with the field $B$.
+
+---
+
+## 4. Magnetic Dipole Moment of a Coil
+
+$$\vec{\mu}_m = I A N \hat{n}$$
+Where $\hat{n}$ is a unit vector normal to the coil plane (direction by right-hand rule for current).
+
+Magnetic torque:
+$$\vec{\tau} = \vec{\mu}_m \times \vec{B}$$
+Magnitude: $\tau = \mu_m B \sin\theta = B I A N \sin\theta$
+
+<InteractiveFormula
   formula="tau = B * I * A * N * sin(theta)"
   variables={{
-    B: { label: "Flux Density (B)", unit: "T", default: "0.4" },
-    I: { label: "Current (I)", unit: "A", default: "2" },
-    A: { label: "Coil Area (A)", unit: "m²", default: "0.02" },
-    N: { label: "Turns (N)", unit: "turns", default: "100" },
-    theta: { label: "Angle with Normal (θ)", unit: "°", default: "90" }
+    B: { label: "Flux density (B)", unit: "T", default: "0.8" },
+    I: { label: "Current intensity (I)", unit: "A", default: "2" },
+    A: { label: "Face area (A)", unit: "m²", default: "0.02" },
+    N: { label: "Number of turns (N)", unit: "turns", default: "100" },
+    theta: { label: "Angle θ", unit: "degree", default: "90" }
   }}
+/>
+
+---
+
+## 5. Moving Coil Galvanometer — Application of Torque
+
+**Construction:**
+- Rectangular coil ($N$ turns, area $A$) suspended by a suspension fiber (or hairspring) in a **radial magnetic field** from a permanent magnet (curved N and S poles + soft iron cylinder in center).
+- The radial field ensures the **coil plane is always parallel to field lines** ($\theta = 90^\circ$, $\alpha = 0^\circ$) regardless of coil rotation.
+
+**Working principle:**
+When current $I$ passes, a magnetic torque acts:
+$$\tau_{\text{magnetic}} = B I A N$$
+
+This is balanced by the **restoring torque** of the suspension fiber (or hairspring):
+$$\tau_{\text{restoring}} = c \theta$$
+Where $c$ is the torsional constant (restoring torque per unit angle), and $\theta$ is the deflection angle.
+
+**At equilibrium:**
+$$B I A N = c \theta \quad \Rightarrow \quad \theta = \left(\frac{B A N}{c}\right) I$$
+$$\therefore \theta \propto I$$
+
+**Galvanometer sensitivity ($S$):**
+$$S = \frac{\theta}{I} = \frac{B A N}{c} \quad (\text{radian/ampere or mm/ampere})$$
+
+### Ways to increase sensitivity:
+1. **Increase $B$:** Stronger magnet, or better radial field.
+2. **Increase $A$:** Larger coil area.
+3. **Increase $N$:** More turns (using finer wire).
+4. **Decrease $c$:** Thinner fiber, or less stiff spring.
+
+---
+
+## 6. Solved Examples
+
+### Example (1): Force on straight wire
+A wire of length $20\text{ cm}$ carries a current of $5\text{ A}$ and is placed in a magnetic field of $0.4\text{ T}$, at an angle of $30^\circ$ between the wire and the field. Calculate the force on the wire.
+
+**Solution:**
+$$F = B I \ell \sin\theta = 0.4 \times 5 \times 0.2 \times \sin 30^\circ = 0.4 \times 5 \times 0.2 \times 0.5 = 0.2\text{ N}$$
+
+### Example (2): Force between parallel wires
+Two parallel wires, each $1\text{ m}$ long, separated by $2\text{ cm}$, carry currents of $10\text{ A}$ and $15\text{ A}$ in the same direction. Calculate the force and its nature.
+
+**Solution:**
+$$F = \frac{\mu_0 I_1 I_2 \ell}{2\pi d} = \frac{4\pi \times 10^{-7} \times 10 \times 15 \times 1}{2\pi \times 0.02} = 1.5 \times 10^{-3}\text{ N}$$
+**Nature of force:** Attraction (currents in same direction)
+
+### Example (3): Torque on a coil
+A rectangular coil with $50$ turns, dimensions $4\text{ cm} \times 6\text{ cm}$, carries current $2\text{ A}$, placed in field $0.5\text{ T}$ such that its plane is parallel to the field. Calculate the torque.
+
+**Solution:**
+$$A = 0.04 \times 0.06 = 2.4 \times 10^{-3}\text{ m}^2$$
+$$\tau = B I A N \sin\theta = 0.5 \times 2 \times 2.4 \times 10^{-3} \times 50 \times \sin 90^\circ = 0.12\text{ N·m}$$
+
+### Example (4): Galvanometer sensitivity
+Moving coil galvanometer: $N = 100$, $A = 2 \times 10^{-4}\text{ m}^2$, $B = 0.2\text{ T}$, $c = 5 \times 10^{-8}\text{ N·m/rad}$. Calculate its sensitivity in rad/A.
+
+**Solution:**
+$$S = \frac{B A N}{c} = \frac{0.2 \times 2 \times 10^{-4} \times 100}{5 \times 10^{-8}} = 800\text{ rad/A}$$
+
+---
+
+<InteractiveQuiz
+  title="Quick Quiz: Magnetic Force and Torque"
+  questions={[
+    {
+      question: "A current-carrying wire placed parallel to a magnetic field experiences force:",
+      options: ["Maximum", "Zero", "Half maximum", "Depends on wire length only"],
+      correctIndex: 1,
+      explanation: "F = B I ℓ sinθ, at θ = 0° (parallel) → sin 0° = 0 → F = 0"
+    },
+    {
+      question: "Fleming's left-hand rule: the thumb indicates:",
+      options: ["Direction of field", "Direction of current", "Direction of force/motion", "Direction of flux"],
+      correctIndex: 2,
+      explanation: "Index finger = field, middle finger = current, thumb = force (for wires)"
+    },
+    {
+      question: "Two parallel wires carrying currents in same direction experience:",
+      options: ["Repulsion", "Attraction", "Zero force", "Depends on current values"],
+      correctIndex: 1,
+      explanation: "Same direction → attraction, opposite directions → repulsion"
+    },
+    {
+      question: "Torque on a coil in magnetic field is maximum when:",
+      options: ["Coil plane perpendicular to field", "Coil plane parallel to field", "Coil at 45°", "Current is zero"],
+      correctIndex: 1,
+      explanation: "τ = B I A N sinθ, maximum when θ = 90° i.e. coil plane parallel to field"
+    }
+  ]}
 />
 
 ---
 
 <LessonSummary
-  lang="en"
-  title="Magnetic Force & Torque"
+  title="Magnetic Force and Torque on Current-Carrying Conductor"
   formulas={[
-    { name: "Force on Wire", latex: "F = B I \\ell \\sin\\theta", note: "Fleming's Left-Hand Rule" },
-    { name: "Mutual Force", latex: "F = \\frac{\\mu I_1 I_2 \\ell}{2\\pi d}", note: "Same direction: attract" },
-    { name: "Magnetic Torque", latex: "\\tau = B I A N \\sin\\theta", note: "θ with normal to coil" },
-    { name: "Magnetic Dipole Moment", latex: "m_d = I A N = \\frac{\\tau_{max}}{B}", note: "Normal to coil plane" }
+    { name: "Force on straight wire", latex: "F = B I \\ell \\sin\\theta", note: "Max at θ=90°, zero at θ=0°, Fleming's left-hand rule" },
+    { name: "Force between parallel wires", latex: "F = \\frac{\\mu_0 I_1 I_2 \\ell}{2\\pi d}", note: "Same direction → attraction, opposite → repulsion" },
+    { name: "Definition of ampere", latex: "\\frac{F}{\\ell} = \\frac{\\mu_0}{2\\pi} = 2 \\times 10^{-7}\\,\\text{N/m}", note: "I₁=I₂=1A, d=1m" },
+    { name: "Torque on coil", latex: "\\tau = B I A N \\sin\\theta", note: "Max when coil plane parallel to field (θ=90°)" },
+    { name: "Magnetic dipole moment", latex: "\\vec{\\mu}_m = I A N \\hat{n}", note: "τ = μₘ × B" },
+    { name: "Galvanometer equilibrium", latex: "B I A N = c \\theta", note: "Magnetic torque = restoring torque at equilibrium" },
+    { name: "Galvanometer sensitivity", latex: "S = \\frac{\\theta}{I} = \\frac{B A N}{c}", note: "Unit: radian/ampere or mm/ampere" }
   ]}
   concepts={[
-    { term: "Fleming's Left-Hand Rule", definition: "Determines the direction of the magnetic force on a current-carrying wire" },
-    { term: "Tesla (T)", definition: "Flux density producing a 1 N force on a 1 m wire carrying 1 A perpendicular to the field" },
-    { term: "Dipole Moment (md)", definition: "Maximum torque when the coil plane is parallel to a 1 T magnetic field" }
+    { term: "Fleming's left-hand rule", definition: "Index = field (N→S), middle = current (+→-), thumb = force" },
+    { term: "Radial field", definition: "Field lines radial from center → coil plane always parallel to field" },
+    { term: "Torsional constant (c)", definition: "Restoring torque per unit deflection angle (fiber/spring)" },
+    { term: "Sensitivity (S)", definition: "Deflection per unit current S = θ/I = BAN/c" },
+    { term: "Magnetic dipole moment (μₘ)", definition: "μₘ = IAN, direction by right-hand rule for current" }
   ]}
   keyPoints={[
-    "Torque is maximum when the coil plane is parallel to the field (θ = 90°)",
-    "Torque is zero when the coil plane is perpendicular to the field (θ = 0°)",
-    "Magnetic dipole moment md depends only on I, A, and N—not on B",
-    "Mutual forces between two wires are always equal in magnitude and opposite in direction"
+    "F = B I ℓ sinθ: max when perpendicular, zero when parallel",
+    "Fleming's left-hand rule: Index=Field, Middle=Current, Thumb=Force",
+    "Parallel wires: same direction → attraction, opposite → repulsion",
+    "Ampere: F/ℓ = 2×10⁻⁷ N/m at 1A, 1m, 1m",
+    "τ = B I A N sinθ: max when coil plane parallel to field",
+    "Galvanometer: radial field → τ_magnetic = B I A N = cθ → θ ∝ I",
+    "Increase sensitivity: ↑B, ↑A, ↑N, ↓c"
   ]}
 />
 
 ---
 
 <VideoScript
-  lang="en"
-  lessonTitle="Magnetic Force & Torque"
-  totalMinutes={15}
+  lessonTitle="Magnetic Force and Torque on Current-Carrying Conductor"
+  totalMinutes={18}
   sections={[
-    { title: "Force on a Wire", duration: "4 min", content: "F = BIℓ sinθ and Fleming's Left-Hand Rule.", visualCue: "InteractiveFormula for F" },
-    { title: "Parallel Wires", duration: "4 min", content: "Mutual force formula, attraction vs repulsion, and wire equilibrium.", visualCue: "Diagram of two parallel wires" },
-    { title: "Torque & Dipole Moment", duration: "4 min", content: "Force couple on coil sides, normal angle θ, and md = IAN.", visualCue: "Adjust θ in InteractiveFormula" },
-    { title: "Quick Summary", duration: "3 min", content: "Compare force and torque angles.", visualCue: "Walk through LessonSummary" }
+    { title: "Force on wire and Fleming's rule", duration: "4 min", content: "F = B I ℓ sinθ, special cases, Fleming's left-hand rule for force direction.", visualCue: "InteractiveFormula with variable θ" },
+    { title: "Force between parallel wires and ampere definition", duration: "4 min", content: "F = μ₀I₁I₂ℓ/2πd, attraction/repulsion, international definition of ampere.", visualCue: "PhET simulation for parallel wires" },
+    { title: "Torque on coil and galvanometer", duration: "6 min", content: "τ = B I A N sinθ, magnetic dipole moment μₘ, moving coil galvanometer, sensitivity S = BAN/c.", visualCue: "Build galvanometer in PhET" },
+    { title: "Examples and review", duration: "4 min", content: "Four solved examples, InteractiveQuiz, LessonSummary.", visualCue: "InteractiveQuiz + LessonSummary" }
   ]}
 />

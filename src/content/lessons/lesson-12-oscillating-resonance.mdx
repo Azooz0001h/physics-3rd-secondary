@@ -9,6 +9,8 @@ simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
@@ -44,6 +46,14 @@ $$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
 
 ---
 
+
+## 4. محاكاة تفاعلية
+<SimulationEmbed
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_ar.html"
+  title="محاكاة دوائر التيار المتردد (PhET بالعربي)"
+/>
+
+---
 <LessonSummary
   title="الدائرة المهتزة ودائرة الرنين"
   formulas={[
@@ -76,3 +86,4 @@ $$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
     { title: "تردد الرنين والملخص", duration: "5 د", content: "استنتاج f = 1/(2π√LC)، حساب أمثلة، ومراجعة شاملة للفصل الرابع.", visualCue: "تجربة InteractiveFormula + LessonSummary" }
   ]}
 />
+

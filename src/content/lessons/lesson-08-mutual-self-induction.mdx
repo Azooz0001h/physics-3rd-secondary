@@ -9,6 +9,8 @@ simulationUrl: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
@@ -52,6 +54,14 @@ $$L = \frac{\mu N^2 A}{\ell}$$
 
 ---
 
+
+## 4. محاكاة تفاعلية
+<SimulationEmbed
+  src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_ar.html"
+  title="محاكاة قانون فاراداي (PhET بالعربي)"
+/>
+
+---
 <LessonSummary
   title="الحث المتبادل والذاتي والتيارات الدوامية"
   formulas={[
@@ -84,3 +94,4 @@ $$L = \frac{\mu N^2 A}{\ell}$$
     { title: "التيارات الدوامية", duration: "4 د", content: "تفسير تولدها، استخدامها في أفران الحث، وطريقة التغلب عليها.", visualCue: "استعراض LessonSummary" }
   ]}
 />
+

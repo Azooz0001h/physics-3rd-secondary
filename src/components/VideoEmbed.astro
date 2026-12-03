@@ -33,34 +33,33 @@ const minLabel = isAr ? 'دقيقة' : 'min'
 
 <script>
   (() => {
-    const root = document.currentScript?.closest('[data-video-embed]')
-    if (!root) return
+    document.querySelectorAll('[data-video-embed]').forEach((root) => {
+      const facade = root.querySelector('.video-facade')
+      const youtubeId = root.dataset.youtubeId
+      if (!facade || !youtubeId) return
 
-    const facade = root.querySelector('.video-facade')
-    const youtubeId = root.dataset.youtubeId
-    if (!facade || !youtubeId) return
+      const playLabel = facade.getAttribute('aria-label') || 'Play video'
 
-    const playLabel = facade.getAttribute('aria-label') || 'Play video'
+      const loadVideo = () => {
+        const iframe = document.createElement('iframe')
+        iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`
+        iframe.title = playLabel
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+        iframe.allowFullscreen = true
+        iframe.loading = 'eager'
+        iframe.className = 'video-iframe'
 
-    const loadVideo = () => {
-      const iframe = document.createElement('iframe')
-      iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`
-      iframe.title = playLabel
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-      iframe.allowFullscreen = true
-      iframe.loading = 'eager'
-      iframe.className = 'video-iframe'
-
-      facade.replaceWith(iframe)
-    }
-
-    facade.addEventListener('click', loadVideo, { once: true })
-    facade.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        loadVideo()
+        facade.replaceWith(iframe)
       }
-    }, { once: true })
+
+      facade.addEventListener('click', loadVideo, { once: true })
+      facade.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          loadVideo()
+        }
+      }, { once: true })
+    })
   })()
 </script>
 

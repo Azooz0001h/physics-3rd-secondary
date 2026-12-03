@@ -1,4 +1,4 @@
-# STATE — updated: 2026-11-30
+# STATE — updated: 2026-12-03
 ## Done
 - Unit 1: 12 lessons ar+en, 5 interactive components, PhET + MathJax
 - Lessons 1-6: full book content (OCR batches 001-0014)
@@ -12,14 +12,13 @@
 - **Mobile responsive**: max-width 92vw, 16px input, 44px min-height buttons
 - **All localStorage access in try/catch**
 - **Unit tabs infrastructure** — UnitTabs, UnderConstruction, VideoEmbed components
-- **Unit tabs on homepages** — 2 units (unit-1 live, unit-2 construction), navigation links (not client-side tabs), a11y: standard link behavior, lang prop for i18n labels, language-specific unit-1 paths (/unit-1 ar, /en/unit-1 en)
-- **Unit 1 dedicated pages** — `/unit-1` (ar) + `/en/unit-1` (en) with all 12 lessons across 4 chapters, back-to-home link returning to tabs page
+- **Unit tabs on homepages** — 2 units (unit-1 live, unit-2 construction), tab/panel structure with slots, lang prop for i18n labels, unit.ar in / and unit.en in /en/, badge "قريبًا"/"Soon" per language
+- **Regression fix** — restored tab/panel structure from 9050f90 (replaced navigation links), restored lesson listings inside slot="unit-1", restored old UnderConstruction design (yellow gradient #fefce8→#fef3c7, 2px dashed orange #f59e0b, 16px radius, 🚧 bounce icon)
+- **Tab JS fixes kept** — document.querySelector('[data-unit-tabs]') instead of currentScript, hash priority over localStorage ((hashTab || savedTab)), localStorage in try/catch, prefers-reduced-motion for fadeIn/bounce
+- **CSS typos fixed** — en/index.astro `font: size:` → `font-size:`, en/lessons/[slug].astro `flex-wrap;` → `flex-wrap: wrap;`
 - **Video embeds** — lazy-load facade with i.ytimg.com thumbnail, click-to-load youtube-nocookie.com iframe, 16:9, full a11y, works in MDX
 - **Content schema extended** — videos[] array in frontmatter (youtubeId, part, title, minutes)
-- **Fixed UnitTabs** — replaced currentScript with querySelector, localStorage read in try/catch, hash priority over saved tab, added lang prop for i18n tab labels
-- **Fixed VideoEmbed** — removed currentScript, now uses querySelectorAll to handle multiple video embeds per page
 - **Reduced motion support** — added @media (prefers-reduced-motion: reduce) to UnitTabs and UnderConstruction
-- **UnderConstruction redesigned** — green gradient theme, animated badge + icon, cooler visual design
 
 ## Next (priority)
 1. Enrich lessons 7-12 with full book content (currently half size)
@@ -31,4 +30,4 @@
 - none open
 
 ## Last commit
-- Fixed unit tab language routing (ar→/unit-1, en→/en/unit-1), added back-to-home links, redesigned UnderConstruction with green gradient theme
+- Fixed regression: restored tab/panel structure, lesson listings, old UnderConstruction design; kept tab JS fixes; fixed CSS typos; removed unit-1 dedicated pages

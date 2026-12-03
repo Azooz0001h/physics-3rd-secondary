@@ -15,7 +15,7 @@
 - **Unit tabs on homepages** — 2 units (unit-1 live, unit-2 construction), a11y: role=tablist/tab/tabpanel, arrow/Home/End keys, aria-selected/aria-controls, localStorage "physics-unit-tab", hash routing, no-JS fallback
 - **Video embeds** — lazy-load facade with i.ytimg.com thumbnail, click-to-load youtube-nocookie.com iframe, 16:9, full a11y, works in MDX
 - **Content schema extended** — videos[] array in frontmatter (youtubeId, part, title, minutes)
-- **Fixed UnitTabs** — replaced currentScript with querySelector, localStorage read in try/catch, hash priority over saved tab
+- **Fixed UnitTabs** — replaced currentScript with querySelector, localStorage read in try/catch, hash priority over saved tab, added lang prop for i18n tab labels
 - **Fixed VideoEmbed** — removed currentScript, now uses querySelectorAll to handle multiple video embeds per page
 - **Reduced motion support** — added @media (prefers-reduced-motion: reduce) to UnitTabs and UnderConstruction
 
@@ -29,4 +29,4 @@
 - none open
 
 ## Last commit
-- Fixed tabs and video embed live functionality (currentScript → querySelector, multiple VideoEmbed support, reduced-motion)
+- Fixed tabs live functionality: currentScript → querySelector, lang prop for i18n tab labels, hash priority, reduced-motion support

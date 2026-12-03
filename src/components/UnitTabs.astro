@@ -1,8 +1,13 @@
 ---
 import { units } from '../data/units.ts'
+interface Props {
+  lang?: 'ar' | 'en'
+}
+const { lang = 'ar' } = Astro.props
+const isAr = lang === 'ar'
 ---
 <div class="unit-tabs" data-unit-tabs>
-  <nav class="tabs-nav" role="tablist" aria-label="Units">
+  <nav class="tabs-nav" role="tablist" aria-label={isAr ? 'الوحدات' : 'Units'}>
     {units.map((unit, i) => (
       <button
         role="tab"
@@ -13,8 +18,8 @@ import { units } from '../data/units.ts'
         class={`tab-btn ${i === 0 ? 'active' : ''} ${unit.status === 'construction' ? 'construction' : ''}`}
         tabindex={i === 0 ? 0 : -1}
       >
-        <span class="tab-label">{unit.ar}</span>
-        {unit.status === 'construction' && <span class="badge" data-lang-badge>قريبًا</span>}
+        <span class="tab-label">{isAr ? unit.ar : unit.en}</span>
+        {unit.status === 'construction' && <span class="badge" data-lang-badge>{isAr ? 'قريبًا' : 'Soon'}</span>}
       </button>
     ))}
   </nav>

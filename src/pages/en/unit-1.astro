@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
     <p class="intro">Egyptian 3rd Secondary Physics curriculum (pp. 1–105). Each lesson includes detailed explanations, interactive formulas, practical simulations, key laws &amp; concepts summary, and a video scenario.</p>
 
     <UnitTabs lang="en" />
+    <a href="/en" class="back-to-home">← Back to Home</a>
 
     <h3 class="unit-title">⚡ Chapter 1: Electric Current, Ohm's Law &amp; Kirchhoff's Laws <span class="page-ref">(pp. 2)</span></h3>
     <div class="lessons-grid">
@@ -105,6 +106,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   .duration { color: #64748b; }
   .status { font-weight: 600; }
   .status.ready { color: #22c55e; }
+
+  .back-to-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: #3b82f6;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .back-to-home:hover { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) {
     .lesson-card { transition: none; }

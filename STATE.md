@@ -11,6 +11,10 @@
 - **Reduced motion**: no confetti, no entrance animation
 - **Mobile responsive**: max-width 92vw, 16px input, 44px min-height buttons
 - **All localStorage access in try/catch**
+- **Unit tabs infrastructure** — UnitTabs, UnderConstruction, VideoEmbed components
+- **Unit tabs on homepages** — 2 units (unit-1 live, unit-2 construction), a11y: role=tablist/tab/tabpanel, arrow/Home/End keys, aria-selected/aria-controls, localStorage "physics-unit-tab", hash routing, no-JS fallback
+- **Video embeds** — lazy-load facade with i.ytimg.com thumbnail, click-to-load youtube-nocookie.com iframe, 16:9, full a11y, works in MDX
+- **Content schema extended** — videos[] array in frontmatter (youtubeId, part, title, minutes)
 
 ## Next (priority)
 1. Enrich lessons 7-12 with full book content (currently half size)
@@ -22,4 +26,4 @@
 - none open
 
 ## Last commit
-- Added WelcomeOverlay component and integrated into both homepages
+- Added unit tabs + video embed infrastructure; updated homepages, lesson routes, schema, AGENTS.md

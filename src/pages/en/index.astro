@@ -1,6 +1,8 @@
 ---
 import LessonLayout from '../../layouts/LessonLayout.astro'
 import WelcomeOverlay from '../../components/WelcomeOverlay.astro'
+import UnitTabs from '../../components/UnitTabs.astro'
+import UnderConstruction from '../../components/UnderConstruction.astro'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 ---
 <LessonLayout title="Unit 1: Current Electricity & Electromagnetism" description="3rd Secondary Physics - Unit 1: Current Electricity and Electromagnetism (Pages 1 - 105)" lessonNumber={0} totalLessons={12} unit="Unit 1" lang="en">
@@ -10,81 +12,89 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
     <p class="intro">3rd Secondary Physics Curriculum (Pages 1 - 105). Each lesson includes a clear explanation, interactive formulas, PhET simulations, a formula & concept summary, and a video recording script.</p>
     <p data-hero-greeting class="hero-greeting"></p>
 
-    <h3 class="unit-title">⚡ Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws <span class="page-ref">(p. 2)</span></h3>
-    <div class="lessons-grid">
-      {[
-        { num: 1, slug: "lesson-01-current-ohms-law", title: "Basic Concepts of Electric Current & Ohm's Law", topics: ["Current", "Potential", "Ohm's Law", "Resistivity"], duration: "45 min" },
-        { num: 2, slug: "lesson-02-resistors-closed-circuit", title: "Resistors Combination & Ohm's Law for Closed Circuits", topics: ["Series", "Parallel", "Closed Circuit", "EMF & r"], duration: "50 min" },
-        { num: 3, slug: "lesson-03-kirchhoff-laws", title: "Kirchhoff's Laws", topics: ["Charge Conservation", "Energy Conservation", "Junction", "Loop"], duration: "50 min" },
-      ].map(l => (
-        <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
-          <span class="lesson-num">Lesson {l.num}</span>
-          <h3>{l.title}</h3>
-          <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
-          <div class="lesson-footer">
-            <span class="duration">⏱ {l.duration}</span>
-            <span class="status ready">✅ Ready</span>
-          </div>
-        </a>
-      ))}
-    </div>
+    <UnitTabs>
+      <div slot="unit-1">
+        <h3 class="unit-title">⚡ Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws <span class="page-ref">(p. 2)</span></h3>
+        <div class="lessons-grid">
+          {[
+            { num: 1, slug: "lesson-01-current-ohms-law", title: "Basic Concepts of Electric Current & Ohm's Law", topics: ["Current", "Potential", "Ohm's Law", "Resistivity"], duration: "45 min" },
+            { num: 2, slug: "lesson-02-resistors-closed-circuit", title: "Resistors Combination & Ohm's Law for Closed Circuits", topics: ["Series", "Parallel", "Closed Circuit", "EMF & r"], duration: "50 min" },
+            { num: 3, slug: "lesson-03-kirchhoff-laws", title: "Kirchhoff's Laws", topics: ["Charge Conservation", "Energy Conservation", "Junction", "Loop"], duration: "50 min" },
+          ].map(l => (
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
+              <span class="lesson-num">Lesson {l.num}</span>
+              <h3>{l.title}</h3>
+              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <div class="lesson-footer">
+                <span class="duration">⏱ {l.duration}</span>
+                <span class="status ready">✅ Ready</span>
+              </div>
+            </a>
+          ))}
+        </div>
 
-    <h3 class="unit-title">🧲 Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments <span class="page-ref">(p. 25)</span></h3>
-    <div class="lessons-grid">
-      {[
-        { num: 4, slug: "lesson-04-magnetic-fields-currents", title: "Magnetic Field of Electric Current", topics: ["Straight Wire", "Circular Coil", "Solenoid", "Right-Hand Rule"], duration: "50 min" },
-        { num: 5, slug: "lesson-05-magnetic-force-torque", title: "Magnetic Force & Magnetic Torque", topics: ["Fleming's Left Hand", "Parallel Wires", "Torque", "Dipole Moment"], duration: "50 min" },
-        { num: 6, slug: "lesson-06-measuring-instruments", title: "Analog Electrical Measuring Instruments", topics: ["Galvanometer", "Ammeter", "Voltmeter", "Ohmmeter"], duration: "55 min" },
-      ].map(l => (
-        <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
-          <span class="lesson-num">Lesson {l.num}</span>
-          <h3>{l.title}</h3>
-          <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
-          <div class="lesson-footer">
-            <span class="duration">⏱ {l.duration}</span>
-            <span class="status ready">✅ Ready</span>
-          </div>
-        </a>
-      ))}
-    </div>
+        <h3 class="unit-title">🧲 Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments <span class="page-ref">(p. 25)</span></h3>
+        <div class="lessons-grid">
+          {[
+            { num: 4, slug: "lesson-04-magnetic-fields-currents", title: "Magnetic Field of Electric Current", topics: ["Straight Wire", "Circular Coil", "Solenoid", "Right-Hand Rule"], duration: "50 min" },
+            { num: 5, slug: "lesson-05-magnetic-force-torque", title: "Magnetic Force & Magnetic Torque", topics: ["Fleming's Left Hand", "Parallel Wires", "Torque", "Dipole Moment"], duration: "50 min" },
+            { num: 6, slug: "lesson-06-measuring-instruments", title: "Analog Electrical Measuring Instruments", topics: ["Galvanometer", "Ammeter", "Voltmeter", "Ohmmeter"], duration: "55 min" },
+          ].map(l => (
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
+              <span class="lesson-num">Lesson {l.num}</span>
+              <h3>{l.title}</h3>
+              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <div class="lesson-footer">
+                <span class="duration">⏱ {l.duration}</span>
+                <span class="status ready">✅ Ready</span>
+              </div>
+            </a>
+          ))}
+        </div>
 
-    <h3 class="unit-title">🔄 Chapter 3: Electromagnetic Induction <span class="page-ref">(p. 54)</span></h3>
-    <div class="lessons-grid">
-      {[
-        { num: 7, slug: "lesson-07-faraday-lenz-induction", title: "Faraday's Law, Lenz's Rule & Moving Wire", topics: ["Faraday", "Lenz", "Moving Wire", "Fleming's Right Hand"], duration: "50 min" },
-        { num: 8, slug: "lesson-08-mutual-self-induction", title: "Mutual & Self Induction and Eddy Currents", topics: ["Mutual Induction", "Self Induction", "Henry", "Induction Furnaces"], duration: "45 min" },
-        { num: 9, slug: "lesson-09-dynamo-transformer-motor", title: "AC Generator (Dynamo), Transformer & Electric Motor", topics: ["Dynamo", "Effective Value", "Transformer", "Motor"], duration: "60 min" },
-      ].map(l => (
-        <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
-          <span class="lesson-num">Lesson {l.num}</span>
-          <h3>{l.title}</h3>
-          <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
-          <div class="lesson-footer">
-            <span class="duration">⏱ {l.duration}</span>
-            <span class="status ready">✅ Ready</span>
-          </div>
-        </a>
-      ))}
-    </div>
+        <h3 class="unit-title">🔄 Chapter 3: Electromagnetic Induction <span class="page-ref">(p. 54)</span></h3>
+        <div class="lessons-grid">
+          {[
+            { num: 7, slug: "lesson-07-faraday-lenz-induction", title: "Faraday's Law, Lenz's Rule & Moving Wire", topics: ["Faraday", "Lenz", "Moving Wire", "Fleming's Right Hand"], duration: "50 min" },
+            { num: 8, slug: "lesson-08-mutual-self-induction", title: "Mutual & Self Induction and Eddy Currents", topics: ["Mutual Induction", "Self Induction", "Henry", "Induction Furnaces"], duration: "45 min" },
+            { num: 9, slug: "lesson-09-dynamo-transformer-motor", title: "AC Generator (Dynamo), Transformer & Electric Motor", topics: ["Dynamo", "Effective Value", "Transformer", "Motor"], duration: "60 min" },
+          ].map(l => (
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
+              <span class="lesson-num">Lesson {l.num}</span>
+              <h3>{l.title}</h3>
+              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <div class="lesson-footer">
+                <span class="duration">⏱ {l.duration}</span>
+                <span class="status ready">✅ Ready</span>
+              </div>
+            </a>
+          ))}
+        </div>
 
-    <h3 class="unit-title">〰️ Chapter 4: Alternating Current (AC) Circuits <span class="page-ref">(p. 90)</span></h3>
-    <div class="lessons-grid">
-      {[
-        { num: 10, slug: "lesson-10-ac-ammeter-simple-circuits", title: "Hot-Wire Ammeter & Simple AC Circuits", topics: ["Hot-Wire Ammeter", "Inductive Reactance XL", "Capacitive Reactance XC", "Capacitors"], duration: "55 min" },
-        { num: 11, slug: "lesson-11-ac-impedance-rlc", title: "Combined AC Circuits & Impedance", topics: ["Impedance Z", "RL", "RC", "RLC"], duration: "50 min" },
-        { num: 12, slug: "lesson-12-oscillating-resonance", title: "Oscillating Circuit & Resonance Circuit", topics: ["Oscillating Circuit", "Resonance", "Resonant Frequency"], duration: "50 min" },
-      ].map(l => (
-        <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
-          <span class="lesson-num">Lesson {l.num}</span>
-          <h3>{l.title}</h3>
-          <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
-          <div class="lesson-footer">
-            <span class="duration">⏱ {l.duration}</span>
-            <span class="status ready">✅ Ready</span>
-          </div>
-        </a>
-      ))}
-    </div>
+        <h3 class="unit-title">〰️ Chapter 4: Alternating Current (AC) Circuits <span class="page-ref">(p. 90)</span></h3>
+        <div class="lessons-grid">
+          {[
+            { num: 10, slug: "lesson-10-ac-ammeter-simple-circuits", title: "Hot-Wire Ammeter & Simple AC Circuits", topics: ["Hot-Wire Ammeter", "Inductive Reactance XL", "Capacitive Reactance XC", "Capacitors"], duration: "55 min" },
+            { num: 11, slug: "lesson-11-ac-impedance-rlc", title: "Combined AC Circuits & Impedance", topics: ["Impedance Z", "RL", "RC", "RLC"], duration: "50 min" },
+            { num: 12, slug: "lesson-12-oscillating-resonance", title: "Oscillating Circuit & Resonance Circuit", topics: ["Oscillating Circuit", "Resonance", "Resonant Frequency"], duration: "50 min" },
+          ].map(l => (
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
+              <span class="lesson-num">Lesson {l.num}</span>
+              <h3>{l.title}</h3>
+              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <div class="lesson-footer">
+                <span class="duration">⏱ {l.duration}</span>
+                <span class="status ready">✅ Ready</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div slot="unit-2">
+        <UnderConstruction lang="en" />
+      </div>
+    </UnitTabs>
   </section>
 </LessonLayout>
 
@@ -92,7 +102,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   .curriculum-overview { text-align: center; }
   .intro { color: #64748b; max-width: 650px; margin: 0 auto 2rem; }
   .unit-title { color: #1e293b; font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.5rem; border: none; padding: 0; }
-  .page-ref { font-size: 0.9rem; color: #64748b; font-weight: 600; }
+  .page-ref { font: size: 0.9rem; color: #64748b; font-weight: 600; }
   .lessons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; text-align: left; }
   .lesson-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
   .lesson-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }

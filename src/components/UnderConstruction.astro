@@ -1,0 +1,41 @@
+---
+interface Props {
+  lang: 'ar' | 'en'
+}
+const { lang } = Astro.props
+const isAr = lang === 'ar'
+---
+<div class="under-construction" lang={lang} dir={isAr ? 'rtl' : 'ltr'}>
+  <div class="icon" aria-hidden="true">🚧</div>
+  <h3>{isAr ? 'الوحدة التانية قيد التجهيز' : 'Unit 2 is under construction'}</h3>
+  <p>
+    {isAr
+      ? 'بنجهّز دروس الوحدة التانية حاليًا — نفس التجربة: شرح مبسّط، محاكاة تفاعلية، وفيديو لكل جزء.'
+      : 'We\'re building Unit 2 lessons now — same experience: clear explanations, interactive simulations, and a video for every part.'
+    }
+  </p>
+</div>
+
+<style>
+  .under-construction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+    border: 2px dashed #f59e0b;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 2rem auto;
+  }
+
+  .icon { font-size: 4rem; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite; }
+  h3 { margin: 0 0 0.75rem; color: #92400e; font-size: 1.5rem; }
+  p { margin: 0; color: #b45309; font-size: 1.05rem; line-height: 1.6; max-width: 480px; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+</style>

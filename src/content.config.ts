@@ -9,7 +9,13 @@ const lessonSchema = z.object({
   prerequisites: z.array(z.string()),
   tags: z.array(z.string()),
   simulationUrl: z.string().url().optional(),
-  videoScript: z.boolean().default(true)
+  videoScript: z.boolean().default(true),
+  videos: z.array(z.object({
+    part: z.string(),
+    youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+    title: z.string().optional(),
+    minutes: z.number().optional()
+  })).optional()
 })
 
 const lessons = defineCollection({

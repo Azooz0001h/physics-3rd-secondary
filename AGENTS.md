@@ -16,7 +16,8 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 
 ## Frontmatter (required unless marked)
 title: string, unit: string, lesson: number (1-12), duration: string ("50 min"),
-prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool (default true)
+prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool (default true),
+videos?: array of { part: string, youtubeId: string (11 chars), title?: string, minutes?: number }
 
 ## Component API (all accept lang?: 'ar'|'en', default 'ar')
 - InteractiveFormula: formula (LaTeX containing "="), variables: {key: {label, unit, default?}}, constantValues?: {key: value}
@@ -24,6 +25,32 @@ prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool
 - LessonSummary: title, formulas: [{name, latex, note}], concepts: [{term, definition}], keyPoints: string[]
 - SimulationEmbed: src (PhET embed URL), title, height? (default 500)
 - VideoScript: lessonTitle, sections: [{title, duration, content, visualCue?}], totalMinutes: number
+- VideoEmbed: youtubeId (string), title (string), lang?: 'ar'|'en', minutes?: number
+- UnitTabs: no props (reads from src/data/units.ts)
+- UnderConstruction: lang: 'ar'|'en'
+
+## Units
+- src/data/units.ts — single source of truth for units. Each unit: { id, ar, en, status: 'live' | 'construction' }.
+- Add a new unit = add one object to the `units` array. No other files need changes.
+- Homepages use `<UnitTabs>` with named slots `unit-1`, `unit-2` (matching `id`).
+- "Construction" units show a badge and render `<UnderConstruction lang=... />` in their slot.
+
+## Videos
+- Host unlisted videos on YouTube → copy the 11-char ID from `youtu.be/ID` or `watch?v=ID`.
+- Add to lesson frontmatter (both ar/en):
+  ```yaml
+  videos:
+    - part: "Part 1: Ohm's Law Basics"
+      youtubeId: "dQw4w9WgXcQ"
+      title: "Ohm's Law Explained"
+      minutes: 8
+    - part: "Part 2: Resistance Calculations"
+      youtubeId: "abcdefghijk"
+      minutes: 12
+  ```
+- Validation: youtubeId must be 11 chars [A-Za-z0-9_-].
+- In lesson page: renders a `<details>` block after meta tags, before `<Content />`.
+- `<VideoEmbed youtubeId="..." title="..." lang="ar|en" minutes={N} />` works anywhere in MDX too (under any section heading).
 
 ## Rules
 - Every lesson uses all 5 components. Structural template = lesson-01 (read it ONLY when writing a new lesson).

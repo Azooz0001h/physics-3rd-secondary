@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import LessonLayout from '../../layouts/LessonLayout.astro'
+import VideoEmbed from '../../components/VideoEmbed.astro'
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons')
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { lesson } = Astro.props
 const { Content } = await render(lesson)
-const { title, unit, lesson: lessonNumber, duration, prerequisites, tags, simulationUrl } = lesson.data
+const { title, unit, lesson: lessonNumber, duration, prerequisites, tags, simulationUrl, videos } = lesson.data
 const totalLessons = 12
 ---
 
@@ -22,6 +23,20 @@ const totalLessons = 12
     {prerequisites.map(p => <span class="tag">📋 {p}</span>)}
     {tags.map(t => <span class="tag">#{t}</span>)}
   </div>
+
+  {videos && videos.length > 0 && (
+    <details class="videos-block">
+      <summary>🎬 فيديوهات شرح الأجزاء ({videos.length})</summary>
+      <div class="videos-list">
+        {videos.map(v => (
+          <div class="video-item">
+            <h4>{v.part}</h4>
+            <VideoEmbed youtubeId={v.youtubeId} title={v.title || v.part} lang="ar" minutes={v.minutes} />
+          </div>
+        ))}
+      </div>
+    </details>
+  )}
 
   <Content />
 
@@ -38,4 +53,12 @@ const totalLessons = 12
   .simulation-link { margin-top: 2rem; text-align: center; }
   .simulation-link a { background: #3b82f6; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
   .simulation-link a:hover { background: #2563eb; }
+
+  .videos-block { margin: 1.5rem 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #fafafa; overflow: hidden; }
+  .videos-block summary { padding: 1rem 1.25rem; font-weight: 600; color: #1e293b; cursor: pointer; list-style: none; }
+  .videos-block summary::-webkit-details-marker { display: none; }
+  .videos-block summary::before { content: ''; display: inline-block; width: 0; height: 0; border-left: 6px solid #3b82f6; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-left: -0.5rem; margin-right: 0.75rem; transition: transform 0.2s; }
+  .videos-block[open] summary::before { transform: rotate(90deg); }
+  .videos-list { padding: 0 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .video-item h4 { margin: 0 0 0.5rem; color: #3b82f6; font-size: 1rem; }
 </style>

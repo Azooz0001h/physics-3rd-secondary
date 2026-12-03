@@ -30,4 +30,4 @@
 - none open
 
 ## Last commit
-- Fixed regression: restored tab/panel structure, lesson listings, old UnderConstruction design; kept tab JS fixes; fixed CSS typos; removed unit-1 dedicated pages
+- Unified both homepages: hero + greeting + <UnitTabs lang="ar|en"> (not self-closing) with slot="unit-1" lesson list and slot="unit-2" UnderConstruction; confirmed all hrefs use BASE_URL via prefix (no 404 on return to homepage); restored original 🚧 card design from 9050f90

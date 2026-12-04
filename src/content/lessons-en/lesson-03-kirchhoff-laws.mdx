@@ -44,7 +44,7 @@ $$I_1 + I_2 - I_3 - I_4 = 0$$
 $$\therefore I_1 + I_2 = I_3 + I_4$$
 
 ### Physical basis:
-It stems from the **law of conservation of electric charge** — charge does not accumulate at a junction, what enters must leave.
+It stems from the **law of conservation of electric charge** — charge does not accumulate at a junction, so what enters must leave.
 
 <InteractiveFormula lang="en"
   formula="I_1 + I_2 = I_3 + I_4"
@@ -65,14 +65,17 @@ It stems from the **law of conservation of electric charge** — charge does not
 
 $$\sum V = 0$$
 
-### Sign convention:
-- Moving in the direction of current through a resistor: potential drop $-IR$ (negative).
-- Moving opposite to current direction through a resistor: potential rise $+IR$ (positive).
-- Moving from negative to positive terminal of a battery: potential rise $+V_B$ (positive).
-- Moving from positive to negative terminal of a battery: potential drop $-V_B$ (negative).
+### Sign convention — **very important**:
+1. **Electromotive forces (batteries $V_B$):**
+   - **Positive (+):** if we cross the **negative terminal then the positive terminal** (from - to +), i.e. in the direction of **potential rise**.
+   - **Negative (-):** if we cross the **positive terminal then the negative terminal** (from + to -), i.e. in the direction of **potential drop**.
+
+2. **Potential differences across resistors ($IR$):**
+   - **Positive (+):** if the direction of traversal is **opposite** to the current direction (potential rise).
+   - **Negative (-):** if the direction of traversal is **the same** as the current direction (potential drop).
 
 ### Direction of loop traversal:
-The loop can be traversed clockwise or counterclockwise. The result is the same regardless of direction chosen.
+The loop can be traversed clockwise or counterclockwise; the result is the same in both cases.
 
 <InteractiveFormula lang="en"
   formula="V_1 + V_2 + ... + V_n = 0"
@@ -83,55 +86,160 @@ The loop can be traversed clockwise or counterclockwise. The result is the same 
   }}
 />
 
+### Practical steps:
+1. **Draw the directions of the unknown currents** in each branch (assumed directions).
+2. **Choose a direction of traversal** for each closed loop (clockwise or counterclockwise).
+3. **Apply the second law** to each independent loop, respecting the sign conventions.
+4. **Solve the resulting system of equations** to find the unknown currents.
+
 ---
 
-## 4. Solved Examples
+## 4. Comprehensive Solved Examples
 
-### Example (1): Circuit with two sources
-In the circuit shown, two batteries with EMFs $V_{B1} = 12\text{ V}$ and $V_{B2} = 6\text{ V}$, and resistances $R_1 = 4\,\Omega$, $R_2 = 6\,\Omega$, $R_3 = 2\,\Omega$ are connected. Calculate the current in each branch.
+### Example (1): Circuit with two sources and resistors (pages 14-15)
+In the figure, there are two batteries $V_{B1} = 6\,\text{V}$ and $V_{B2} = 12\,\text{V}$, and resistors $R_1 = 10\,\Omega$, $R_2 = 5\,\Omega$, $R_3 = 5\,\Omega$. Calculate the currents $I_1, I_2, I_3$.
 
 **Solution:**
-Let currents $I_1$, $I_2$, and $I_3$ flow as shown.
+**Step 1:** Choose the current directions (as in the figure).
+**Step 2:** Apply the first law at junction A:
+$$I_1 + I_2 = I_3 \tag{1}$$
+
+**Step 3:** Apply the second law to the two loops:
+
+**Loop (1) — clockwise:**
+$$+6 - 10 I_1 - 5 I_3 = 0$$
+$$10 I_1 + 5 I_3 = 6 \tag{2}$$
+
+**Loop (2) — counterclockwise:**
+$$-12 + 5 I_2 + 5 I_3 = 0$$
+$$5 I_2 + 5 I_3 = 12 \tag{3}$$
+
+**Step 4:** Solve the system (1), (2), (3):
+From (1): $I_3 = I_1 + I_2$
+Substituting into (2): $10 I_1 + 5(I_1 + I_2) = 6 \Rightarrow 15 I_1 + 5 I_2 = 6$
+Substituting into (3): $5 I_2 + 5(I_1 + I_2) = 12 \Rightarrow 5 I_1 + 10 I_2 = 12$
+
+Solving the two equations:
+$$I_1 = 0\,\text{A}, \quad I_2 = 1.2\,\text{A}, \quad I_3 = 1.2\,\text{A}$$
+
+**Note:** $I_1 = 0$ means that no current passes through the $6\,\text{V}$ battery, because the $12\,\text{V}$ battery supplies the whole circuit.
+
+---
+
+### Example (2): Circuit with two sources and two junctions (pages 16-17)
+A circuit contains two batteries $V_{B1} = 2\,\text{V}$, $V_{B2} = 4\,\text{V}$, and resistors $R_1 = 4\,\Omega$, $R_2 = 2\,\Omega$, $R_3 = 1\,\Omega$. Calculate the currents.
+
+**Solution:**
+**First law at the junction:**
+$$I_1 = I_2 + I_3 \tag{1}$$
+
+**Loop (1) — clockwise:**
+$$+2 - 4 I_1 - 2 I_2 = 0$$
+$$4 I_1 + 2 I_2 = 2 \tag{2}$$
+
+**Loop (2) — clockwise:**
+$$-4 + 2 I_2 + 1 I_3 = 0$$
+$$2 I_2 + I_3 = 4 \tag{3}$$
+
+Substituting from (1) into (2): $4(I_2 + I_3) + 2 I_2 = 2 \Rightarrow 6 I_2 + 4 I_3 = 2$
+From (3): $I_3 = 4 - 2 I_2$
+
+Substituting: $6 I_2 + 4(4 - 2 I_2) = 2 \Rightarrow 6 I_2 + 16 - 8 I_2 = 2 \Rightarrow -2 I_2 = -14 \Rightarrow I_2 = 7\,\text{A}$
+$$I_3 = 4 - 2(7) = -10\,\text{A}$$
+$$I_1 = 7 + (-10) = -3\,\text{A}$$
+
+**Interpreting the negative signs:** the currents $I_1$ and $I_3$ flow in the direction opposite to the assumed one.
+
+---
+
+### Example (3): Circuit with two sources (additional application)
+In the circuit shown, two batteries with EMFs $V_{B1} = 12\,\text{V}$ and $V_{B2} = 6\,\text{V}$, and resistances $R_1 = 4\,\Omega$, $R_2 = 6\,\Omega$, $R_3 = 2\,\Omega$ are connected. Calculate the current intensity in each branch.
+
+**Solution:**
+Assume the currents $I_1$, $I_2$, and $I_3$ flow as shown.
 
 Apply Kirchhoff's First Law at junction A:
 $$I_1 = I_2 + I_3 \quad \text{(1)}$$
 
-Apply Kirchhoff's Second Law to loop 1 (clockwise):
+Apply Kirchhoff's Second Law to loop (1) clockwise:
 $$12 - 4I_1 - 2I_3 = 0 \quad \text{(2)}$$
 
-Apply Kirchhoff's Second Law to loop 2 (clockwise):
+Apply Kirchhoff's Second Law to loop (2) clockwise:
 $$6 - 6I_2 + 2I_3 = 0 \quad \text{(3)}$$
 
 From (1): $I_3 = I_1 - I_2$
 
-Substitute into (2):
+Substituting into (2):
 $$12 - 4I_1 - 2(I_1 - I_2) = 0$$
-$$12 - 4I_1 - 2I_1 + 2I_2 = 0$$
 $$12 - 6I_1 + 2I_2 = 0 \quad \text{(4)}$$
 
-Substitute into (3):
+Substituting into (3):
 $$6 - 6I_2 + 2(I_1 - I_2) = 0$$
-$$6 - 6I_2 + 2I_1 - 2I_2 = 0$$
 $$6 + 2I_1 - 8I_2 = 0 \quad \text{(5)}$$
 
 From (4): $6I_1 = 12 + 2I_2 \Rightarrow I_1 = 2 + \frac{1}{3}I_2$
 
-Substitute into (5):
-$$6 + 2(2 + \frac{1}{3}I_2) - 8I_2 = 0$$
-$$6 + 4 + \frac{2}{3}I_2 - 8I_2 = 0$$
+Substituting into (5):
+$$6 + 2\left(2 + \frac{1}{3}I_2\right) - 8I_2 = 0$$
 $$10 - \frac{22}{3}I_2 = 0$$
-$$I_2 = \frac{30}{22} = 1.36\text{ A}$$
+$$I_2 = \frac{30}{22} = 1.36\,\text{A}$$
 
-$$I_1 = 2 + \frac{1}{3}(1.36) = 2.45\text{ A}$$
-$$I_3 = I_1 - I_2 = 2.45 - 1.36 = 1.09\text{ A}$$
+$$I_1 = 2 + \frac{1}{3}(1.36) = 2.45\,\text{A}$$
+$$I_3 = I_1 - I_2 = 2.45 - 1.36 = 1.09\,\text{A}$$
 
 ---
 
-### Example (2): Wheatstone Bridge
-A Wheatstone bridge has four resistors: $R_1 = 10\,\Omega$, $R_2 = 20\,\Omega$, $R_3 = 5\,\Omega$, $R_4 = 10\,\Omega$. A galvanometer is connected between points B and D. A battery of $12\text{ V}$ is connected across A and C. Determine if the bridge is balanced and calculate the current through the galvanometer.
+### Example (4): Two loops with a shared resistor
+Two batteries $V_1 = 10\,\text{V}$ and $V_2 = 5\,\text{V}$ are connected with resistors $R_1 = 2\,\Omega$, $R_2 = 4\,\Omega$, $R_3 = 1\,\Omega$ (shared). Calculate the currents.
 
 **Solution:**
-Check balance condition: $\frac{R_1}{R_2} = \frac{R_3}{R_4}$
+Apply Kirchhoff's Second Law to loop (1):
+$$10 - 2I_1 - 1(I_1 - I_2) = 0$$
+$$10 - 3I_1 + I_2 = 0 \quad \text{(1)}$$
+
+Apply Kirchhoff's Second Law to loop (2):
+$$-5 - 4I_2 - 1(I_2 - I_1) = 0$$
+$$-5 - 5I_2 + I_1 = 0 \quad \text{(2)}$$
+
+From (2): $I_1 = 5 + 5I_2$
+
+Substituting into (1):
+$$10 - 3(5 + 5I_2) + I_2 = 0$$
+$$-5 - 14I_2 = 0$$
+$$I_2 = -\frac{5}{14} = -0.36\,\text{A}$$
+
+The negative sign means that current $I_2$ flows in the direction opposite to the assumed one.
+$$I_1 = 5 + 5(-0.36) = 3.21\,\text{A}$$
+
+---
+
+### Example (5): Wheatstone Bridge — advanced application
+A Wheatstone bridge contains four resistors $P, Q, R, S$, a battery between A and C, and a galvanometer between B and D.
+
+**Balance condition of the bridge (zero current in the galvanometer):**
+$$\frac{P}{Q} = \frac{R}{S}$$
+
+In this case:
+- The potential difference between B and D equals zero.
+- An unknown resistance $X$ can be found by placing it in the position of $S$ and adjusting $R$ until the galvanometer current vanishes:
+$$X = \frac{Q \cdot R}{P}$$
+
+<InteractiveFormula lang="en"
+  formula="X = (Q * R) / P"
+  variables={{
+    P: { label: "Resistance P", unit: "Ω", default: "10" },
+    Q: { label: "Resistance Q", unit: "Ω", default: "20" },
+    R: { label: "Resistance R", unit: "Ω", default: "15" }
+  }}
+/>
+
+---
+
+### Example (6): Balanced Wheatstone bridge (numerical application)
+A Wheatstone bridge has four resistors: $R_1 = 10\,\Omega$, $R_2 = 20\,\Omega$, $R_3 = 5\,\Omega$, $R_4 = 10\,\Omega$. A galvanometer is connected between points B and D, and a battery of $12\,\text{V}$ is connected across A and C. Check whether the bridge is balanced, and calculate the current through the galvanometer and the total current.
+
+**Solution:**
+Check the balance condition: $\frac{R_1}{R_2} = \frac{R_3}{R_4}$
 $$\frac{10}{20} = 0.5, \quad \frac{5}{10} = 0.5$$
 
 Since $\frac{R_1}{R_2} = \frac{R_3}{R_4}$, the bridge is **balanced**, and no current flows through the galvanometer ($I_g = 0$).
@@ -141,51 +249,46 @@ $$R_{AB} = R_1 + R_3 = 10 + 5 = 15\,\Omega$$
 $$R_{BC} = R_2 + R_4 = 20 + 10 = 30\,\Omega$$
 $$R_{total} = \frac{15 \times 30}{15 + 30} = \frac{450}{45} = 10\,\Omega$$
 
-Total current from battery:
-$$I = \frac{12}{10} = 1.2\text{ A}$$
+Total current from the battery:
+$$I = \frac{12}{10} = 1.2\,\text{A}$$
 
-Current through upper branch:
-$$I_1 = I_3 = \frac{12}{15} = 0.8\text{ A}$$
+Current through the upper branch:
+$$I_1 = I_3 = \frac{12}{15} = 0.8\,\text{A}$$
 
-Current through lower branch:
-$$I_2 = I_4 = \frac{12}{30} = 0.4\text{ A}$$
-
----
-
-### Example (3): Two-loop circuit with shared resistor
-Two batteries $V_1 = 10\text{ V}$ and $V_2 = 5\text{ V}$ are connected with resistors $R_1 = 2\,\Omega$, $R_2 = 4\,\Omega$, $R_3 = 1\,\Omega$ (shared). Calculate currents.
-
-**Solution:**
-Apply KVL to loop 1:
-$$10 - 2I_1 - 1(I_1 - I_2) = 0$$
-$$10 - 3I_1 + I_2 = 0 \quad \text{(1)}$$
-
-Apply KVL to loop 2:
-$$-5 - 4I_2 - 1(I_2 - I_1) = 0$$
-$$-5 - 5I_2 + I_1 = 0 \quad \text{(2)}$$
-
-From (2): $I_1 = 5 + 5I_2$
-
-Substitute into (1):
-$$10 - 3(5 + 5I_2) + I_2 = 0$$
-$$10 - 15 - 15I_2 + I_2 = 0$$
-$$-5 - 14I_2 = 0$$
-$$I_2 = -\frac{5}{14} = -0.36\text{ A}$$
-
-Negative sign means current $I_2$ flows opposite to assumed direction.
-$$I_1 = 5 + 5(-0.36) = 3.21\text{ A}$$
+Current through the lower branch:
+$$I_2 = I_4 = \frac{12}{30} = 0.4\,\text{A}$$
 
 ---
 
-### Example (4): Multi-source circuit
-A circuit contains three batteries and four resistors. Using Kirchhoff's laws, determine all branch currents.
+### Example (7): Comprehensive exam-style problem (pages 18-19)
+In the circuit shown, calculate the current in each branch and the potential difference between points X and Y.
 
-**Solution:**
-(Summary of the method)
-1. Label all junctions and apply KCL.
-2. Label all loops and apply KVL.
-3. Solve the system of linear equations.
-4. Check results by verifying power balance.
+**Solution:** Apply the two laws to obtain a system of equations, then solve it by the standard method (substitution or determinants).
+
+---
+
+### Example (8): Multi-source circuit
+A circuit contains three batteries and four resistors. Using Kirchhoff's laws, find the currents in all branches.
+
+**Solution:** (Summary of the method)
+1. Label all junctions and apply Kirchhoff's First Law.
+2. Label all loops and apply Kirchhoff's Second Law.
+3. Solve the resulting system of linear equations.
+4. Check the results by matching the power supplied with the power consumed.
+
+---
+
+## 5. Golden Tips for Solving Kirchhoff Problems
+
+| Step | Description |
+|----------|--------|
+| 1 | **Label the currents**: $I_1, I_2, I_3\dots$ with assumed directions (arrows). |
+| 2 | **Count junctions and independent loops**: number of equations = number of unknowns. |
+| 3 | **Junction law**: $\sum I_{in} = \sum I_{out}$ at each junction (except one). |
+| 4 | **Loop law**: $\sum V = 0$ for each independent loop. |
+| 5 | **Signs**: strictly follow the sign conventions for $V_B$ and $IR$. |
+| 6 | **Algebra**: use substitution, elimination, or determinants (Cramer's Rule). |
+| 7 | **Interpret the results**: a negative sign means the current is opposite to the assumed direction. |
 
 ---
 
@@ -193,36 +296,47 @@ A circuit contains three batteries and four resistors. Using Kirchhoff's laws, d
   title="Quick Quiz: Kirchhoff's Laws"
   questions={[
     {
-      question: "Kirchhoff's First Law is based on:",
-      options: ["Conservation of energy", "Conservation of charge", "Ohm's Law", "Conservation of mass"],
+      question: "Kirchhoff's First Law (junction law) expresses the conservation of:",
+      options: ["Energy", "Electric charge", "Momentum", "Mass"],
       correctIndex: 1,
-      explanation: "KCL is based on conservation of electric charge"
+      explanation: "First law: sum of currents entering = sum of currents leaving (conservation of charge)"
     },
     {
-      question: "Kirchhoff's Second Law is based on:",
-      options: ["Conservation of charge", "Conservation of energy", "Ohm's Law", "Newton's laws"],
+      question: "Kirchhoff's Second Law (loop law) expresses the conservation of:",
+      options: ["Charge", "Energy", "Ohm's Law", "Newton's laws"],
       correctIndex: 1,
-      explanation: "KVL is based on conservation of energy"
+      explanation: "Second law: the sum of potential differences around a closed loop = zero (conservation of energy)"
     },
     {
-      question: "In a Wheatstone bridge, if balanced, the current through the galvanometer is:",
-      options: ["Maximum", "Zero", "Equal to total current", "Half of total current"],
+      question: "In Kirchhoff's Second Law, when traversing a closed loop and passing through a resistor in the same direction as the current, the sign of the potential difference is:",
+      options: ["Positive (+)", "Negative (-)", "Zero", "Depends on the resistance value"],
       correctIndex: 1,
-      explanation: "Balanced bridge: no current flows through galvanometer"
+      explanation: "Same direction as the current = potential drop = negative sign"
     },
     {
-      question: "The sign convention in KVL for a resistor when moving in current direction is:",
-      options: ["+IR", "-IR", "Zero", "IR/2"],
+      question: "If the result for a current is negative after solving the equations, this means:",
+      options: ["An arithmetic error", "The current flows opposite to the assumed direction", "The resistance is negative", "The circuit is open"],
       correctIndex: 1,
-      explanation: "Moving in current direction through resistor = potential drop = -IR"
+      explanation: "A negative sign means the actual direction is opposite to the direction we assumed"
+    },
+    {
+      question: "The balance condition of a Wheatstone bridge (zero galvanometer current) is:",
+      options: ["P/Q = R/S", "P+Q = R+S", "P×Q = R×S", "P/S = Q/R"],
+      correctIndex: 0,
+      explanation: "At balance: P/Q = R/S, and an unknown X = Q×R/P can be found"
+    },
+    {
+      question: "In a balanced Wheatstone bridge, the current through the galvanometer equals:",
+      options: ["Maximum value", "Zero", "The total current", "Half the total current"],
+      correctIndex: 1,
+      explanation: "Balanced bridge: no current flows through the galvanometer"
     }
   ]}
 />
 
 ---
 
-
-## 5. Interactive simulation
+## 6. Interactive simulation
 <SimulationEmbed
   src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_ar.html"
   title="Circuit Construction Kit Simulation"
@@ -232,25 +346,31 @@ A circuit contains three batteries and four resistors. Using Kirchhoff's laws, d
 <LessonSummary lang="en"
   title="Kirchhoff's Laws and Applications"
   formulas={[
-    { name: "Kirchhoff's First Law", latex: "\\sum I_{in} = \\sum I_{out}", note: "Conservation of charge at junction" },
-    { name: "Kirchhoff's Second Law", latex: "\\sum V = 0", note: "Conservation of energy around closed loop" },
-    { name: "Wheatstone balance", latex: "\\frac{R_1}{R_2} = \\frac{R_3}{R_4}", note: "Balanced bridge: I_g = 0" },
-    { name: "Equivalent resistance (bridge)", latex: "R_{total} = \\frac{(R_1+R_3)(R_2+R_4)}{R_1+R_2+R_3+R_4}", note: "For balanced bridge" }
+    { name: "Kirchhoff's First Law", latex: "\\sum I = 0 \\quad (\\sum I_{in} = \\sum I_{out})", note: "Conservation of charge at a junction" },
+    { name: "Kirchhoff's Second Law", latex: "\\sum V = 0", note: "Conservation of energy around a closed loop" },
+    { name: "Sign of V_B", latex: "+V_B \\text{ (from - to +)}, \\quad -V_B \\text{ (from + to -)}", note: "Potential rise/drop in the source" },
+    { name: "Sign of IR", latex: "+IR \\text{ (opposite current)}, \\quad -IR \\text{ (with current)}", note: "Potential rise/drop across a resistor" },
+    { name: "Wheatstone bridge (balance)", latex: "\\frac{P}{Q} = \\frac{R}{S}", note: "Galvanometer current = zero" },
+    { name: "Unknown in a Wheatstone bridge", latex: "X = \\frac{Q \\cdot R}{P}", note: "To measure an unknown resistance" },
+    { name: "Equivalent resistance of a balanced bridge", latex: "R_{total} = \\frac{(R_1+R_3)(R_2+R_4)}{R_1+R_2+R_3+R_4}", note: "For a balanced bridge" }
   ]}
   concepts={[
-    { term: "Junction (node)", definition: "Point where three or more conductors meet" },
-    { term: "Loop (mesh)", definition: "Closed path in a circuit" },
-    { term: "Branch", definition: "Path between two junctions containing circuit elements" },
-    { term: "KCL", definition: "Algebraic sum of currents at a junction equals zero" },
-    { term: "KVL", definition: "Algebraic sum of potential differences around a closed loop equals zero" }
+    { term: "Junction (node)", definition: "Point where three or more branches meet" },
+    { term: "Closed loop (mesh)", definition: "A path that starts and ends at the same point without repeating a branch" },
+    { term: "Branch", definition: "Part of a circuit carrying a single current between two junctions" },
+    { term: "Kirchhoff's First Law (KCL)", definition: "The algebraic sum of currents at a junction equals zero" },
+    { term: "Kirchhoff's Second Law (KVL)", definition: "The algebraic sum of potential differences around a closed loop equals zero" },
+    { term: "Wheatstone bridge", definition: "A circuit of 4 resistors used to measure an unknown resistance accurately" },
+    { term: "Number of unknowns", definition: "The branch currents; it equals the number of independent equations" }
   ]}
   keyPoints={[
-    "KCL: ΣI_in = ΣI_out (conservation of charge)",
-    "KVL: ΣV = 0 around any closed loop (conservation of energy)",
-    "Sign convention matters: be consistent with direction",
-    "Wheatstone bridge balanced: R₁/R₂ = R₃/R₄, I_g = 0",
-    "Multi-loop circuits: solve system of linear equations",
-    "Check results with power balance: power supplied = power consumed"
+    "First law: ΣI = 0 (charge is conserved) — entering = leaving",
+    "Second law: ΣV = 0 (energy is conserved) — drops = rises",
+    "V_B signs: + from - to +, - from + to -",
+    "IR signs: + opposite the current, - with the current",
+    "A negative result = the actual direction is opposite to the assumed one",
+    "Wheatstone bridge: P/Q = R/S at balance (zero galvanometer current)",
+    "In a balanced bridge: I_g = 0, and the equivalent resistance is found from the two parallel branches"
   ]}
 />
 
@@ -260,9 +380,9 @@ A circuit contains three batteries and four resistors. Using Kirchhoff's laws, d
   lessonTitle="Kirchhoff's Laws and Applications"
   totalMinutes={20}
   sections={[
-    { title: "Kirchhoff's First Law (KCL)", duration: "5 min", content: "Junction law, conservation of charge, sign convention, examples with multiple currents.", visualCue: "Junction with currents entering and leaving" },
-    { title: "Kirchhoff's Second Law (KVL)", duration: "6 min", content: "Loop law, conservation of energy, sign convention for resistors and batteries, loop traversal direction.", visualCue: "Closed loop with batteries and resistors" },
-    { title: "Solving multi-source circuits", duration: "6 min", content: "Step-by-step application of KCL and KVL, solving linear equations, checking results.", visualCue: "Two-loop circuit example" },
-    { title: "Wheatstone bridge and review", duration: "3 min", content: "Balanced/unbalanced bridge, equivalent resistance, InteractiveQuiz, LessonSummary.", visualCue: "Wheatstone bridge diagram" }
+    { title: "Introduction and the junction law", duration: "5 min", content: "Why we need Kirchhoff, the junction law ΣI=0, conservation of charge, and current signs.", visualCue: "Junction with current arrows" },
+    { title: "The loop law and sign conventions", duration: "6 min", content: "The loop law ΣV=0, sign conventions for V_B and IR, loop direction, and the systematic solution steps.", visualCue: "Solving Example 1 step by step" },
+    { title: "Solved examples", duration: "6 min", content: "Two-source examples, the shared-resistor circuit, and the Wheatstone bridge with numerical applications.", visualCue: "Building a Wheatstone bridge in PhET" },
+    { title: "Solving tips and practice", duration: "3 min", content: "The 7-step golden table, the interactive quiz, and reviewing LessonSummary.", visualCue: "InteractiveQuiz + LessonSummary" }
   ]}
 />

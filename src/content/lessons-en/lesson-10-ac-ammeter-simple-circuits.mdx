@@ -25,7 +25,7 @@ import VideoScript from '../../components/VideoScript.astro'
 
 ### A) Pure Ohmic Resistor ($R$)
 - Voltage and current are **in phase** ($\theta = 0^\circ$).
-- Electrical energy is converted completely into heat ($P = I_{eff}^2 R$).
+- No power is lost due to inductance; electrical energy is converted completely into heat ($P = I_{eff}^2 R$).
 
 ### B) Pure Inductive Coil ($L$, zero resistance)
 - **Voltage leads current by $90^\circ$** (quarter cycle).
@@ -36,7 +36,6 @@ $$X_L = \omega L = 2\pi f L$$
   - Parallel: $\frac{1}{L'} = \frac{1}{L_1} + \frac{1}{L_2} + \dots$, $\frac{1}{X_L'} = \frac{1}{X_{L1}} + \frac{1}{X_{L2}} + \dots$
 
 <InteractiveFormula lang="en"
-  lang="en"
   formula="X_L = 2 * pi * f * L"
   variables={{
     f: { label: "Frequency (f)", unit: "Hz", default: "50" },
@@ -54,7 +53,6 @@ $$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
   - **Parallel:** $C' = C_1 + C_2 + \dots$ (while $\frac{1}{X_C'} = \frac{1}{X_{C1}} + \frac{1}{X_{C2}} + \dots$).
 
 <InteractiveFormula lang="en"
-  lang="en"
   formula="X_C = 1 / (2 * pi * f * C)"
   variables={{
     f: { label: "Frequency (f)", unit: "Hz", default: "50" },
@@ -64,7 +62,6 @@ $$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
 
 ## 3. Interactive Simulation
 <SimulationEmbed lang="en"
-  lang="en"
   src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
   title="Circuit Construction Kit: AC (PhET)"
 />
@@ -72,7 +69,6 @@ $$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
 ---
 
 <LessonSummary lang="en"
-  lang="en"
   title="Hot-Wire Ammeter & Simple AC Circuits"
   formulas={[
     { name: "Inductive Reactance", latex: "X_L = 2\\pi f L", note: "Directly proportional to f" },
@@ -89,14 +85,13 @@ $$X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$$
     "Pure inductors and capacitors consume zero average power (energy is stored in magnetic/electric fields)",
     "Connected to a DC battery, a capacitor allows only a momentary charging current, then stops (f = 0 ⇒ XC = ∞)",
     "The hot-wire ammeter scale is non-uniform, widening as current increases",
-    "When a dynamo feeds a pure inductor directly, I_max is independent of frequency because both emf_max and XL are proportional to f"
+    "When a dynamo feeds a pure inductor, I_max is directly proportional to frequency if the source resistance is neglected; it stays constant when the dynamo itself is the source because both emf_max and XL are proportional to f"
   ]}
 />
 
 ---
 
 <VideoScript lang="en"
-  lang="en"
   lessonTitle="Hot-Wire Ammeter & Simple AC Circuits"
   totalMinutes={16}
   sections={[

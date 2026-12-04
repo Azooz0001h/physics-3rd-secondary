@@ -9,6 +9,7 @@ simulationUrl: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
@@ -20,7 +21,6 @@ $$emf_2 = -M \frac{\Delta I_1}{\Delta t}$$
 where $M$ is the **coefficient of mutual induction**, measured in **Henries (H)**. It depends on coil geometry, size, number of turns, separation distance, and core permeability.
 
 <InteractiveFormula lang="en"
-  lang="en"
   formula="emf = M * dI / dt"
   variables={{
     M: { label: "Mutual Inductance (M)", unit: "H", default: "0.2" },
@@ -37,7 +37,6 @@ $$L = \frac{\mu N^2 A}{\ell}$$
 - **Note:** Current growth time in a coil is longer than current decay time (back EMF opposes growth, whereas forward EMF on opening is large and can cause a spark).
 
 <InteractiveFormula lang="en"
-  lang="en"
   formula="emf = L * dI / dt"
   variables={{
     L: { label: "Self Inductance (L)", unit: "H", default: "0.5" },
@@ -54,8 +53,15 @@ $$L = \frac{\mu N^2 A}{\ell}$$
 
 ---
 
+## 4. Interactive simulation
+<SimulationEmbed lang="en"
+  src="https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html"
+  title="Faraday's Law Simulation (PhET)"
+/>
+
+---
+
 <LessonSummary lang="en"
-  lang="en"
   title="Mutual & Self Induction and Eddy Currents"
   formulas={[
     { name: "Mutual Induction", latex: "emf_2 = -M \\frac{\\Delta I_1}{\\Delta t}", note: "M measured in Henries (H)" },
@@ -79,7 +85,6 @@ $$L = \frac{\mu N^2 A}{\ell}$$
 ---
 
 <VideoScript lang="en"
-  lang="en"
   lessonTitle="Mutual & Self Induction and Eddy Currents"
   totalMinutes={13}
   sections={[

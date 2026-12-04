@@ -9,6 +9,7 @@ simulationUrl: "https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/
 ---
 
 import InteractiveFormula from '../../components/InteractiveFormula.astro'
+import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
@@ -35,7 +36,6 @@ Comparing the resonant frequencies of two circuits:
 $$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
 
 <InteractiveFormula lang="en"
-  lang="en"
   formula="f = 1 / (2 * pi * sqrt(L * C))"
   variables={{
     L: { label: "Self Inductance (L)", unit: "H", default: "0.01" },
@@ -45,8 +45,14 @@ $$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
 
 ---
 
+## 4. Interactive simulation
+<SimulationEmbed lang="en"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-ac/latest/circuit-construction-kit-ac_en.html"
+  title="AC Circuit Simulation (PhET)"
+/>
+
+---
 <LessonSummary lang="en"
-  lang="en"
   title="Oscillating & Resonance Circuits"
   formulas={[
     { name: "Resonant Frequency", latex: "f = \\frac{1}{2\\pi \\sqrt{L C}}", note: "At XL = XC" },
@@ -70,12 +76,11 @@ $$\frac{f_1}{f_2} = \sqrt{\frac{L_2 C_2}{L_1 C_1}}$$
 ---
 
 <VideoScript lang="en"
-  lang="en"
   lessonTitle="Oscillating & Resonance Circuits"
   totalMinutes={14}
   sections={[
     { title: "Oscillating Circuit", duration: "4 min", content: "Energy exchange between capacitor and inductor and damping cause.", visualCue: "4-stage energy exchange diagram" },
-    { title: "Resonance Conditions", duration: "5 min", content: "Five conditions of resonance, current-frequency curve, and radio tuning.", visualCue: "Resonance curve graph" },
+    { title: "Resonance Conditions", duration: "5 min", content: "Four conditions of resonance, current-frequency curve, and radio tuning.", visualCue: "Resonance curve graph" },
     { title: "Resonant Frequency & Review", duration: "5 min", content: "Deriving f = 1/(2π√LC) and full Chapter 4 review.", visualCue: "InteractiveFormula + LessonSummary" }
   ]}
 />

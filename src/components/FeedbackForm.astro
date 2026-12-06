@@ -1,0 +1,356 @@
+---
+interface Props {
+  lang?: 'ar' | 'en'
+}
+const { lang = 'ar' } = Astro.props
+const isAr = lang === 'ar'
+
+/**
+ * إعدادات موقع الفيزيا (المالك يعدلها قبل النشر):
+ * - WEB3FORMS_KEY: مفتاح الخدمة من https://web3forms.com.
+ *   القيمة 'PUT_KEY_HERE' تعني أن الإرسال يستخدم mailto كبديل يعمل دائمًا.
+ * - OWNER_EMAIL: إيميل الملاك الذي تصل إليه رسائل الفييدباك عبر البريد المباشر.
+ */
+const WEB3FORMS_KEY = 'PUT_KEY_HERE'
+const OWNER_EMAIL = 'owner@example.com'
+
+const FEEDBACK_TYPES = [
+  { value: 'suggestion', ar: 'اقتراح تحسين', en: 'Improvement suggestion' },
+  { value: 'technical', ar: 'مشكلة تقنية', en: 'Technical issue' },
+  { value: 'error', ar: 'خطأ علمي في درس', en: 'Factual error in a lesson' },
+  { value: 'other', ar: 'أخرى', en: 'Other' },
+] as const
+
+const LESSON_COUNT = 12
+const COOLDOWN_KEY = 'physics-feedback-last'
+const COOLDOWN_MS = 60 * 1000
+---
+<script id="fb-config" type="application/json" hidden>
+  {JSON.stringify({ key: 4d11511e-69e9-4e86-acee-2f26f08df17a, email: abdelrhmanazooz79@gmail.com })}
+</script>
+
+<section id="feedback" class="feedback" dir={isAr ? 'rtl' : 'ltr'} lang={lang}>
+  <div class="feedback-wrap">
+    <h2 id="feedback-heading">{isAr ? '💡 عندك اقتراح تحسين؟' : '💡 Got an improvement idea?'}</h2>
+    <p class="feedback-hint">{isAr ? 'بيوصلنا مباشرة وهنراجعه.' : 'Reaches us directly and we will review it.'}</p>
+
+    <form id="feedback-form" class="feedback-form" novalidate>
+      <!--honeypot-->
+      <input type="hidden" name="botcheck" />
+
+      <div class="field">
+        <label for="fb-name">{isAr ? 'اسمك (اختياري)' : 'Your name (optional)'}</label>
+        <input id="fb-name" name="name" type="text" placeholder={isAr ? 'مثال: أحمد' : 'e.g. Ahmed'} />
+        <span class="field-err" id="fb-err-name" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="fb-type">{isAr ? 'نوع الرسالة' : 'Message type'} <span class="req" aria-hidden="true">*</span></label>
+        <select id="fb-type" name="type">
+          {FEEDBACK_TYPES.map((t) => (
+            <option value={t.value}>{isAr ? t.ar : t.en}</option>
+          ))}
+        </select>
+        <span class="field-err" id="fb-err-type" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="fb-lesson">{isAr ? 'الدرس (اختياري)' : 'Lesson (optional)'}</label>
+        <select id="fb-lesson" name="lesson">
+          <option value="">{isAr ? 'عام' : 'General'}</option>
+          {[...Array(LESSON_COUNT)].map((_, i) => i + 1).map((n) => (
+            <option value={n}>{isAr ? `درس ${n}` : `Lesson ${n}`}</option>
+          ))}
+        </select>
+        <span class="field-err" id="fb-err-lesson" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="fb-message">{isAr ? 'رسالتك' : 'Your message'} <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="fb-message" name="message" rows="5" minlength="10" placeholder={isAr ? 'اكتب اقتراحك أو مشكلتك هنا...' : 'Write your suggestion or issue here...'}></textarea>
+        <span class="field-count" id="fb-count"><span id="fb-len">0</span> {isAr ? 'حرف' : 'chars'}</span>
+        <span class="field-err" id="fb-err-message" aria-live="polite"></span>
+      </div>
+
+      <button type="submit" id="fb-submit">{isAr ? 'إرسال الاقتراح' : 'Send suggestion'}</button>
+    </form>
+
+    <div id="fb-state" class="fb-state" aria-live="polite" hidden>
+      <span id="fb-state-msg"></span>
+      <button type="button" id="fb-retry" hidden>{isAr ? 'حاول تاني' : 'Try again'}</button>
+    </div>
+
+    <div id="fb-success" class="fb-card" hidden tabindex="-1">
+      <h3>{isAr ? 'وصلنا اقتراحك، شكرًا! 🎉' : "We've received your suggestion, thank you! 🎉"}</h3>
+      <p>{isAr ? 'سنراجعه ونرد عليك في أقرب وقت.' : 'We will review it and get back to you as soon as possible.'}</p>
+      <button type="button" id="fb-resend">{isAr ? 'أرسل مرة أخرى' : 'Send again'}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const cfgEl = document.getElementById('fb-config')
+    const cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : { key: 'PUT_KEY_HERE', email: 'owner@example.com' }
+    const useApi = cfg.key && cfg.key !== 'PUT_KEY_HERE'
+
+    const form = document.getElementById('fb-form')
+    const submitBtn = document.getElementById('fb-submit')
+    const state = document.getElementById('fb-state')
+    const stateMsg = document.getElementById('fb-state-msg')
+    const retryBtn = document.getElementById('fb-retry')
+    const successCard = document.getElementById('fb-success')
+    const resendBtn = document.getElementById('fb-resend')
+    const nameInput = document.getElementById('fb-name')
+    const typeSelect = document.getElementById('fb-type')
+    const lessonSelect = document.getElementById('fb-lesson')
+    const messageInput = document.getElementById('fb-message')
+    const lenEl = document.getElementById('fb-len')
+
+    const errEls = {
+      name: document.getElementById('fb-err-name'),
+      type: document.getElementById('fb-err-type'),
+      lesson: document.getElementById('fb-err-lesson'),
+      message: document.getElementById('fb-err-message'),
+    }
+    if (!form || !submitBtn || !state) return
+
+    const feedbackRoot = document.getElementById('feedback')
+    const isAr = feedbackRoot ? feedbackRoot.getAttribute('lang') === 'ar' : false
+
+    function t(ar, en) {
+      return isAr ? ar : en
+    }
+
+    function clearErrors() {
+      Object.values(errEls).forEach((el) => {
+        if (el) el.textContent = ''
+      })
+    }
+
+    function setErr(key, msg) {
+      const el = errEls[key]
+      if (el) el.textContent = msg
+    }
+
+    function setState(msg, kind) {
+      stateMsg.textContent = msg
+      state.className = `fb-state ${kind || ''}`
+      state.hidden = false
+      retryBtn.hidden = true
+    }
+
+    function clearState() {
+      state.hidden = true
+    }
+
+    function remaining() {
+      const last = localStorage.getItem(COOLDOWN_KEY)
+      if (!last) return 0
+      const left = COOLDOWN_MS - (Date.now() - Number(last))
+      return left > 0 ? Math.ceil(left / 1000) : 0
+    }
+
+    function updateButton(loading) {
+      submitBtn.disabled = loading
+      submitBtn.textContent = loading ? t('بيتبعت...', 'Sending...') : t('إرسال الاقتراح', 'Send suggestion')
+    }
+
+    function resetToForm() {
+      clearState()
+      successCard.hidden = true
+      form.hidden = false
+      updateButton(false)
+      form.reset()
+      if (lenEl) lenEl.textContent = '0'
+    }
+
+    if (messageInput && lenEl) {
+      messageInput.addEventListener('input', () => {
+        lenEl.textContent = String(messageInput.value.length)
+      })
+    }
+
+    resendBtn.addEventListener('click', resetToForm)
+    retryBtn.addEventListener('click', () => {
+      clearState()
+      updateButton(false)
+    })
+
+    function validate() {
+      clearErrors()
+      let ok = true
+      const message = (messageInput.value || '').trim()
+      if (!typeSelect.value) {
+        setErr('type', t('برجاء اختيار نوع الرسالة', 'Please select a message type'))
+        ok = false
+      }
+      if (message.length < 10) {
+        setErr('message', t('الرسالة مطلوبة (على الأقل 10 أحرف)', 'Message is required (at least 10 characters)'))
+        ok = false
+      }
+      return ok
+    }
+
+    function buildSubject(data) {
+      return `[Physics 3rd Sec] feedback: ${data.type} - ${isAr ? `درس ${data.lesson}` : `Lesson ${data.lesson}`}`
+    }
+
+    function buildBody(data) {
+      return [
+        `Name: ${data.name || '(not provided)'}`,
+        `Type: ${data.type}`,
+        `Lesson: ${data.lesson}`,
+        '',
+        'Message:',
+        data.message,
+      ].join('\n')
+    }
+
+    async function sendViaApi(data) {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: cfg.key,
+          subject: buildSubject(data),
+          name: data.name || '',
+          message: data.message,
+          lesson: data.lesson || null,
+          botcheck: '',
+        }),
+      })
+      const json = (await res.json().catch(() => ({}))) || {}
+      if (!res.ok || !json.success) throw new Error(json.message || 'submit failed')
+    }
+
+    function sendViaMailto(data) {
+      const href = `mailto:${cfg.email}?subject=${encodeURIComponent(buildSubject(data))}&body=${encodeURIComponent(buildBody(data))}`
+      location.href = href
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      clearState()
+
+      const left = remaining()
+      if (left > 0) {
+        setState(t(`يمكنك الإرسال مرة أخرى بعد ${left} ثانية`, `You can send again in ${left} seconds`), 'error')
+        return
+      }
+
+      if (!validate()) return
+
+      const data = {
+        name: (nameInput.value || '').trim(),
+        type: typeSelect.value,
+        lesson: lessonSelect.value || (isAr ? 'عام' : 'General'),
+        message: (messageInput.value || '').trim(),
+      }
+
+      updateButton(true)
+      try {
+        if (useApi) {
+          await sendViaApi(data)
+        } else {
+          sendViaMailto(data)
+        }
+        localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
+        form.hidden = true
+        successCard.hidden = false
+        successCard.focus()
+      } catch (err) {
+        updateButton(false)
+        setState(t('حدث خطأ أثناء الإرسال، حاول تاني لاحقًا.', 'Failed to send. Please try again later.'), 'error')
+        retryBtn.hidden = false
+      }
+    })
+  })()
+</script>
+
+<style>
+  .feedback { padding: 1.5rem 0; }
+  .feedback h2 { font-size: 1.35rem; margin: 0 0 0.25rem; color: #1e293b; }
+  .feedback-hint { color: #64748b; font-size: 0.95rem; margin: 0 0 1.25rem; }
+  .feedback-form { display: flex; flex-direction: column; gap: 0.875rem; }
+  .field { display: flex; flex-direction: column; gap: 0.375rem; }
+  .field label { font-weight: 600; font-size: 0.95rem; color: #1e293b; }
+  .field .req { color: #dc2626; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem;
+    background: #fff;
+    box-sizing: border-box;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid #3b82f6;
+    border-color: #3b82f6;
+  }
+  .field-err { color: #dc2626; font-size: 0.82rem; min-height: 1.1em; }
+  .field-count { font-size: 0.8rem; color: #64748b; }
+  #fb-submit {
+    align-self: start;
+    width: fit-content;
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #fb-submit:hover:not(:disabled) { background: #2563eb; }
+  #fb-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+  .fb-state { margin-top: 0.75rem; font-size: 0.95rem; min-height: 1.5em; }
+  .fb-state.error { color: #dc2626; }
+  .fb-state button { margin-top: 0.5rem; }
+  .fb-card {
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    text-align: center;
+    outline: none;
+  }
+  .fb-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .fb-card p { margin: 0 0 1rem; color: #065f46; }
+  .fb-card button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fb-card button:hover { background: #2563eb; }
+  #fb-retry {
+    background: transparent;
+    color: #3b82f6;
+    border: 1px solid #3b82f6;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+  }
+  #fb-retry:hover { background: #eff6ff; }
+  @media (max-width: 360px) {
+    .feedback { padding: 1rem 0; }
+    .field input,
+    .field select,
+    .field textarea { font-size: 1rem; padding: 0.5rem 0.75rem; }
+  }
+</style>

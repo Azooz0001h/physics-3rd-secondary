@@ -3,6 +3,8 @@ import LessonLayout from '../../layouts/LessonLayout.astro'
 import WelcomeOverlay from '../../components/WelcomeOverlay.astro'
 import UnitTabs from '../../components/UnitTabs.astro'
 import UnderConstruction from '../../components/UnderConstruction.astro'
+import UpdatesBar from '../../components/UpdatesBar.astro'
+import FeedbackForm from '../../components/FeedbackForm.astro'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 ---
 <LessonLayout title="Unit 1: Current Electricity & Electromagnetism" description="3rd Secondary Physics - Unit 1: Current Electricity and Electromagnetism (Pages 1 - 105)" lessonNumber={0} totalLessons={12} unit="Unit 1" lang="en">
@@ -11,6 +13,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
     <h2>📚 Unit 1: Current Electricity & Electromagnetism</h2>
     <p class="intro">3rd Secondary Physics Curriculum (Pages 1 - 105). Each lesson includes a clear explanation, interactive formulas, PhET simulations, a formula & concept summary, and a video recording script.</p>
     <p data-hero-greeting class="hero-greeting"></p>
+
+    <button class="hero-feedback-btn" type="button">Suggest improvement</button>
+
+    <UpdatesBar lang="en" />
 
     <UnitTabs lang="en">
       <div slot="unit-1">
@@ -95,8 +101,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
         <UnderConstruction lang="en" />
       </div>
     </UnitTabs>
+
+    <FeedbackForm lang="en" />
   </section>
 </LessonLayout>
+
+<script>
+  document.querySelector('.hero-feedback-btn')?.addEventListener('click', () => {
+    const el = document.getElementById('feedback')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+</script>
 
 <style>
   .curriculum-overview { text-align: center; }
@@ -115,4 +130,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   .status { font-weight: 600; }
   .status.ready { color: #22c55e; }
   .hero-greeting { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 600; color: #3b82f6; min-height: 1.5em; }
+  .hero-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hero-feedback-btn:hover { background: #2563eb; }
+  .hero-feedback-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 </style>

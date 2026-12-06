@@ -1,0 +1,125 @@
+---
+import { updates, type UpdateType, TYPE_COLORS, TYPE_LABELS } from '../data/updates.ts'
+interface Props {
+  lang?: 'ar' | 'en'
+}
+const { lang = 'ar' } = Astro.props
+const isAr = lang === 'ar'
+
+const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date))
+const latest = sorted[0]!
+const now = new Date()
+const latestDay = new Date(latest.date + 'T00:00:00')
+const within14 = (now.getTime() - latestDay.getTime()) / 86400000 <= 14
+
+const dateFmt = new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
+
+function typeColor(type: string) {
+  return (TYPE_COLORS as Record<string, string>)[type] ?? '#64748b'
+}
+
+function typeChipBg(type: string) {
+  return lighten(typeColor(type), 0.88)
+}
+
+function lighten(hex: string, amount = 0.88) {
+  const c = hex.startsWith('#') ? hex.slice(1) : hex
+  const r = parseInt(c.slice(0, 2), 16)
+  const g = parseInt(c.slice(2, 4), 16)
+  const b = parseInt(c.slice(4, 6), 16)
+  const m = (v: number) => Math.round(v + (255 - v) * amount).toString(16).padStart(2, '0')
+  return `#${m(r)}${m(g)}${m(b)}`
+}
+---
+<div class="updates-bar" dir={isAr ? 'rtl' : 'ltr'} lang={lang}>
+  <div class="updates-wrap">
+    <span class="updates-icon" aria-hidden="true">🆕</span>
+    <div class="updates-info">
+      <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
+      <span class="updates-date">{dateFmt.format(latestDay)}</span>
+      {within14 && (
+        <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
+          {isAr ? 'جديد' : 'New'}
+        </span>
+      )}
+    </div>
+    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel">
+      {isAr ? `كل التحديثات (${sorted.length})` : `All updates (${sorted.length})`}
+      <span class="updates-arrow" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <div id="updates-panel" class="updates-panel" hidden>
+    <ul class="updates-list">
+      {sorted.map((u) => {
+        const c = typeColor(u.type)
+        const label = TYPE_LABELS[u.type as UpdateType]
+        return (
+          <li class="updates-item" style={{ '--uc': c }}>
+            <span class="updates-type" style={{ backgroundColor: typeChipBg(u.type), color: c }}>
+              {isAr ? label.ar : label.en}
+            </span>
+            <span class="updates-item-text">{isAr ? u.ar : u.en}</span>
+            <span class="updates-item-date">{dateFmt.format(new Date(u.date + 'T00:00:00'))}</span>
+          </li>
+        )
+      })}
+    </ul>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('.updates-bar')
+    const toggle = root?.querySelector('.updates-toggle')
+    const panel = root?.querySelector('#updates-panel')
+    const arrow = root?.querySelector('.updates-arrow')
+    if (!toggle || !panel) return
+
+    toggle.addEventListener('click', () => {
+      const open = !panel.hasAttribute('hidden')
+      if (open) {
+        panel.setAttribute('hidden', '')
+        toggle.setAttribute('aria-expanded', 'false')
+        arrow.textContent = '▾'
+      } else {
+        panel.removeAttribute('hidden')
+        toggle.setAttribute('aria-expanded', 'true')
+        arrow.textContent = '▲'
+      }
+    })
+  })()
+</script>
+
+<style>
+  .updates-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+  .updates-wrap { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 1rem; overflow-x: auto; }
+  .updates-icon { font-size: 1.25rem; }
+  .updates-info { min-width: 0; }
+  .updates-text { white-space: nowrap; font-weight: 700; color: #1e293b; font-size: 0.95rem; }
+  .updates-date { white-space: nowrap; font-size: 0.8rem; color: #64748b; }
+  .updates-badge { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+  .updates-toggle { border: 1px solid #3b82f6; color: #3b82f6; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .updates-toggle:hover { background: #eff6ff; }
+  .updates-toggle:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+  .updates-panel { padding: 0.5rem 1rem 0.75rem; border-top: 1px solid #e2e8f0; background: #ffffff; }
+  .updates-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .updates-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #1e293b; }
+  .updates-type { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+  .updates-item-text { font-size: 0.9rem; }
+  .updates-item-date { margin-left: auto; font-size: 0.78rem; color: #64748b; white-space: nowrap; }
+
+  /* Custom scrollbar (6px, site colors) for the narrow bar on small screens */
+  .updates-wrap::-webkit-scrollbar { height: 6px; width: 6px; }
+  .updates-wrap::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 6px; }
+  .updates-wrap::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 6px; }
+  .updates-wrap::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+  @media (max-width: 360px) {
+    .updates-wrap { padding: 0.5rem 0.75rem; }
+    .updates-text { font-size: 0.9rem; }
+  }
+</style>

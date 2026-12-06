@@ -3,6 +3,8 @@ import LessonLayout from '../layouts/LessonLayout.astro'
 import WelcomeOverlay from '../components/WelcomeOverlay.astro'
 import UnitTabs from '../components/UnitTabs.astro'
 import UnderConstruction from '../components/UnderConstruction.astro'
+import UpdatesBar from '../components/UpdatesBar.astro'
+import FeedbackForm from '../components/FeedbackForm.astro'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 ---
 <LessonLayout title="الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية" description="منهج فيزياء الصف الثالث الثانوي - الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية (ص 1 - 105)" lessonNumber={0} totalLessons={12} unit="الوحدة الأولى">
@@ -11,6 +13,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
     <h2>📚 الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية</h2>
     <p class="intro">منهج الفيزياء للصف الثالث الثانوي (الصفحات 1 - 105). كل درس يتضمن الشرح التفصيلي، الصيغ التفاعلية، المحاكاة العملية، ملخص القوانين والمفاهيم، وسيناريو الفيديو التعليمي.</p>
     <p data-hero-greeting class="hero-greeting"></p>
+
+    <button class="hero-feedback-btn" type="button">اقترح تحسين</button>
+
+    <UpdatesBar lang="ar" />
 
     <UnitTabs lang="ar">
       <div slot="unit-1">
@@ -95,8 +101,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
         <UnderConstruction lang="ar" />
       </div>
     </UnitTabs>
+
+    <FeedbackForm lang="ar" />
   </section>
 </LessonLayout>
+
+<script>
+  document.querySelector('.hero-feedback-btn')?.addEventListener('click', () => {
+    const el = document.getElementById('feedback')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+</script>
 
 <style>
   .curriculum-overview { text-align: center; }
@@ -115,4 +130,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   .status { font-weight: 600; }
   .status.ready { color: #22c55e; }
   .hero-greeting { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 600; color: #3b82f6; min-height: 1.5em; }
+  .hero-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #3b82f6;
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hero-feedback-btn:hover { background: #2563eb; }
+  .hero-feedback-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
 </style>

@@ -39,15 +39,17 @@ function lighten(hex: string, amount = 0.88) {
   <div class="updates-wrap">
     <span class="updates-icon" aria-hidden="true">🆕</span>
     <div class="updates-info">
-      <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
-      <span class="updates-date">{dateFmt.format(latestDay)}</span>
-      {within14 && (
-        <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
-          {isAr ? 'جديد' : 'New'}
-        </span>
-      )}
+      <div class="updates-main">
+        <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
+        <span class="updates-date">{dateFmt.format(latestDay)}</span>
+        {within14 && (
+          <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
+            {isAr ? 'جديد' : 'New'}
+          </span>
+        )}
+      </div>
     </div>
-    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel" style={{ marginLeft: 'auto' }}>
+    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel">
       {isAr ? `كل التحديثات (${sorted.length})` : `All updates (${sorted.length})`}
       <span class="updates-arrow" aria-hidden="true">▾</span>
     </button>
@@ -97,12 +99,13 @@ function lighten(hex: string, amount = 0.88) {
 <style>
   .updates-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; }
   .updates-wrap { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 1rem; overflow-x: auto; }
-  .updates-icon { font-size: 1.25rem; }
-  .updates-info { min-width: 0; }
-  .updates-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: #1e293b; font-size: 0.95rem; }
-  .updates-date { white-space: nowrap; font-size: 0.8rem; color: #64748b; }
-  .updates-badge { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
-  .updates-toggle { border: 1px solid #3b82f6; color: #3b82f6; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .updates-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .updates-info { flex: 1; min-width: 0; }
+  .updates-main { display: flex; align-items: center; gap: 0.5rem; }
+  .updates-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: #1e293b; font-size: 0.95rem; }
+  .updates-date { white-space: nowrap; font-size: 0.8rem; color: #64748b; flex-shrink: 0; }
+  .updates-badge { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .updates-toggle { border: 1px solid #3b82f6; color: #3b82f6; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .updates-toggle:hover { background: #eff6ff; }
   .updates-toggle:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
   .updates-panel { padding: 0.5rem 1rem 0.75rem; border-top: 1px solid #e2e8f0; background: #ffffff; }

@@ -47,7 +47,7 @@ function lighten(hex: string, amount = 0.88) {
         </span>
       )}
     </div>
-    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel">
+    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel" style={{ marginLeft: 'auto' }}>
       {isAr ? `كل التحديثات (${sorted.length})` : `All updates (${sorted.length})`}
       <span class="updates-arrow" aria-hidden="true">▾</span>
     </button>

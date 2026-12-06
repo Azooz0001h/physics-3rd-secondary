@@ -11,8 +11,8 @@ const isAr = lang === 'ar'
  *   القيمة 'PUT_KEY_HERE' تعني أن الإرسال يستخدم mailto كبديل يعمل دائمًا.
  * - OWNER_EMAIL: إيميل الملاك الذي تصل إليه رسائل الفييدباك عبر البريد المباشر.
  */
-const WEB3FORMS_KEY = 'PUT_KEY_HERE'
-const OWNER_EMAIL = 'owner@example.com'
+const WEB3FORMS_KEY = '4d11511e-69e9-4e86-acee-2f26f08df17a'
+const OWNER_EMAIL = 'abdelrhmanazooz79@gmail.com'
 
 const FEEDBACK_TYPES = [
   { value: 'suggestion', ar: 'اقتراح تحسين', en: 'Improvement suggestion' },
@@ -25,9 +25,7 @@ const LESSON_COUNT = 12
 const COOLDOWN_KEY = 'physics-feedback-last'
 const COOLDOWN_MS = 60 * 1000
 ---
-<script id="fb-config" type="application/json" hidden>
-  {JSON.stringify({ key: 4d11511e-69e9-4e86-acee-2f26f08df17a, email: abdelrhmanazooz79@gmail.com })}
-</script>
+<script id="fb-config" type="application/json" hidden set:html={JSON.stringify({ key: WEB3FORMS_KEY, email: OWNER_EMAIL, cooldownKey: COOLDOWN_KEY, cooldownMs: COOLDOWN_MS })} />
 
 <section id="feedback" class="feedback" dir={isAr ? 'rtl' : 'ltr'} lang={lang}>
   <div class="feedback-wrap">
@@ -91,10 +89,13 @@ const COOLDOWN_MS = 60 * 1000
 <script>
   (() => {
     const cfgEl = document.getElementById('fb-config')
-    const cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : { key: 'PUT_KEY_HERE', email: 'owner@example.com' }
+    const cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : { key: WEB3FORMS_KEY, email: OWNER_EMAIL, cooldownKey: COOLDOWN_KEY, cooldownMs: COOLDOWN_MS }
     const useApi = cfg.key && cfg.key !== 'PUT_KEY_HERE'
 
-    const form = document.getElementById('fb-form')
+    const COOLDOWN_KEY = cfg.cooldownKey || 'physics-feedback-last'
+    const COOLDOWN_MS = cfg.cooldownMs || 60000
+
+    const form = document.getElementById('feedback-form')
     const submitBtn = document.getElementById('fb-submit')
     const state = document.getElementById('fb-state')
     const stateMsg = document.getElementById('fb-state-msg')
@@ -145,7 +146,10 @@ const COOLDOWN_MS = 60 * 1000
     }
 
     function remaining() {
-      const last = localStorage.getItem(COOLDOWN_KEY)
+      let last
+      try {
+        last = localStorage.getItem(COOLDOWN_KEY)
+      } catch { last = null }
       if (!last) return 0
       const left = COOLDOWN_MS - (Date.now() - Number(last))
       return left > 0 ? Math.ceil(left / 1000) : 0
@@ -255,7 +259,9 @@ const COOLDOWN_MS = 60 * 1000
         } else {
           sendViaMailto(data)
         }
-        localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
+        try {
+          localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
+        } catch {}
         form.hidden = true
         successCard.hidden = false
         successCard.focus()

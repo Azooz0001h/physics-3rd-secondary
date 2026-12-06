@@ -12,6 +12,13 @@ export const updates: Update[] = [
   {
     date: '2026-12-06',
     type: 'new',
+    ar: 'فيديوهات شرح الجزء 2 والجزء 3 من الفصل الأول (فرق الجهد واتجاهي التيار)',
+    en: 'Explainer videos for Chapter 1 parts 2 & 3 (potential difference & current directions)',
+    lesson: 1,
+  },
+  {
+    date: '2026-12-06',
+    type: 'new',
     ar: 'ملخص فيديو + شرائح شرح قابلة للتحميل للدرس الأول',
     en: 'Video summary + downloadable slides for Lesson 1',
     lesson: 1,
@@ -19,8 +26,8 @@ export const updates: Update[] = [
   {
     date: '2026-12-06',
     type: 'soon',
-    ar: 'فيديوهات شرح لكل جزء من دروس الوحدة الأولى',
-    en: 'Per-part explainer videos for Unit 1 lessons',
+    ar: 'باقي فيديوهات أجزاء الوحدة الأولى قيد التجهيز',
+    en: 'Remaining Unit 1 part videos in progress',
   },
   {
     date: '2026-12-03',

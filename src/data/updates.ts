@@ -9,6 +9,13 @@ export interface Update {
 }
 
 export const updates: Update[] = [
+   {
+    date: '2026-12-07',
+    type: 'new',
+    ar: 'فيديوهات شرح الجزء 4 والجزء 5 من الفصل الأول (المقاومة)',
+    en: 'Explainer videos for Chapter 1 parts 4 & 5 (Resistance)',
+    lesson: 1,
+  },
   {
     date: '2026-12-06',
     type: 'new',

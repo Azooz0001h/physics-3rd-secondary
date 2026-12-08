@@ -256,15 +256,20 @@ const COOLDOWN_MS = 60 * 1000
       try {
         if (useApi) {
           await sendViaApi(data)
-        } else {
-          sendViaMailto(data)
         }
+        // mailto path: لا نغادر الصفحة، نعرض الكارت بتعليمات الإيميل ونُسجل cooldown
         try {
           localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
         } catch {}
         form.hidden = true
         successCard.hidden = false
         successCard.focus()
+        if (!useApi) {
+          const h3 = successCard.querySelector('h3')
+          const p = successCard.querySelector('p')
+          if (h3) h3.textContent = isAr ? 'فتحنالك برنامج الإيميل — دوس إرسال فيه عشان يوصلنا اقتراحك.' : "Your email app opened — press send there to deliver your suggestion."
+          if (p) p.textContent = ''
+        }
       } catch (err) {
         updateButton(false)
         setState(t('حدث خطأ أثناء الإرسال، حاول تاني لاحقًا.', 'Failed to send. Please try again later.'), 'error')

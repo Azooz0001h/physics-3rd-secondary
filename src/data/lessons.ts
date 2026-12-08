@@ -89,12 +89,12 @@ export const lessons: Lesson[] = [
     num: 7,
     slug: 'lesson-07-faraday-lenz-induction',
     title: {
-      ar: 'الحث الكهرومغناطيسي: فاراداي ولينز',
-      en: 'Electromagnetic Induction: Faraday & Lenz'
+      ar: 'قانون فاراداي وقاعدة لنز والسلك المتحرك',
+      en: "Faraday's Law, Lenz's Rule & Moving Wire"
     },
     topics: {
-      ar: ['قانون فاراداي', 'قانون لينز', 'التدفق المغناطيسي', 'الحث'],
-      en: ['Faraday\'s Law', 'Lenz\'s Law', 'Magnetic Flux', 'Induction']
+      ar: ['فاراداي', 'لينز', 'سلك متحرك', 'فلمنج لليد اليمنى'],
+      en: ["Faraday's Law", "Lenz's Rule", 'Moving Wire', "Fleming's Right Hand"]
     },
     duration: { ar: '٥٠ د', en: '50 min' }
   },

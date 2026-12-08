@@ -14,6 +14,6 @@
 2. localStorage: quiz scores + lesson completion.
 3. Pagefind search; hreflang + OG tags in LessonLayout.
 ## Issues
-- WEB3FORMS_KEY and OWNER_EMAIL in src/components/FeedbackForm.astro are still placeholders ('PUT_KEY_HERE' / 'owner@example.com'); the owner must set real values to enable Web3Forms submission. mailto fallback works without them.
+- WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL سينقل إلى .env (البند 4) عشان يبره git. mailto fallback يشتغل لو المفتاح غير مضبوط.
 ## Last commit
 - (uncommitted) Arabic corrections + ar/en content merge across lessons 1-12; both versions structurally identical.

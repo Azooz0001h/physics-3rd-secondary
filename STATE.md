@@ -14,6 +14,6 @@
 2. localStorage: quiz scores + lesson completion.
 3. Pagefind search; hreflang + OG tags in LessonLayout.
 ## Issues
-- WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL سينقل إلى .env (البند 4) عشان يبره git. mailto fallback يشتغل لو المفتاح غير مضبوط.
+- WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL نُقل إلى .env (مستبعد من git عبر .gitignore، مثال في .env.example). mailto fallback يشتغل لو المفتاح غير مضبوط أو الإيميل غير مضبوط.
 ## Last commit
 - (uncommitted) Arabic corrections + ar/en content merge across lessons 1-12; both versions structurally identical.

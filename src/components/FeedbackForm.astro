@@ -12,7 +12,7 @@ const isAr = lang === 'ar'
  * - OWNER_EMAIL: إيميل الملاك الذي تصل إليه رسائل الفييدباك عبر البريد المباشر.
  */
 const WEB3FORMS_KEY = '4d11511e-69e9-4e86-acee-2f26f08df17a'
-const OWNER_EMAIL = 'abdelrhmanazooz79@gmail.com'
+const OWNER_EMAIL = import.meta.env.PUBLIC_OWNER_EMAIL || ''
 
 const FEEDBACK_TYPES = [
   { value: 'suggestion', ar: 'اقتراح تحسين', en: 'Improvement suggestion' },

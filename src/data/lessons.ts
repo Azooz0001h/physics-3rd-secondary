@@ -141,11 +141,11 @@ export const lessons: Lesson[] = [
     num: 11,
     slug: 'lesson-11-ac-impedance-rlc',
     title: {
-      ar: 'المقاومة الكلية (ال임بدانس) ودوائر RLC',
+      ar: 'المقاومة الكلية (المعاوقة) ودوائر RLC',
       en: 'Impedance & RLC Circuits'
     },
     topics: {
-      ar: ['الامبدانس', 'دوائر RLC', 'التردد', 'الرنين'],
+      ar: ['المعاوقة', 'دوائر RLC', 'التردد', 'الرنين'],
       en: ['Impedance', 'RLC Circuits', 'Frequency', 'Resonance']
     },
     duration: { ar: '٥٠ د', en: '50 min' }

@@ -9,7 +9,14 @@ export interface Update {
 }
 
 export const updates: Update[] = [
-   {
+     {
+    date: '2026-12-08',
+    type: 'new',
+    ar: 'فيديوهات الجزء الأول من الفصل الأول (مكتملة)',
+    en: 'Videos for Lesson 1 of Chapter One (Completed)',
+    lesson: 1,
+  }, 
+  {
     date: '2026-12-07',
     type: 'new',
     ar: 'فيديوهات شرح الجزء 4 والجزء 5 من الفصل الأول (المقاومة)',

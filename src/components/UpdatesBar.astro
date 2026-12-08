@@ -7,7 +7,7 @@ const { lang = 'ar' } = Astro.props
 const isAr = lang === 'ar'
 
 const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date))
-const latest = sorted[0]!
+const latest = sorted[0] ?? null
 const now = new Date()
 const latestDay = new Date(latest.date + 'T00:00:00')
 const within14 = (now.getTime() - latestDay.getTime()) / 86400000 <= 14
@@ -36,41 +36,50 @@ function lighten(hex: string, amount = 0.88) {
 }
 ---
 <div class="updates-bar" dir={isAr ? 'rtl' : 'ltr'} lang={lang}>
-  <div class="updates-wrap">
-    <span class="updates-icon" aria-hidden="true">🆕</span>
-    <div class="updates-info">
-      <div class="updates-main">
-        <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
-        <span class="updates-date">{dateFmt.format(latestDay)}</span>
-        {within14 && (
-          <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
-            {isAr ? 'جديد' : 'New'}
-          </span>
-        )}
-      </div>
-    </div>
-    <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel">
-      {isAr ? `كل التحديثات (${sorted.length})` : `All updates (${sorted.length})`}
-      <span class="updates-arrow" aria-hidden="true">▾</span>
-    </button>
-  </div>
-  <div id="updates-panel" class="updates-panel" hidden>
-    <ul class="updates-list">
-      {sorted.map((u) => {
-        const c = typeColor(u.type)
-        const label = TYPE_LABELS[u.type as UpdateType]
-        return (
-          <li class="updates-item" style={{ '--uc': c }}>
-            <span class="updates-type" style={{ backgroundColor: typeChipBg(u.type), color: c }}>
-              {isAr ? label.ar : label.en}
+  {latest ? (
+    <div class="updates-wrap">
+      <span class="updates-icon" aria-hidden="true">🆕</span>
+      <div class="updates-info">
+        <div class="updates-main">
+          <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
+          <span class="updates-date">{dateFmt.format(latestDay)}</span>
+          {within14 && (
+            <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
+              {isAr ? 'جديد' : 'New'}
             </span>
-            <span class="updates-item-text">{isAr ? u.ar : u.en}</span>
-            <span class="updates-item-date">{dateFmt.format(new Date(u.date + 'T00:00:00'))}</span>
-          </li>
-        )
-      })}
-    </ul>
-  </div>
+          )}
+        </div>
+      </div>
+      <button class="updates-toggle" type="button" aria-expanded="false" aria-controls="updates-panel">
+        {isAr ? `كل التحديثات (${sorted.length})` : `All updates (${sorted.length})`}
+        <span class="updates-arrow" aria-hidden="true">▾</span>
+      </button>
+    </div>
+  ) : (
+    <div class="updates-wrap">
+      <span class="updates-icon" aria-hidden="true">🆕</span>
+      <span class="updates-text">{isAr ? 'مفيش تحديثات منشورة لسه.' : 'No updates published yet.'}</span>
+    </div>
+  )}
+  {latest && (
+    <div id="updates-panel" class="updates-panel" hidden>
+      <ul class="updates-list">
+        {sorted.map((u) => {
+          const c = typeColor(u.type)
+          const label = TYPE_LABELS[u.type as UpdateType]
+          return (
+            <li class="updates-item" style={{ '--uc': c }}>
+              <span class="updates-type" style={{ backgroundColor: typeChipBg(u.type), color: c }}>
+                {isAr ? label.ar : label.en}
+              </span>
+              <span class="updates-item-text">{isAr ? u.ar : u.en}</span>
+              <span class="updates-item-date">{dateFmt.format(new Date(u.date + 'T00:00:00'))}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )}
 </div>
 
 <script>

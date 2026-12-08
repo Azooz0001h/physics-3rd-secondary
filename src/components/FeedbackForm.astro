@@ -262,8 +262,11 @@ const COOLDOWN_MS = 60 * 1000
       try {
         if (useApi) {
           await sendViaApi(data)
+        } else {
+          // mailto path: call sendViaMailto FIRST so email client opens, then show success card
+          sendViaMailto(data)
         }
-        // mailto path: لا نغادر الصفحة، نعرض الكارت بتعليمات الإيميل ونُسجل cooldown
+        // common success path
         try {
           localStorage.setItem(COOLDOWN_KEY, String(Date.now()))
         } catch {}

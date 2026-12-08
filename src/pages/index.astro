@@ -5,6 +5,7 @@ import UnitTabs from '../components/UnitTabs.astro'
 import UnderConstruction from '../components/UnderConstruction.astro'
 import UpdatesBar from '../components/UpdatesBar.astro'
 import FeedbackForm from '../components/FeedbackForm.astro'
+import { lessons } from '../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 ---
 <LessonLayout title="الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية" description="منهج فيزياء الصف الثالث الثانوي - الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية (ص 1 - 105)" lessonNumber={0} totalLessons={12} unit="الوحدة الأولى">
@@ -22,17 +23,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
       <div slot="unit-1">
         <h3 class="unit-title">⚡ الفصل الأول: التيار الكهربي وقانون أوم وقانونا كيرشوف <span class="page-ref">(ص 2)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 1, slug: "lesson-01-current-ohms-law", title: "المفاهيم الأساسية للتيار الكهربي وقانون أوم", topics: ["شدة التيار", "فرق الجهد", "أوم", "المقاومة النوعية"], duration: "٤٥ د" },
-            { num: 2, slug: "lesson-02-resistors-closed-circuit", title: "توصيل المقاومات وقانون أوم للدائرة المغلقة", topics: ["توالي", "توازي", "دائرة مغلقة", "VB و r"], duration: "٥٠ د" },
-            { num: 3, slug: "lesson-03-kirchhoff-laws", title: "قانونا كيرشوف", topics: ["حفظ الشحنة", "حفظ الطاقة", "عقدة", "مسار مغلق"], duration: "٥٠ د" },
-          ].map(l => (
+          {lessons.slice(0, 3).map(l => (
             <a href={`${base}/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">الدرس {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.ar}</h3>
+              <div class="lesson-topics">{l.topics.ar.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.ar}</span>
                 <span class="status ready">✅ جاهز</span>
               </div>
             </a>
@@ -41,17 +38,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">🧲 الفصل الثاني: التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي <span class="page-ref">(ص 25)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 4, slug: "lesson-04-magnetic-fields-currents", title: "المجال المغناطيسي للتيار الكهربي", topics: ["سلك مستقيم", "ملف دائري", "ملف لولبي", "البريمة اليمنى"], duration: "٥٠ د" },
-            { num: 5, slug: "lesson-05-magnetic-force-torque", title: "القوى المغناطيسية وعزم الازدواج", topics: ["فلمنج لليد اليسرى", "سلكين متوازيين", "عزم الازدواج", "ثنائي القطب"], duration: "٥٠ د" },
-            { num: 6, slug: "lesson-06-measuring-instruments", title: "أجهزة القياس الكهربي التناظرية", topics: ["الجلفانومتر", "الأميتر", "الفولتميتر", "الأوميتر"], duration: "٥٥ د" },
-          ].map(l => (
+          {lessons.slice(3, 6).map(l => (
             <a href={`${base}/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">الدرس {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.ar}</h3>
+              <div class="lesson-topics">{l.topics.ar.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.ar}</span>
                 <span class="status ready">✅ جاهز</span>
               </div>
             </a>
@@ -60,17 +53,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">🔄 الفصل الثالث: الحث الكهرومغناطيسي <span class="page-ref">(ص 54)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 7, slug: "lesson-07-faraday-lenz-induction", title: "قانون فاراداي وقاعدة لنز والسلك المتحرك", topics: ["فاراداي", "لنز", "سلك متحرك", "فلمنج لليد اليمنى"], duration: "٥٠ د" },
-            { num: 8, slug: "lesson-08-mutual-self-induction", title: "الحث المتبادل والحث الذاتي والتيارات الدوامية", topics: ["حث متبادل", "حث ذاتي", "هنري", "أفران الحث"], duration: "٤٥ د" },
-            { num: 9, slug: "lesson-09-dynamo-transformer-motor", title: "مولد التيار المتردد والمحول والمحرك الكهربي", topics: ["الدينامو", "القيمة الفعالة", "المحول", "الموتور"], duration: "٦٠ د" },
-          ].map(l => (
+          {lessons.slice(6, 9).map(l => (
             <a href={`${base}/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">الدرس {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.ar}</h3>
+              <div class="lesson-topics">{l.topics.ar.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.ar}</span>
                 <span class="status ready">✅ جاهز</span>
               </div>
             </a>
@@ -79,17 +68,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">〰️ الفصل الرابع: دوائر التيار المتردد <span class="page-ref">(ص 90)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 10, slug: "lesson-10-ac-ammeter-simple-circuits", title: "الأميتر الحراري ودوائر التيار المتردد البسيطة", topics: ["الأميتر الحراري", "مفاعلة حثية XL", "مفاعلة سعوية XC", "مكثفات"], duration: "٥٥ د" },
-            { num: 11, slug: "lesson-11-ac-impedance-rlc", title: "دوائر التيار المتردد المركبة والمعاوقة", topics: ["المعاوقة Z", "RL", "RC", "RLC"], duration: "٥٠ د" },
-            { num: 12, slug: "lesson-12-oscillating-resonance", title: "الدائرة المهتزة ودائرة الرنين", topics: ["الدائرة المهتزة", "دائرة الرنين", "تردد الرنين"], duration: "٥٠ د" },
-          ].map(l => (
+          {lessons.slice(9, 12).map(l => (
             <a href={`${base}/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">الدرس {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.ar}</h3>
+              <div class="lesson-topics">{l.topics.ar.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.ar}</span>
                 <span class="status ready">✅ جاهز</span>
               </div>
             </a>

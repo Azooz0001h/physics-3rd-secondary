@@ -1,16 +1,17 @@
 ---
 import { updates, type UpdateType, TYPE_COLORS, TYPE_LABELS } from '../data/updates.ts'
+import { sortUpdates, isRecent } from '../utils/updates.ts'
 interface Props {
   lang?: 'ar' | 'en'
 }
 const { lang = 'ar' } = Astro.props
 const isAr = lang === 'ar'
 
-const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date))
+const sorted = sortUpdates(updates)
 const latest = sorted[0] ?? null
 const now = new Date()
-const latestDay = new Date(latest.date + 'T00:00:00')
-const within14 = (now.getTime() - latestDay.getTime()) / 86400000 <= 14
+const latestDay = latest ? new Date(latest.date + 'T00:00:00') : null
+const within14 = latest ? isRecent(latest.date, now, 14) : false
 
 const dateFmt = new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en-US', {
   year: 'numeric',

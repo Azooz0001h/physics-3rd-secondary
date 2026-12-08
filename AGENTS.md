@@ -59,8 +59,10 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - InteractiveFormula runtime supports: \frac, \sqrt, ^, \times, \cdot, \pi, sin/cos (degrees).
 - Keep ar/en versions structurally in sync (same sections, same components).
 - Content task = edit ONE .mdx file. Never read other lessons.
-- Commands: npm run dev / npm run build. Node >= 22.
+- Commands: npm run dev / npm run build / npm run test. Node >= 22.
 - Any new content (video, slides, lesson edit) MUST add a matching entry to src/data/updates.ts in the SAME commit.
+- Pure logic goes in src/utils/*.ts (sortUpdates/isRecent in updates.ts; validateFeedback/cooldownRemaining in feedback.ts) with tests in tests/*.test.mjs using node:test runner.
+- Lesson metadata for homepages lives in src/data/lessons.ts (array of {num, slug, title:{ar,en}, topics:{ar,en}, duration:{ar,en}}); import and slice by unit/chapter in both index.astro files.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

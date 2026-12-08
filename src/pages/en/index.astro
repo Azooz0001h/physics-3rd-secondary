@@ -5,6 +5,7 @@ import UnitTabs from '../../components/UnitTabs.astro'
 import UnderConstruction from '../../components/UnderConstruction.astro'
 import UpdatesBar from '../../components/UpdatesBar.astro'
 import FeedbackForm from '../../components/FeedbackForm.astro'
+import { lessons } from '../../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 ---
 <LessonLayout title="Unit 1: Current Electricity & Electromagnetism" description="3rd Secondary Physics - Unit 1: Current Electricity and Electromagnetism (Pages 1 - 105)" lessonNumber={0} totalLessons={12} unit="Unit 1" lang="en">
@@ -22,17 +23,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
       <div slot="unit-1">
         <h3 class="unit-title">⚡ Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws <span class="page-ref">(p. 2)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 1, slug: "lesson-01-current-ohms-law", title: "Basic Concepts of Electric Current & Ohm's Law", topics: ["Current", "Potential", "Ohm's Law", "Resistivity"], duration: "45 min" },
-            { num: 2, slug: "lesson-02-resistors-closed-circuit", title: "Resistors Combination & Ohm's Law for Closed Circuits", topics: ["Series", "Parallel", "Closed Circuit", "EMF & r"], duration: "50 min" },
-            { num: 3, slug: "lesson-03-kirchhoff-laws", title: "Kirchhoff's Laws", topics: ["Charge Conservation", "Energy Conservation", "Junction", "Loop"], duration: "50 min" },
-          ].map(l => (
+          {lessons.slice(0, 3).map(l => (
             <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">Lesson {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.en}</h3>
+              <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.en}</span>
                 <span class="status ready">✅ Ready</span>
               </div>
             </a>
@@ -41,17 +38,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">🧲 Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments <span class="page-ref">(p. 25)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 4, slug: "lesson-04-magnetic-fields-currents", title: "Magnetic Field of Electric Current", topics: ["Straight Wire", "Circular Coil", "Solenoid", "Right-Hand Rule"], duration: "50 min" },
-            { num: 5, slug: "lesson-05-magnetic-force-torque", title: "Magnetic Force & Magnetic Torque", topics: ["Fleming's Left Hand", "Parallel Wires", "Torque", "Dipole Moment"], duration: "50 min" },
-            { num: 6, slug: "lesson-06-measuring-instruments", title: "Analog Electrical Measuring Instruments", topics: ["Galvanometer", "Ammeter", "Voltmeter", "Ohmmeter"], duration: "55 min" },
-          ].map(l => (
+          {lessons.slice(3, 6).map(l => (
             <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">Lesson {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.en}</h3>
+              <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.en}</span>
                 <span class="status ready">✅ Ready</span>
               </div>
             </a>
@@ -60,17 +53,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">🔄 Chapter 3: Electromagnetic Induction <span class="page-ref">(p. 54)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 7, slug: "lesson-07-faraday-lenz-induction", title: "Faraday's Law, Lenz's Rule & Moving Wire", topics: ["Faraday", "Lenz", "Moving Wire", "Fleming's Right Hand"], duration: "50 min" },
-            { num: 8, slug: "lesson-08-mutual-self-induction", title: "Mutual & Self Induction and Eddy Currents", topics: ["Mutual Induction", "Self Induction", "Henry", "Induction Furnaces"], duration: "45 min" },
-            { num: 9, slug: "lesson-09-dynamo-transformer-motor", title: "AC Generator (Dynamo), Transformer & Electric Motor", topics: ["Dynamo", "Effective Value", "Transformer", "Motor"], duration: "60 min" },
-          ].map(l => (
+          {lessons.slice(6, 9).map(l => (
             <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">Lesson {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.en}</h3>
+              <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.en}</span>
                 <span class="status ready">✅ Ready</span>
               </div>
             </a>
@@ -79,17 +68,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 
         <h3 class="unit-title">〰️ Chapter 4: Alternating Current (AC) Circuits <span class="page-ref">(p. 90)</span></h3>
         <div class="lessons-grid">
-          {[
-            { num: 10, slug: "lesson-10-ac-ammeter-simple-circuits", title: "Hot-Wire Ammeter & Simple AC Circuits", topics: ["Hot-Wire Ammeter", "Inductive Reactance XL", "Capacitive Reactance XC", "Capacitors"], duration: "55 min" },
-            { num: 11, slug: "lesson-11-ac-impedance-rlc", title: "Combined AC Circuits & Impedance", topics: ["Impedance Z", "RL", "RC", "RLC"], duration: "50 min" },
-            { num: 12, slug: "lesson-12-oscillating-resonance", title: "Oscillating Circuit & Resonance Circuit", topics: ["Oscillating Circuit", "Resonance", "Resonant Frequency"], duration: "50 min" },
-          ].map(l => (
+          {lessons.slice(9, 12).map(l => (
             <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card">
               <span class="lesson-num">Lesson {l.num}</span>
-              <h3>{l.title}</h3>
-              <div class="lesson-topics">{l.topics.map(t => <span class="topic-tag">{t}</span>)}</div>
+              <h3>{l.title.en}</h3>
+              <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
-                <span class="duration">⏱ {l.duration}</span>
+                <span class="duration">⏱ {l.duration.en}</span>
                 <span class="status ready">✅ Ready</span>
               </div>
             </a>

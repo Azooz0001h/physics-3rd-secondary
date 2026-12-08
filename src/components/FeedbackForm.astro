@@ -86,7 +86,9 @@ const COOLDOWN_MS = 60 * 1000
   </div>
 </section>
 
-<script>
+<script type="module">
+  import { validateFeedback, cooldownRemaining } from '../utils/feedback.ts'
+
   (() => {
     const cfgEl = document.getElementById('fb-config')
     const cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : { key: WEB3FORMS_KEY, email: OWNER_EMAIL, cooldownKey: COOLDOWN_KEY, cooldownMs: COOLDOWN_MS }
@@ -150,9 +152,7 @@ const COOLDOWN_MS = 60 * 1000
       try {
         last = localStorage.getItem(COOLDOWN_KEY)
       } catch { last = null }
-      if (!last) return 0
-      const left = COOLDOWN_MS - (Date.now() - Number(last))
-      return left > 0 ? Math.ceil(left / 1000) : 0
+      return cooldownRemaining(last ? Number(last) : null, Date.now(), COOLDOWN_MS)
     }
 
     function updateButton(loading) {
@@ -185,12 +185,13 @@ const COOLDOWN_MS = 60 * 1000
       clearErrors()
       let ok = true
       const message = (messageInput.value || '').trim()
-      if (!typeSelect.value) {
-        setErr('type', t('برجاء اختيار نوع الرسالة', 'Please select a message type'))
+      const errors = validateFeedback({ type: typeSelect.value, message })
+      if (errors.type) {
+        setErr('type', t('برجاء اختيار نوع الرسالة', errors.type))
         ok = false
       }
-      if (message.length < 10) {
-        setErr('message', t('الرسالة مطلوبة (على الأقل 10 أحرف)', 'Message is required (at least 10 characters)'))
+      if (errors.message) {
+        setErr('message', t('الرسالة مطلوبة (على الأقل 10 أحرف)', errors.message))
         ok = false
       }
       return ok
@@ -229,6 +230,11 @@ const COOLDOWN_MS = 60 * 1000
     }
 
     function sendViaMailto(data) {
+      if (!cfg.email) {
+        const issueUrl = 'https://github.com/abdallah-ragab/physics-3rd-secondary/issues/new?title=Feedback+via+mail&body=' + encodeURIComponent(buildBody(data))
+        location.href = issueUrl
+        return
+      }
       const href = `mailto:${cfg.email}?subject=${encodeURIComponent(buildSubject(data))}&body=${encodeURIComponent(buildBody(data))}`
       location.href = href
     }

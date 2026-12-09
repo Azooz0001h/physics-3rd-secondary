@@ -13,13 +13,12 @@ export async function getStaticPaths() {
 
 const { lesson } = Astro.props
 const { Content } = await render(lesson)
-const { title, unit, lesson: lessonNumber, duration, prerequisites, tags, simulationUrl, videos } = lesson.data
+const { title, unit, lesson: lessonNumber, prerequisites, tags, simulationUrl, videos } = lesson.data
 const totalLessons = 12
 ---
 
 <LessonLayout title={title} description={`Lesson ${lessonNumber}: ${title}`} lessonNumber={lessonNumber} totalLessons={totalLessons} unit={unit} lang="en">
   <div class="lesson-meta-tags">
-    <span class="tag">⏱ {duration}</span>
     {prerequisites.map(p => <span class="tag">📋 {p}</span>)}
     {tags.map(t => <span class="tag">#{t}</span>)}
   </div>

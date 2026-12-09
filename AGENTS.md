@@ -15,7 +15,7 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/utils/mathjax.ts → renderLatexToSvg (build-time)
 
 ## Frontmatter (required unless marked)
-title: string, unit: string, lesson: number (1-12), duration: string ("50 min"),
+title: string, unit: string, lesson: number (1-12),
 prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool (default true),
 videos?: array of { part: string, youtubeId: string (11 chars), title?: string, minutes?: number }
 
@@ -62,7 +62,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - Commands: npm run dev / npm run build / npm run test. Node >= 22.
 - Any new content (video, slides, lesson edit) MUST add a matching entry to src/data/updates.ts in the SAME commit.
 - Pure logic goes in src/utils/*.ts (sortUpdates/isRecent in updates.ts; validateFeedback/cooldownRemaining in feedback.ts) with tests in tests/*.test.mjs using node:test runner.
-- Lesson metadata for homepages lives in src/data/lessons.ts (array of {num, slug, title:{ar,en}, topics:{ar,en}, duration:{ar,en}}); import and slice by unit/chapter in both index.astro files.
+- Lesson metadata for homepages lives in src/data/lessons.ts (array of {num, slug, title:{ar,en}, topics:{ar,en}}); import and slice by unit/chapter in both index.astro files.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

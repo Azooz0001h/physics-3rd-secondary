@@ -5,7 +5,6 @@ const lessonSchema = z.object({
   title: z.string(),
   unit: z.string(),
   lesson: z.number(),
-  duration: z.string(),
   prerequisites: z.array(z.string()),
   tags: z.array(z.string()),
   simulationUrl: z.string().url().optional(),

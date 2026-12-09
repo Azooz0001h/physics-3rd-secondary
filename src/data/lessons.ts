@@ -3,7 +3,6 @@ export interface Lesson {
   slug: string
   title: { ar: string; en: string }
   topics: { ar: string[]; en: string[] }
-  duration: { ar: string; en: string }
 }
 
 export const lessons: Lesson[] = [
@@ -18,7 +17,6 @@ export const lessons: Lesson[] = [
       ar: ['شدة التيار', 'فرق الجهد', 'أوم', 'المقاومة النوعية'],
       en: ['Current', 'Potential', 'Ohm\'s Law', 'Resistivity']
     },
-    duration: { ar: '٤٥ د', en: '45 min' }
   },
   {
     num: 2,
@@ -31,7 +29,6 @@ export const lessons: Lesson[] = [
       ar: ['توالي', 'توازي', 'دائرة مغلقة', 'VB و r'],
       en: ['Series', 'Parallel', 'Closed Circuit', 'EMF & r']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 3,
@@ -44,7 +41,6 @@ export const lessons: Lesson[] = [
       ar: ['حفظ الشحنة', 'حفظ الطاقة', 'عقدة', 'مسار مغلق'],
       en: ['Charge Conservation', 'Energy Conservation', 'Junction', 'Loop']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 4,
@@ -57,7 +53,6 @@ export const lessons: Lesson[] = [
       ar: ['سلك مستقيم', 'ملف دائري', 'ملف لولبي', 'البريمة اليمنى'],
       en: ['Straight Wire', 'Circular Coil', 'Solenoid', 'Right-Hand Rule']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 5,
@@ -70,7 +65,6 @@ export const lessons: Lesson[] = [
       ar: ['فلمنج لليد اليسرى', 'سلكين متوازيين', 'عزم الازدواج', 'ثنائي القطب'],
       en: ['Fleming\'s Left Hand', 'Parallel Wires', 'Torque', 'Dipole Moment']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 6,
@@ -83,7 +77,6 @@ export const lessons: Lesson[] = [
       ar: ['الجلفانومتر', 'الأميتر', 'الفولتميتر', 'الأوميتر'],
       en: ['Galvanometer', 'Ammeter', 'Voltmeter', 'Ohmmeter']
     },
-    duration: { ar: '٥٥ د', en: '55 min' }
   },
   {
     num: 7,
@@ -96,7 +89,6 @@ export const lessons: Lesson[] = [
       ar: ['فاراداي', 'لينز', 'سلك متحرك', 'فلمنج لليد اليمنى'],
       en: ["Faraday's Law", "Lenz's Rule", 'Moving Wire', "Fleming's Right Hand"]
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 8,
@@ -109,7 +101,6 @@ export const lessons: Lesson[] = [
       ar: ['الحث المتبادل', 'الحث الذاتي', 'ملف لولبي', 'معامل الحث'],
       en: ['Mutual Induction', 'Self Induction', 'Solenoid', 'Inductance']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 9,
@@ -122,7 +113,6 @@ export const lessons: Lesson[] = [
       ar: ['الدينامو', 'المحول', 'المحرك', 'التيار المتردد'],
       en: ['Dynamo', 'Transformer', 'Motor', 'AC Current']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 10,
@@ -135,7 +125,6 @@ export const lessons: Lesson[] = [
       ar: ['الأميتر الحراري', 'الدوائر البسيطة', 'التيار المتردد', 'المقاومة'],
       en: ['Thermal Ammeter', 'Simple Circuits', 'AC Current', 'Resistance']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 11,
@@ -148,7 +137,6 @@ export const lessons: Lesson[] = [
       ar: ['المعاوقة', 'دوائر RLC', 'التردد', 'الرنين'],
       en: ['Impedance', 'RLC Circuits', 'Frequency', 'Resonance']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   },
   {
     num: 12,
@@ -161,6 +149,5 @@ export const lessons: Lesson[] = [
       ar: ['الدوائر المتذبذبة', 'الرنين', 'التردد الذاتي', 'عامل الجودة'],
       en: ['Oscillating Circuits', 'Resonance', 'Natural Frequency', 'Quality Factor']
     },
-    duration: { ar: '٥٠ د', en: '50 min' }
   }
 ]

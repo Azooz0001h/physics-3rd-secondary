@@ -13,7 +13,7 @@
 - AGENTS.md: added rule "Any new content (video, slides, lesson edit) MUST add a matching entry to src/data/updates.ts in the SAME commit."
 - **Extracted pure logic to src/utils/updates.ts (sortUpdates, isRecent) and src/utils/feedback.ts (validateFeedback, cooldownRemaining) with unit tests in tests/ (node:test runner, npm test passes).**
 - **Added PUBLIC_OWNER_EMAIL to .env.example (key stays in code per AGENTS.md — frontend-only).**
-- **Created src/data/lessons.ts with 12 lessons (num, slug, title:{ar,en}, topics:{ar,en}, duration:{ar,en}) and wired into both homepages grouped by unit/chapter.**
+- **Created src/data/lessons.ts with 12 lessons (num, slug, title:{ar,en}, topics:{ar,en}) and wired into both homepages grouped by unit/chapter.**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 2. localStorage: quiz scores + lesson completion.

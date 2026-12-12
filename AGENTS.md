@@ -63,7 +63,8 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - Any new content (video, slides, lesson edit) MUST add a matching entry to src/data/updates.ts in the SAME commit.
 - Pure logic goes in src/utils/*.ts (sortUpdates/isRecent in updates.ts; validateFeedback/cooldownRemaining in feedback.ts) with tests in tests/*.test.mjs using node:test runner.
 - Lesson metadata for homepages lives in src/data/lessons.ts (array of {num, slug, title:{ar,en}, topics:{ar,en}}); import and slice by unit/chapter in both index.astro files.
-- قيم latex في LessonSummary/InteractiveFormula تكون LaTeX خام بدون $$ وبـ backslash واحدة (مثال: \frac، \dots).
+- قيم latex في JSX attributes (LessonSummary) تستخدم backslash مزدوجة (\\frac، \\dots) وبدون $$، لأن MDX بيعالج الـ escapes.
+- معادلات جسم الـ MDX ($$...$$) تستخدم backslash واحدة عادي.
 - أي تغيير في LaTeX أو MDX لازم يعدّي npm run build محليًا قبل الـ push.
 
 ## DO NOT

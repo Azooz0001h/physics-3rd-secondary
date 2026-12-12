@@ -15,6 +15,8 @@
 - **Added PUBLIC_OWNER_EMAIL to .env.example (key stays in code per AGENTS.md — frontend-only).**
 - **Created src/data/lessons.ts with 12 lessons (num, slug, title:{ar,en}, topics:{ar,en}) and wired into both homepages grouped by unit/chapter.**
 - **Fixed build crash (TypeError: Cannot read properties of null reading '4' from mathjax-full BaseConfiguration.Other): root cause was $$ inside LessonSummary latex values passing bare $ to MathJax TeX parser. Fixed by removing $$ from latex values in lesson-02 EN LessonSummary, wrapping renderLatexToSvg in try/catch returning escaped raw LaTeX <code> tag, adding English consistency fixes (heading, VideoEmbed lang=en, SimulationEmbed src=_en.html, removed stray ---).**
+- **Fixed LessonSummary formula rendering in lesson-02 (ar+en): MDX unescapes single backslashes inside JSX attribute strings (\f → form-feed, \d → d), so formula latex now uses double backslashes (\\frac, \\dots) with no $$ in both files; restored the truncated Arabic tail (examples 5–7, quiz, simulation, LessonSummary, VideoScript). AGENTS.md rule corrected: JSX latex = double backslash, body $$...$$ = single backslash.**
+- **Fixed the real LessonSummary blank-cell cause: rehype-mathjax registers a jsdom MathJax handler first and equal-priority handlers are ordered first-registered-first, so `mathjax.document(...)` built its document on the jsdom adaptor; our lite adaptor then serialised jsdom nodes as `<undefined 0="[object Attr]">` in every lesson's `formula-cell`. Fix: `src/utils/mathjax.ts` now uses its own `handler.create(...)` so the document always binds to the lite adaptor — dist cells contain real `<mjx-container><svg>`.**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 2. localStorage: quiz scores + lesson completion.
@@ -22,4 +24,4 @@
 ## Issues
 - WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL نُقل إلى .env (مستبعد من git عبر .gitignore، مثال في .env.example). mailto fallback يشتغل لو المفتاح غير مضبوط أو الإيميل غير مضبوط.
 ## Last commit
-- (uncommitted) Arabic corrections + ar/en content merge across lessons 1-12; both versions structurally identical. UpdatesBar empty-state fix, FeedbackForm mailto email guard, pure logic extraction with tests, lessons data consolidation.
+- fix: LessonSummary latex double-backslash in lesson-02 ar+en (MDX escape fix) + mathjax.ts document bound to lite adaptor (blank formula cells), restored truncated Arabic tail; docs: AGENTS.md latex rule + STATE.md.

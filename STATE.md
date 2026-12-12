@@ -14,6 +14,7 @@
 - **Extracted pure logic to src/utils/updates.ts (sortUpdates, isRecent) and src/utils/feedback.ts (validateFeedback, cooldownRemaining) with unit tests in tests/ (node:test runner, npm test passes).**
 - **Added PUBLIC_OWNER_EMAIL to .env.example (key stays in code per AGENTS.md — frontend-only).**
 - **Created src/data/lessons.ts with 12 lessons (num, slug, title:{ar,en}, topics:{ar,en}) and wired into both homepages grouped by unit/chapter.**
+- **Fixed build crash (TypeError: Cannot read properties of null reading '4' from mathjax-full BaseConfiguration.Other): root cause was $$ inside LessonSummary latex values passing bare $ to MathJax TeX parser. Fixed by removing $$ from latex values in lesson-02 EN LessonSummary, wrapping renderLatexToSvg in try/catch returning escaped raw LaTeX <code> tag, adding English consistency fixes (heading, VideoEmbed lang=en, SimulationEmbed src=_en.html, removed stray ---).**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 2. localStorage: quiz scores + lesson completion.

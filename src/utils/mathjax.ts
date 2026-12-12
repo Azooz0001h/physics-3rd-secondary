@@ -13,6 +13,10 @@ const svg = new SVG({ fontCache: 'none' })
 const doc = mathjax.document('', { InputJax: tex, OutputJax: svg })
 
 export function renderLatexToSvg(latex: string, display = false): string {
-  const node = doc.convert(latex, { display })
-  return adaptor.outerHTML(node)
+  try {
+    const node = doc.convert(latex, { display })
+    return adaptor.outerHTML(node)
+  } catch {
+    return `<code>${latex.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>`
+  }
 }

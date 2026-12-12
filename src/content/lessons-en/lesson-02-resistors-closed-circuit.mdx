@@ -15,14 +15,12 @@ import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 import VideoEmbed from '../../components/VideoEmbed.astro'
 
----
-
-## ملخص سريع (الشرح الأساسي مع كل جزء)
+## Quick summary (video + slides)
 
 <VideoEmbed
   youtubeId="LWtdGXRKmgs"
   title="Lesson 2 video summary"
-  lang="ar"
+  lang="en"
 />
 
 <a
@@ -50,10 +48,14 @@ import VideoEmbed from '../../components/VideoEmbed.astro'
      $$V = V_1 + V_2 + V_3$$
 - **Derivation of equivalent resistance ($R'$):**
   Using Ohm's Law ($V = I R$):
+
   $$I R' = I R_1 + I R_2 + I R_3$$
+
   Dividing both sides by $I$:
+
   $$R' = R_1 + R_2 + R_3$$
 - **Special case:** If the group consists of $N$ equal resistors each of value $R$:
+
   $$R' = N R$$
 - **Note:** The equivalent resistance $R'$ is **greater than the largest individual resistance** in the group.
 
@@ -78,13 +80,18 @@ import VideoEmbed from '../../components/VideoEmbed.astro'
      $$I = I_1 + I_2 + I_3$$
 - **Derivation of equivalent resistance ($R'$):**
   Using Ohm's Law ($I = \frac{V}{R}$):
+
   $$\frac{V}{R'} = \frac{V}{R_1} + \frac{V}{R_2} + \frac{V}{R_3}$$
+
   Dividing both sides by $V$:
+
   $$\frac{1}{R'} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} \tag{1-3}$$
 - **Special cases:**
   1. **For two resistors in parallel only ($R_1, R_2$):**
+
      $$R' = \frac{R_1 \cdot R_2}{R_1 + R_2} \tag{1-4}$$
   2. **For $N$ equal resistors each of value $R$:**
+
      $$R' = \frac{R}{N} \tag{1-5}$$
 - **Note:** The equivalent resistance $R'$ is **smaller than the smallest individual resistance** in the group.
 
@@ -109,17 +116,23 @@ When a circuit contains resistors connected both in series and in parallel, calc
 
 **Solution:**
 1. Resistance of A and B in parallel:
+
    $$R' = \frac{3 \times 6}{3 + 6} = 2\,\Omega$$
 2. Total resistance:
+
    $$R = R' + R_C = 2 + 7 = 9\,\Omega$$
 3. Total current:
+
    $$I = \frac{V}{R} = \frac{18}{9} = 2\,\text{A}$$
 4. Potential difference across the parallel group:
+
    $$V' = I R' = 2 \times 2 = 4\,\text{V}$$
 5. Current in each resistor:
+
    $$I_A = \frac{V'}{R_A} = \frac{4}{3} = 1.33\,\text{A}$$
-   ,
+
    $$I_B = \frac{V'}{R_B} = \frac{4}{6} = 0.67\,\text{A}$$
+
 ---
 
 ## 2. Ohm's Law for a Closed Circuit
@@ -132,7 +145,7 @@ When a circuit contains resistors connected both in series and in parallel, calc
 When a circuit is closed containing an equivalent external resistance $R'$, a source with electromotive force $V_B$, and internal resistance $r$:
 
 $$V_B = I R' + I r$$
-,
+
 $$V_B = I (R' + r)$$
 
 From which:
@@ -177,15 +190,17 @@ Three resistors of $25\,\Omega$, $70\,\Omega$, and $85\,\Omega$ are connected in
 (b) The potential difference across each resistor.
 
 **Solution:**
+
 $$R = R_1 + R_2 + R_3 = 25 + 70 + 85 = 180\,\Omega$$
-,
+
 $$I = \frac{V_B}{R} = \frac{45}{180} = 0.25\,\text{A}$$
 
 (The current is constant in a series connection)
+
 $$V_1 = I R_1 = 0.25 \times 25 = 6.25\,\text{V}$$
-,
+
 $$V_2 = I R_2 = 0.25 \times 70 = 17.5\,\text{V}$$
-,
+
 $$V_3 = I R_3 = 0.25 \times 85 = 21.25\,\text{V}$$
 
 ### Example (2): Parallel resistors
@@ -195,44 +210,51 @@ If the three resistors in the previous example are connected in parallel with th
 (c) The total current intensity.
 
 **Solution:**
+
 $$V = 45\,\text{V} \text{ (constant in parallel)}$$
-,
+
 $$I_1 = \frac{45}{25} = 1.8\,\text{A}$$
-,
+
 $$I_2 = \frac{45}{70} = 0.643\,\text{A}$$
-,
+
 $$I_3 = \frac{45}{85} = 0.529\,\text{A}$$
-,
+
 $$\frac{1}{R'} = \frac{1}{25} + \frac{1}{70} + \frac{1}{85} \Rightarrow R' = 15.14\,\Omega$$
-,
+
 $$I = \frac{45}{15.14} = 2.97\,\text{A}$$
+
 (Check: $I = I_1 + I_2 + I_3 = 1.8 + 0.643 + 0.529 = 2.97\,\text{A}$)
 
 ### Example (4): Closed circuit with internal resistance
 A cell with EMF $2\,\text{V}$ is connected in an electric circuit. If its internal resistance is $0.1\,\Omega$ and the external resistance is $3.9\,\Omega$, calculate the total current intensity in its circuit.
 
 **Solution:**
+
 $$I = \frac{V_B}{R' + r} = \frac{2}{3.9 + 0.1} = 0.5\,\text{A}$$
 
 ### Example (5): Equivalent series resistance
 Three resistors of $5\,\Omega$, $10\,\Omega$, and $15\,\Omega$ are connected in series. Calculate the equivalent resistance.
 
 **Solution:**
+
 $$R' = R_1 + R_2 + R_3 = 5 + 10 + 15 = 30\,\Omega$$
 
 ### Example (6): Equivalent parallel resistance
 Three resistors of $6\,\Omega$, $3\,\Omega$, and $2\,\Omega$ are connected in parallel. Calculate the equivalent resistance.
 
 **Solution:**
+
 $$\frac{1}{R'} = \frac{1}{6} + \frac{1}{3} + \frac{1}{2} = \frac{1 + 2 + 3}{6} = \frac{6}{6} = 1$$
-,
+
 $$R' = 1\,\Omega$$
+
 ### Example (7): Closed circuit and terminal voltage
 A cell with EMF $12\,\text{V}$ and internal resistance $0.5\,\Omega$ is connected to an external resistance of $5.5\,\Omega$. Calculate the current intensity and the potential difference across the terminals of the cell.
 
 **Solution:**
+
 $$I = \frac{V_B}{R' + r} = \frac{12}{5.5 + 0.5} = \frac{12}{6} = 2\,\text{A}$$
-,
+
 $$V = V_B - I r = 12 - 2 \times 0.5 = 12 - 1 = 11\,\text{V}$$
 
 ---
@@ -289,23 +311,24 @@ $$V = V_B - I r = 12 - 2 \times 0.5 = 12 - 1 = 11\,\text{V}$$
 
 ## 4. Interactive simulation
 <SimulationEmbed
-  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_ar.html"
+  src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html"
   title="Circuit Construction Kit"
 />
 
 ---
+
 <LessonSummary lang="en"
   title="Resistor Connections and Ohm's Law for Closed Circuits"
   formulas={[
-    { name: "Series: equivalent resistance", latex: "R' = R_1 + R_2 + R_3 + \\dots", note: "Current is constant, voltage is divided" },
+    { name: "Series: equivalent resistance", latex: "R' = R_1 + R_2 + R_3 + \dots", note: "Current is constant, voltage is divided" },
     { name: "Series: N equal resistors", latex: "R' = N R", note: "R' is greater than the largest resistance" },
-    { name: "Parallel: reciprocal resistance", latex: "\\frac{1}{R'} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\frac{1}{R_3} + \\dots", note: "Voltage is constant, current is divided" },
-    { name: "Parallel: two resistors", latex: "R' = \\frac{R_1 R_2}{R_1 + R_2}", note: "R' is smaller than the smallest resistance" },
-    { name: "Parallel: N equal resistors", latex: "R' = \\frac{R}{N}", note: "" },
-    { name: "Ohm's Law for a closed circuit", latex: "I = \\frac{V_B}{R' + r}", note: "Current = EMF / total resistance" },
+    { name: "Parallel: reciprocal resistance", latex: "\frac{1}{R'} = \frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3} + \dots", note: "Voltage is constant, current is divided" },
+    { name: "Parallel: two resistors", latex: "R' = \frac{R_1 R_2}{R_1 + R_2}", note: "R' is smaller than the smallest resistance" },
+    { name: "Parallel: N equal resistors", latex: "R' = \frac{R}{N}", note: "" },
+    { name: "Ohm's Law for a closed circuit", latex: "I = \frac{V_B}{R' + r}", note: "Current = EMF / total resistance" },
     { name: "Terminal voltage (closed circuit)", latex: "V = V_B - I r", note: "Less than V_B by Ir" },
     { name: "Terminal voltage (charging)", latex: "V = V_B + I r", note: "Greater than V_B" },
-    { name: "Short circuit current", latex: "I = \\frac{V_B}{r}", note: "Maximum current when R' = 0, and V = 0" }
+    { name: "Short circuit current", latex: "I = \frac{V_B}{r}", note: "Maximum current when R' = 0, and V = 0" }
   ]}
   concepts={[
     { term: "Equivalent resistance", definition: "A single resistance that replaces a group of resistors without changing the total current" },

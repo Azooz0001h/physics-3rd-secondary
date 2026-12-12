@@ -9,7 +9,14 @@ export interface Update {
 }
 
 export const updates: Update[] = [
-     {
+  {
+    date: '2026-12-12',
+    type: 'new',
+    ar: 'ملخص للمراجعة فقط للدرس الثاني شابتر 2',
+    en: 'Chapter1, Lesson 2 summary video',
+    lesson: 2,
+  },    
+  {
     date: '2026-12-08',
     type: 'new',
     ar: 'فيديوهات الجزء الأول من الفصل الأول (مكتملة)',
@@ -21,13 +28,6 @@ export const updates: Update[] = [
     type: 'new',
     ar: 'فيديوهات شرح الجزء 4 والجزء 5 من الفصل الأول (المقاومة)',
     en: 'Explainer videos for Chapter 1 parts 4 & 5 (Resistance)',
-    lesson: 1,
-  },
-  {
-    date: '2026-12-06',
-    type: 'new',
-    ar: 'فيديوهات شرح الجزء 2 والجزء 3 من الفصل الأول (فرق الجهد واتجاهي التيار)',
-    en: 'Explainer videos for Chapter 1 parts 2 & 3 (potential difference & current directions)',
     lesson: 1,
   },
   {

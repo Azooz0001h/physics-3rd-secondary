@@ -70,12 +70,25 @@ const t = isEn
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href={`${base}/styles/theme.css`} />
+  <script is:inline>
+    if (typeof document !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('physics-theme')
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = saved ?? (prefersDark ? 'dark' : 'light')
+      } catch {}
+    }
+  </script>
 </head>
 <body class:list={['lesson-page', { 'lang-en': isEn }]}>
   <header class="site-header">
     <div class="container">
       <a href={`${prefix}/`} class="logo">{t.logo}</a>
       <nav class="header-nav">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label={isEn ? 'Switch theme' : 'تبديل المظهر'} title={isEn ? 'Switch theme' : 'تبديل المظهر'} aria-haspopup="false">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
         <a href={`${prefix}/`}>{t.curriculum}</a>
         <a href={switchHref} class="lang-switch">{t.switchLabel}</a>
       </nav>
@@ -112,45 +125,81 @@ const t = isEn
   <footer class="site-footer">
     <p>{t.footer}</p>
   </footer>
+  <script is:inline>
+    if (typeof document !== 'undefined') {
+      (function() {
+        const toggle = document.getElementById('theme-toggle')
+        const icon = toggle?.querySelector('.theme-icon')
+        const root = document.documentElement
+        const KEY = 'physics-theme'
+
+        function setTheme(theme) {
+          root.dataset.theme = theme
+          try { localStorage.setItem(KEY, theme) } catch {}
+          if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙'
+          if (toggle) toggle.setAttribute('aria-pressed', theme === 'dark')
+        }
+
+        function init() {
+          const saved = localStorage.getItem(KEY)
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const theme = saved ?? (prefersDark ? 'dark' : 'light')
+          setTheme(theme)
+        }
+
+        if (toggle) {
+          toggle.addEventListener('click', () => {
+            const current = root.dataset.theme || 'light'
+            setTheme(current === 'light' ? 'dark' : 'light')
+          })
+        }
+
+        init()
+      })()
+    }
+  </script>
 </body>
 </html>
 
 <style>
   * { box-sizing: border-box; }
-  body { font-family: 'Cairo', system-ui; margin: 0; line-height: 1.7; color: #1e293b; background: #f8fafc; }
+  body { font-family: 'Cairo', system-ui; margin: 0; line-height: 1.7; color: var(--text); background: var(--bg); }
   body.lang-en { font-family: 'Inter', system-ui, sans-serif; }
   .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
-  .site-header { background: white; border-bottom: 1px solid #e2e8f0; padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
   .site-header .container { display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-weight: 800; font-size: 1.25rem; color: #3b82f6; text-decoration: none; }
+  .logo { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; }
   .header-nav { display: flex; align-items: center; gap: 1rem; }
-  .header-nav a { color: #64748b; text-decoration: none; font-weight: 600; }
-  .header-nav a:hover { color: #3b82f6; }
-  .lang-switch { background: #eff6ff; color: #2563eb !important; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.875rem; border: 1px solid #bfdbfe; transition: background 0.2s; }
+  .header-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .header-nav a:hover { color: var(--primary); }
+  .theme-toggle { background: var(--primary-soft); color: var(--primary-strong); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 1.2rem; border: 1px solid var(--primary-border); cursor: pointer; transition: background 0.2s; }
+  .theme-toggle:hover { background: var(--primary-border); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .lang-switch { background: var(--primary-soft); color: var(--primary-strong) !important; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.875rem; border: 1px solid var(--primary-border); transition: background 0.2s; }
   .lang-switch:hover { background: #dbeafe; }
-  .breadcrumb { padding: 1rem 0; font-size: 0.875rem; color: #64748b; }
-  .breadcrumb a { color: #3b82f6; text-decoration: none; }
+  .breadcrumb { padding: 1rem 0; font-size: 0.875rem; color: var(--muted); }
+  .breadcrumb a { color: var(--primary); text-decoration: none; }
   .breadcrumb a:hover { text-decoration: underline; }
-  .lesson-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; }
-  .lesson-badge { background: #3b82f6; color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
-  .lesson-header h1 { font-size: 2rem; margin: 1rem 0 0.5rem; color: #0f172a; }
-  .lesson-meta { color: #64748b; font-size: 1rem; }
-  .lesson-content { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.5rem; }
-  .lesson-content :global(h2) { color: #1e293b; border-right: 4px solid #3b82f6; padding-right: 1rem; margin-top: 2.5rem; }
-  body.lang-en .lesson-content :global(h2) { border-right: none; padding-right: 0; border-left: 4px solid #3b82f6; padding-left: 1rem; }
-  .lesson-content :global(h3) { color: #334155; margin-top: 1.5rem; }
+  .lesson-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
+  .lesson-badge { background: var(--primary); color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+  .lesson-header h1 { font-size: 2rem; margin: 1rem 0 0.5rem; color: var(--text-strong); }
+  .lesson-meta { color: var(--muted); font-size: 1rem; }
+  .lesson-content { background: var(--surface); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.5rem; }
+  .lesson-content :global(h2) { color: var(--text); border-right: 4px solid var(--primary); padding-right: 1rem; margin-top: 2.5rem; }
+  body.lang-en .lesson-content :global(h2) { border-right: none; padding-right: 0; border-left: 4px solid var(--primary); padding-left: 1rem; }
+  .lesson-content :global(h3) { color: var(--text-strong); margin-top: 1.5rem; }
   .lesson-content :global(p) { margin: 1rem 0; }
   .lesson-content :global(ul), .lesson-content :global(ol) { padding-right: 1.5rem; }
   body.lang-en .lesson-content :global(ul), body.lang-en .lesson-content :global(ol) { padding-right: 0; padding-left: 1.5rem; }
   .lesson-content :global(li) { margin: 0.5rem 0; }
-  .lesson-content :global(code) { background: #f1f5f9; padding: 0.125rem 0.375rem; border-radius: 4px; font-family: monospace; }
+  .lesson-content :global(code) { background: var(--code-bg); padding: 0.125rem 0.375rem; border-radius: 4px; font-family: monospace; }
   .lesson-content :global(pre) { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
   .lesson-content :global(mjx-container) { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: middle; }
-  .lesson-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; }
-  .nav-btn { background: #3b82f6; color: white; padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; font-size: 0.9rem; }
-  .nav-btn:hover { background: #2563eb; }
-  .site-footer { text-align: center; padding: 2rem; color: #64748b; font-size: 0.875rem; }
-  .site-footer a { color: #3b82f6; }
+  .lesson-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .nav-btn { background: var(--primary); color: white; padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; font-size: 0.9rem; }
+  .nav-btn:hover { background: var(--primary-strong); }
+  .site-footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.875rem; }
+  .site-footer a { color: var(--primary); }
   @media (max-width: 640px) {
     .lesson-content { padding: 1.5rem; }
     .lesson-header h1 { font-size: 1.5rem; }

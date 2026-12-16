@@ -68,6 +68,8 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - أي تغيير في LaTeX أو MDX لازم يعدّي npm run build محليًا قبل الـ push.
 - كل الألوان عبر tokens من src/styles/theme.css (يوستوردها LessonLayout) — ممنوع hex جديد في المكونات/الصفحات. الاستثناءات المقصودة فقط: كارت PhET (#fff ثابت) وواجهة YouTube (#000/#111 والأحمر).
 - SEO كله في LessonLayout: canonical + hreflang (ar/en/x-default من switchHref) + OG/Twitter. الصفحات بتعدّي `title` و`description` بس وممنوع تضيف meta جواها. صورة المشاركة `public/og.png` (1200×630) لازم تكون موجودة.
+- إتاحة (a11y): سكيب لينك في LessonLayout بيروح لـ `<main id="main">`، و`:focus-visible` عام (2px primary + offset 2px). أي زر أيقونة لازم `aria-label`، والـ nav/crumbs بتستخدم `aria-current="page"`، والـ disclosures `aria-expanded`. ممنوع `outline: none` من غير بديل واضح.
+- أي `<iframe>` لازم له `width`/`height` صريحين (أو aspect-ratio) + `title` + `loading="lazy"` علشان مفيش CLS.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

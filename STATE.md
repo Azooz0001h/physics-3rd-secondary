@@ -21,6 +21,7 @@
 - **Tokenised all component colours (hero/lesson cards, tabs, updates bar incl. `color-mix` chips, feedback form + success card, quiz correct/wrong, summary table, formula card/terminal result, video script, under-construction, nav/shadows/scrim); light token values are identical to the old hex, dark values verified AA (>=6:1) in the browser. MathJax SVG uses `currentColor` (83 fills per lesson).**
 - **Fixed the theme link: `src/styles/theme.css` is not published to dist, so the old `<link href="/…/styles/theme.css">` 404'd (all tokens undefined); LessonLayout now `import`s it and Astro bundles it.**
 - **Added per-page SEO head in LessonLayout (head-only): `<link rel="canonical">` = Astro.site + current pathname, hreflang `ar`/`en`/`x-default` built from the existing switchHref twin-page logic (x-default → Arabic), `og:type` website/article, `og:title`/`og:description`/`og:url`/`og:locale` (`ar_EG`/`en_US`) + `og:locale:alternate`, `og:image` = `${base}/og.png` with 1200×630 hints, and `twitter:card=summary_large_image` + title/description/image. Lessons and homepages feed their own existing `description` prop. All 26 built pages verified: 1 canonical, 3 alternates, 1 og:title, 1 twitter:card, inside `<head>`.**
+- **Accessibility/perf pass: skip link → `<main id="main" tabindex="-1">`, global `:focus-visible` (2px primary, offset 2px), `aria-current="page"` on the active nav link and breadcrumb crumb, quiz score `aria-live="polite" aria-atomic` + `aria-pressed` on options, explicit focus rings on quiz options, and explicit iframe `width`/`height`. Lighthouse (ar+en): home a11y 100, lesson 1 a11y 98, SEO/best-practices 100.**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 2. localStorage: quiz scores + lesson completion.
@@ -29,5 +30,6 @@
 - WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL نُقل إلى .env (مستبعد من git عبر .gitignore، مثال في .env.example). mailto fallback يشتغل لو المفتاح غير مضبوط أو الإيميل غير مضبوط.
 - لسه فيه hex جوه MDX: لينكات سلايدات lesson-01/lesson-02 (ar+en) فيها `style="background:#eff6ff;border:#bfdbfe;color:#1d4ed8"` — تفضل فاتحة في الداكن (مقروءة لكن مش متسقة) لأن ملفات المحتوى مش مسموحة في المهمة.
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
+- **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) كلها بره الملفات المسموحة في المهمة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label الـ video facade)، و`svg-img-alt` (SVG بتاع MathJax بيتولد بـ role="img" ومفيش alt). محتاجة تعديل VideoEmbed/mathjax لاحقًا.**
 ## Last commit
-- feat(seo): canonical + hreflang (ar/en/x-default) + Open Graph/Twitter cards in LessonLayout; docs: AGENTS.md SEO rule + STATE.md.
+- feat(a11y): skip link + global focus-visible + aria-current/aria-pressed + iframe dimensions; docs: AGENTS.md a11y rule + STATE.md.

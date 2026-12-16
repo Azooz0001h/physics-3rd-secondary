@@ -20,20 +20,7 @@ const dateFmt = new Intl.DateTimeFormat(isAr ? 'ar-EG' : 'en-US', {
 })
 
 function typeColor(type: string) {
-  return (TYPE_COLORS as Record<string, string>)[type] ?? '#64748b'
-}
-
-function typeChipBg(type: string) {
-  return lighten(typeColor(type), 0.88)
-}
-
-function lighten(hex: string, amount = 0.88) {
-  const c = hex.startsWith('#') ? hex.slice(1) : hex
-  const r = parseInt(c.slice(0, 2), 16)
-  const g = parseInt(c.slice(2, 4), 16)
-  const b = parseInt(c.slice(4, 6), 16)
-  const m = (v: number) => Math.round(v + (255 - v) * amount).toString(16).padStart(2, '0')
-  return `#${m(r)}${m(g)}${m(b)}`
+  return (TYPE_COLORS as Record<string, string>)[type] ?? 'var(--muted)'
 }
 ---
 <div class="updates-bar" dir={isAr ? 'rtl' : 'ltr'} lang={lang}>
@@ -45,7 +32,7 @@ function lighten(hex: string, amount = 0.88) {
           <span class="updates-text">{isAr ? latest.ar : latest.en}</span>
           <span class="updates-date">{dateFmt.format(latestDay)}</span>
           {within14 && (
-            <span class="updates-badge" style={{ backgroundColor: typeColor(latest.type), color: '#ffffff' }}>
+            <span class="updates-badge" style={{ '--uc': typeColor(latest.type) }}>
               {isAr ? 'جديد' : 'New'}
             </span>
           )}
@@ -70,7 +57,7 @@ function lighten(hex: string, amount = 0.88) {
           const label = TYPE_LABELS[u.type as UpdateType]
           return (
             <li class="updates-item" style={{ '--uc': c }}>
-              <span class="updates-type" style={{ backgroundColor: typeChipBg(u.type), color: c }}>
+              <span class="updates-type" style={{ '--uc': c }}>
                 {isAr ? label.ar : label.en}
               </span>
               <span class="updates-item-text">{isAr ? u.ar : u.en}</span>
@@ -107,29 +94,30 @@ function lighten(hex: string, amount = 0.88) {
 </script>
 
 <style>
-  .updates-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+  .updates-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
   .updates-wrap { display: flex; align-items: center; gap: 0.625rem; padding: 0.625rem 1rem; overflow-x: auto; }
   .updates-icon { font-size: 1.25rem; flex-shrink: 0; }
   .updates-info { flex: 1; min-width: 0; }
   .updates-main { display: flex; align-items: center; gap: 0.5rem; }
-  .updates-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: #1e293b; font-size: 0.95rem; }
-  .updates-date { white-space: nowrap; font-size: 0.8rem; color: #64748b; flex-shrink: 0; }
-  .updates-badge { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
-  .updates-toggle { border: 1px solid #3b82f6; color: #3b82f6; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-  .updates-toggle:hover { background: #eff6ff; }
-  .updates-toggle:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
-  .updates-panel { padding: 0.5rem 1rem 0.75rem; border-top: 1px solid #e2e8f0; background: #ffffff; }
+  .updates-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; color: var(--text); font-size: 0.95rem; }
+  .updates-date { white-space: nowrap; font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
+  .updates-badge { background: var(--uc); color: var(--on-primary); padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .updates-toggle { border: 1px solid var(--primary); color: var(--primary); background: var(--surface); padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .updates-toggle:hover { background: var(--primary-soft); }
+  .updates-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .updates-panel { padding: 0.5rem 1rem 0.75rem; border-top: 1px solid var(--border); background: var(--surface); }
   .updates-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-  .updates-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #1e293b; }
-  .updates-type { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+  .updates-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text); }
+  .updates-type { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 800; white-space: nowrap; background: color-mix(in srgb, var(--uc) 12%, var(--surface)); color: var(--uc); }
+  :global([data-theme="dark"]) .updates-type { background: color-mix(in srgb, var(--uc) 22%, var(--surface)); color: color-mix(in srgb, var(--uc) 65%, white); }
   .updates-item-text { font-size: 0.9rem; }
-  .updates-item-date { margin-left: auto; font-size: 0.78rem; color: #64748b; white-space: nowrap; }
+  .updates-item-date { margin-left: auto; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 
   /* Custom scrollbar (6px, site colors) for the narrow bar on small screens */
   .updates-wrap::-webkit-scrollbar { height: 6px; width: 6px; }
-  .updates-wrap::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 6px; }
-  .updates-wrap::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 6px; }
-  .updates-wrap::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+  .updates-wrap::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 6px; }
+  .updates-wrap::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 6px; }
+  .updates-wrap::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
 
   @media (max-width: 360px) {
     .updates-wrap { padding: 0.5rem 0.75rem; }

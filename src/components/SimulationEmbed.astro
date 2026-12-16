@@ -7,7 +7,7 @@ interface Props {
 }
 const { src, title, height = 500, lang = 'ar' } = Astro.props
 const isEn = lang === 'en'
-const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);`
+const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px var(--shadow-md);`
 ---
 <div class="simulation-wrapper">
   <iframe
@@ -26,6 +26,6 @@ const iframeStyle = `width: 100%; height: ${height}px; border: none; border-radi
 
 <style>
   .simulation-wrapper { margin: 1.5rem 0; }
-  .sim-caption { text-align: center; color: #64748b; font-size: 0.875rem; margin-top: 0.5rem; }
+  .sim-caption { text-align: center; color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem; }
   @media (max-width: 640px) { iframe { height: 350px !important; } }
 </style>

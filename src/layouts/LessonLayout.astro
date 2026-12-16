@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import '../styles/theme.css'
 
 interface Props {
   title: string
@@ -70,7 +71,6 @@ const t = isEn
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href={`${base}/styles/theme.css`} />
   <script is:inline>
     if (typeof document !== 'undefined') {
       try {
@@ -175,16 +175,20 @@ const t = isEn
   .theme-toggle { background: var(--primary-soft); color: var(--primary-strong); padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 1.2rem; border: 1px solid var(--primary-border); cursor: pointer; transition: background 0.2s; }
   .theme-toggle:hover { background: var(--primary-border); }
   .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  @media (max-width: 480px) {
+    .header-nav { gap: 0.5rem; }
+    .theme-toggle { padding: 0.2rem 0.5rem; font-size: 1rem; }
+  }
   .lang-switch { background: var(--primary-soft); color: var(--primary-strong) !important; padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.875rem; border: 1px solid var(--primary-border); transition: background 0.2s; }
-  .lang-switch:hover { background: #dbeafe; }
+  .lang-switch:hover { background: var(--primary-hover-soft); }
   .breadcrumb { padding: 1rem 0; font-size: 0.875rem; color: var(--muted); }
   .breadcrumb a { color: var(--primary); text-decoration: none; }
   .breadcrumb a:hover { text-decoration: underline; }
   .lesson-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border); }
-  .lesson-badge { background: var(--primary); color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+  .lesson-badge { background: var(--primary); color: var(--on-primary); padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
   .lesson-header h1 { font-size: 2rem; margin: 1rem 0 0.5rem; color: var(--text-strong); }
   .lesson-meta { color: var(--muted); font-size: 1rem; }
-  .lesson-content { background: var(--surface); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.5rem; }
+  .lesson-content { background: var(--surface); border-radius: 16px; padding: 2rem; box-shadow: 0 2px 8px var(--shadow); margin-top: 1.5rem; }
   .lesson-content :global(h2) { color: var(--text); border-right: 4px solid var(--primary); padding-right: 1rem; margin-top: 2.5rem; }
   body.lang-en .lesson-content :global(h2) { border-right: none; padding-right: 0; border-left: 4px solid var(--primary); padding-left: 1rem; }
   .lesson-content :global(h3) { color: var(--text-strong); margin-top: 1.5rem; }
@@ -193,11 +197,11 @@ const t = isEn
   body.lang-en .lesson-content :global(ul), body.lang-en .lesson-content :global(ol) { padding-right: 0; padding-left: 1.5rem; }
   .lesson-content :global(li) { margin: 0.5rem 0; }
   .lesson-content :global(code) { background: var(--code-bg); padding: 0.125rem 0.375rem; border-radius: 4px; font-family: monospace; }
-  .lesson-content :global(pre) { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; }
-  .lesson-content :global(mjx-container) { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: middle; }
+  .lesson-content :global(pre) { background: var(--pre-bg); color: var(--pre-text); padding: 1rem; border-radius: 8px; overflow-x: auto; }
+  .lesson-content :global(mjx-container) { direction: ltr; unicode-bidi: isolate; display: inline-block; vertical-align: middle; color: var(--text); }
   .lesson-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-  .nav-btn { background: var(--primary); color: white; padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; font-size: 0.9rem; }
-  .nav-btn:hover { background: var(--primary-strong); }
+  .nav-btn { background: var(--primary); color: var(--on-primary); padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; font-size: 0.9rem; }
+  .nav-btn:hover { background: var(--primary-hover); }
   .site-footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.875rem; }
   .site-footer a { color: var(--primary); }
   @media (max-width: 640px) {

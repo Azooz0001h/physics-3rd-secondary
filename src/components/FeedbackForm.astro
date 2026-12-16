@@ -290,64 +290,67 @@ const COOLDOWN_MS = 60 * 1000
 
 <style>
   .feedback { padding: 1.5rem 0; }
-  .feedback h2 { font-size: 1.35rem; margin: 0 0 0.25rem; color: #1e293b; }
-  .feedback-hint { color: #64748b; font-size: 0.95rem; margin: 0 0 1.25rem; }
+  .feedback h2 { font-size: 1.35rem; margin: 0 0 0.25rem; color: var(--text); }
+  .feedback-hint { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.25rem; }
   .feedback-form { display: flex; flex-direction: column; gap: 0.875rem; }
   .field { display: flex; flex-direction: column; gap: 0.375rem; }
-  .field label { font-weight: 600; font-size: 0.95rem; color: #1e293b; }
-  .field .req { color: #dc2626; }
+  .field label { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+  .field .req { color: var(--danger); }
   .field input,
   .field select,
   .field textarea {
     width: 100%;
     padding: 0.6rem 0.8rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font: inherit;
     font-size: 1rem;
-    background: #fff;
+    background: var(--input-bg);
+    color: var(--text);
     box-sizing: border-box;
   }
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    outline: 2px solid #3b82f6;
-    border-color: #3b82f6;
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
   }
-  .field-err { color: #dc2626; font-size: 0.82rem; min-height: 1.1em; }
-  .field-count { font-size: 0.8rem; color: #64748b; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--placeholder); }
+  .field-err { color: var(--danger); font-size: 0.82rem; min-height: 1.1em; }
+  .field-count { font-size: 0.8rem; color: var(--muted); }
   #fb-submit {
     align-self: start;
     width: fit-content;
     padding: 0.6rem 1.25rem;
     border: none;
     border-radius: 8px;
-    background: #3b82f6;
-    color: #fff;
+    background: var(--primary);
+    color: var(--on-primary);
     font: inherit;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
   }
-  #fb-submit:hover:not(:disabled) { background: #2563eb; }
+  #fb-submit:hover:not(:disabled) { background: var(--primary-hover); }
   #fb-submit:disabled { opacity: 0.65; cursor: not-allowed; }
   .fb-state { margin-top: 0.75rem; font-size: 0.95rem; min-height: 1.5em; }
-  .fb-state.error { color: #dc2626; }
+  .fb-state.error { color: var(--danger); }
   .fb-state button { margin-top: 0.5rem; }
   .fb-card {
     padding: 1.25rem;
     border-radius: 12px;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
+    background: var(--success-soft-2);
+    border: 1px solid var(--success-border-2);
+    color: var(--success-strong-2);
     text-align: center;
     outline: none;
   }
   .fb-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-  .fb-card p { margin: 0 0 1rem; color: #065f46; }
+  .fb-card p { margin: 0 0 1rem; color: var(--success-strong-2); }
   .fb-card button {
-    background: #3b82f6;
-    color: #fff;
+    background: var(--primary);
+    color: var(--on-primary);
     border: none;
     padding: 0.5rem 1.25rem;
     border-radius: 8px;
@@ -356,17 +359,17 @@ const COOLDOWN_MS = 60 * 1000
     font-weight: 600;
     cursor: pointer;
   }
-  .fb-card button:hover { background: #2563eb; }
+  .fb-card button:hover { background: var(--primary-hover); }
   #fb-retry {
     background: transparent;
-    color: #3b82f6;
-    border: 1px solid #3b82f6;
+    color: var(--primary);
+    border: 1px solid var(--primary);
     padding: 0.4rem 0.9rem;
     border-radius: 6px;
     font: inherit;
     cursor: pointer;
   }
-  #fb-retry:hover { background: #eff6ff; }
+  #fb-retry:hover { background: var(--primary-soft); }
   @media (max-width: 360px) {
     .feedback { padding: 1rem 0; }
     .field input,

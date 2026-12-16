@@ -61,18 +61,18 @@ const renderedFormulas = formulas.map(f => ({
 </section>
 
 <style>
-  .lesson-summary { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 2px solid #f59e0b; }
-  .lesson-summary h2 { color: #92400e; margin-bottom: 1.5rem; text-align: center; border: none; padding: 0; }
-  .lesson-summary h3 { color: #b45309; border-bottom: 2px solid #f59e0b; padding-bottom: 0.25rem; margin-top: 1.5rem; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; border-radius: 8px; overflow: hidden; }
-  th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid #fde68a; }
+  .lesson-summary { background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-border) 100%); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 2px solid var(--accent); }
+  .lesson-summary h2 { color: var(--accent-strong); margin-bottom: 1.5rem; text-align: center; border: none; padding: 0; }
+  .lesson-summary h3 { color: var(--accent-mid); border-bottom: 2px solid var(--accent); padding-bottom: 0.25rem; margin-top: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--summary-table); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid var(--accent-border); }
   .lesson-summary.lang-en th, .lesson-summary.lang-en td { text-align: left; }
-  th { background: #fef3c7; color: #92400e; }
-  .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center !important; }
+  th { background: var(--accent-soft); color: var(--accent-strong); }
+  .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center !important; color: var(--text); }
   dl { display: grid; grid-template-columns: 180px 1fr; gap: 0.5rem 1rem; }
-  dt { font-weight: 700; color: #92400e; }
-  dd { margin: 0; color: #78350f; }
+  dt { font-weight: 700; color: var(--accent-strong); }
+  dd { margin: 0; color: var(--accent-deep); }
   ul { columns: 2; column-gap: 2rem; }
-  li { margin: 0.5rem 0; color: #78350f; }
+  li { margin: 0.5rem 0; color: var(--accent-deep); }
   @media (max-width: 640px) { dl { grid-template-columns: 1fr; } ul { columns: 1; } }
 </style>

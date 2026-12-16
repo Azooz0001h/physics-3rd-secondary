@@ -126,7 +126,7 @@ const isAr = lang === 'ar'
   .tabs-nav {
     display: flex;
     gap: 0.5rem;
-    border-bottom: 2px solid #e2e8f0;
+    border-bottom: 2px solid var(--border);
     margin-bottom: 1rem;
     flex-wrap: wrap;
   }
@@ -139,7 +139,7 @@ const isAr = lang === 'ar'
     padding: 0.75rem 1.25rem;
     border: none;
     background: transparent;
-    color: #475569;
+    color: var(--text-2);
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
@@ -149,13 +149,13 @@ const isAr = lang === 'ar'
     white-space: nowrap;
   }
 
-  .tab-btn:hover:not(.active) { color: #1e293b; background: #f1f5f9; }
-  .tab-btn:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+  .tab-btn:hover:not(.active) { color: var(--text); background: var(--surface-2); }
+  .tab-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
   .tab-btn.active {
-    color: #3b82f6;
-    background: white;
-    border-bottom: 2px solid #3b82f6;
+    color: var(--primary);
+    background: var(--surface);
+    border-bottom: 2px solid var(--primary);
   }
 
   .tab-btn.construction { opacity: 0.7; }
@@ -164,8 +164,8 @@ const isAr = lang === 'ar'
     display: inline-flex;
     align-items: center;
     padding: 0.125rem 0.5rem;
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
     font-size: 0.7rem;
     font-weight: 700;
     border-radius: 999px;

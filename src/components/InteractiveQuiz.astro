@@ -91,8 +91,8 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
 
 <style>
   .quiz-card {
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
     border-radius: 14px;
     padding: 1.5rem;
     margin: 1.5rem 0;
@@ -104,16 +104,16 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 1rem;
-    border-bottom: 2px solid #bae6fd;
+    border-bottom: 2px solid var(--info-border);
     padding-bottom: 0.75rem;
   }
   .quiz-header h3 {
     margin: 0;
-    color: #0369a1;
+    color: var(--info-strong);
   }
   .quiz-score {
-    background: #0284c7;
-    color: #fff;
+    background: var(--info-accent);
+    color: var(--on-primary);
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     font-weight: 700;
@@ -125,14 +125,14 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     gap: 1.25rem;
   }
   .quiz-item {
-    background: #fff;
-    border: 1px solid #e0f2fe;
+    background: var(--surface);
+    border: 1px solid var(--info-border-soft);
     border-radius: 10px;
     padding: 1rem;
   }
   .quiz-question {
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-strong);
     margin: 0 0 0.75rem 0;
   }
   .quiz-options {
@@ -142,36 +142,36 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
   }
   .quiz-opt {
     padding: 0.6rem 0.75rem;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
-    background: #f8fafc;
-    color: #1e293b;
+    background: var(--bg);
+    color: var(--text);
     font-family: inherit;
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.15s ease;
   }
   .quiz-opt:hover:not(:disabled) {
-    border-color: #0284c7;
-    background: #e0f2fe;
+    border-color: var(--info-accent);
+    background: var(--info-border-soft);
   }
   .quiz-opt.is-correct {
-    background: #dcfce7;
-    border-color: #16a34a;
-    color: #14532d;
+    background: var(--success-soft-3);
+    border-color: var(--success-line);
+    color: var(--success-deep);
     font-weight: 700;
   }
   .quiz-opt.is-wrong {
-    background: #fee2e2;
-    border-color: #dc2626;
-    color: #7f1d1d;
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger-strong);
   }
   .quiz-explanation {
     margin: 0.75rem 0 0 0;
     padding: 0.6rem 0.75rem;
-    background: #f8fafc;
-    border-inline-start: 3px solid #0284c7;
-    color: #334155;
+    background: var(--bg);
+    border-inline-start: 3px solid var(--info-accent);
+    color: var(--text-3);
     font-size: 0.9rem;
     border-radius: 4px;
   }

@@ -66,6 +66,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - قيم latex في JSX attributes (LessonSummary) تستخدم backslash مزدوجة (\\frac، \\dots) وبدون $$، لأن MDX بيعالج الـ escapes.
 - معادلات جسم الـ MDX ($$...$$) تستخدم backslash واحدة عادي.
 - أي تغيير في LaTeX أو MDX لازم يعدّي npm run build محليًا قبل الـ push.
+- كل الألوان عبر tokens من src/styles/theme.css (يوستوردها LessonLayout) — ممنوع hex جديد في المكونات/الصفحات. الاستثناءات المقصودة فقط: كارت PhET (#fff ثابت) وواجهة YouTube (#000/#111 والأحمر).
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

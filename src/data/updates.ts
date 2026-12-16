@@ -10,6 +10,13 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    date: '2026-12-16',
+    type: 'new',
+    ar: 'مقدمة بالمحاكي للفصل الأول الدرس الثاني',
+    en: 'Simulation Introduction for chapter1-lesson 2',
+    lesson: 2,
+  },    
+  {
     date: '2026-12-12',
     type: 'new',
     ar: 'ملخص للمراجعة فقط للدرس الثاني شابتر 2',
@@ -48,13 +55,7 @@ export const updates: Update[] = [
     type: 'update',
     ar: 'الرئيسية بقت تبويبات: الوحدة 1 جاهزة والوحدة 2 قيد التجهيز',
     en: 'Homepage now tabbed: Unit 1 live, Unit 2 under construction',
-  },
-  {
-    date: '2026-11-30',
-    type: 'update',
-    ar: 'دروس 1–6 بمحتوى الكتاب كامل + محاكاة PhET',
-    en: 'Lessons 1–6 with full book content + PhET simulations',
-  },
+  }
 ]
 
 export const TYPE_COLORS: Record<UpdateType, string> = {

@@ -12,6 +12,13 @@ export const updates: Update[] = [
   {
     date: '2026-12-16',
     type: 'new',
+    ar: 'التوصيل على التوالي الفصل الأول الدرس الثاني',
+    en: 'Series connection Chapter1-lesson2 ',
+    lesson: 2,
+  },    
+  {
+    date: '2026-12-16',
+    type: 'new',
     ar: 'مقدمة بالمحاكي للفصل الأول الدرس الثاني',
     en: 'Simulation Introduction for chapter1-lesson 2',
     lesson: 2,
@@ -49,13 +56,8 @@ export const updates: Update[] = [
     type: 'soon',
     ar: 'باقي فيديوهات أجزاء الوحدة الأولى قيد التجهيز',
     en: 'Remaining Unit 1 part videos in progress',
-  },
-  {
-    date: '2026-12-03',
-    type: 'update',
-    ar: 'الرئيسية بقت تبويبات: الوحدة 1 جاهزة والوحدة 2 قيد التجهيز',
-    en: 'Homepage now tabbed: Unit 1 live, Unit 2 under construction',
   }
+  
 ]
 
 export const TYPE_COLORS: Record<UpdateType, string> = {

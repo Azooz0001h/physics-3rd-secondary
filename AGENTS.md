@@ -40,7 +40,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - Search UI is themed via Pagefind CSS variables mapped to theme.css tokens; no backend needed.
 
 ## Units
-- src/data/units.ts — single source of truth for units. Each unit: { id, ar, en, status: 'live' | 'construction' }.
+- src/data/units.ts — single source of truth for units. Each unit: { id, ar, en, shortAr, shortEn, status: 'live' | 'construction' }.
 - Add a new unit = add one object to the `units` array. No other files need changes.
 - Homepages use `<UnitTabs>` with named slots `unit-1`, `unit-2` (matching `id`).
 - "Construction" units show a badge and render `<UnderConstruction lang=... />` in their slot.
@@ -82,6 +82,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - أي `<iframe>` لازم له `width`/`height` صريحين (أو aspect-ratio) + `title` + `loading="lazy"` علشان مفيش CLS.
 - **جدول المحتويات (TOC):** بيتبني client-side في `LessonLayout` من كل `h2`/`h3` جوه `<article data-pagefind-body>` (بيرقم الـ ids الناقصة بـ slugify + dedupe). على `>=1024px` بيظهر sticky `<aside>` في عمود جنبي (RTL-aware grid)، وعلى الأصغر `<details>` collapsible فوق المحتوى — الاتنين shell ثابت في HTML فمفيش CLS. الـ scroll offset بيحسب ارتفاع الهيدر، والـ active highlight بـ IntersectionObserver + scroll fallback (`is-active` + `aria-current="location"`).
 - **نسخ LaTeX:** زراير النسخ في `LessonSummary` و`InteractiveFormula` بتنسخ الـ prop الأصلي (`latex` / `formula`) عن طريق delegated click listener واحد (guard على `document.documentElement.dataset.formulaCopyBound`)، بـ `navigator.clipboard.writeText` وfallback `execCommand('copy')`، وتوست `role="status" aria-live="polite"` ("Copied"/"اتنسخ"). الزراير عليها `data-pagefind-ignore`.
+- **موبايل (320–768px):** تحت `480px` الهيدر بيلتف (`.logo` 1.05rem، `.header-nav` gap .5rem) وكل عنصر تفاعلي >=44×44px (أزرار الهيدر/البحث/المظهر/اللغة، تابس الوحدات، اختيارات الكويز، أزرار النسخ والـ nav، summary/link الـ TOC، أزرار الفورم). `UnitTabs` بتعرض `shortAr`/`shortEn` تحت 480px والـ `full` label من 480px، والـ badge ظاهر دايمًا، والـ no-JS fallback لازم يستخدم `:global(html:not(.js-tabs-ready))` علشان Astro scoping ميدوسش على `.unit-tabs` نفسه. جدول `LessonSummary` جوه `.table-scroll` (`overflow-x:auto` تحت 1024px + تلميح "اسكرول الجدول ↔" تحت 640px)، جداول الـ MDX المباشرة (`article > table`) بتسكرول تحت 768px، و`mjx-container` `max-width:100%; overflow-x:auto`. لوحة بحث الهيدر متثبتة جوه الكونتيرنر تحت 768px ونتايجها بتلتف. `SimulationEmbed` `320px` عند `<=360` و`350px` عند `<=640`. أوامر `<meta name="theme-color">` light/dark في `LessonLayout`.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

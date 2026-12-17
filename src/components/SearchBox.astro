@@ -1,0 +1,388 @@
+---
+interface Props {
+  lang?: 'ar' | 'en'
+  variant?: 'header' | 'hero'
+}
+
+const { lang = 'ar', variant = 'header' } = Astro.props
+const isEn = lang === 'en'
+const isHero = variant === 'hero'
+// Pagefind writes its bundle into dist/pagefind, so the public path is base + pagefind/
+const rawBase = import.meta.env.BASE_URL
+const baseUrl = rawBase.endsWith('/') ? rawBase : `${rawBase}/`
+const bundle = `${baseUrl}pagefind/`
+const panelId = `search-panel-${variant}`
+const t = isEn
+  ? { open: 'Search lessons', close: 'Close search', panel: 'Search lessons' }
+  : { open: 'ابحث في الدروس', close: 'إغلاق البحث', panel: 'ابحث في الدروس' }
+---
+
+<div
+  class:list={['search-box', `search-box--${variant}`]}
+  data-search-root
+  data-variant={variant}
+  data-lang={lang}
+  data-bundle={bundle}
+  data-base={baseUrl}
+  data-pagefind-ignore
+  dir={isEn ? 'ltr' : 'rtl'}
+>
+  {isHero ? (
+    <div class="search-mount" data-search-mount></div>
+  ) : (
+    <>
+      <button
+        type="button"
+        class="search-toggle"
+        aria-label={t.open}
+        title={t.open}
+        aria-expanded="false"
+        aria-controls={panelId}
+      >
+        <span aria-hidden="true">🔍</span>
+      </button>
+      <div class="search-panel" id={panelId} role="region" aria-label={t.panel} hidden>
+        <div class="search-panel-head">
+          <span class="search-panel-title">{t.panel}</span>
+          <button type="button" class="search-close" aria-label={t.close} title={t.close}>✕</button>
+        </div>
+        <div class="search-mount" data-search-mount></div>
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  declare global {
+    interface Window {
+      PagefindUI?: new (options: Record<string, unknown>) => unknown
+    }
+  }
+
+  const BUNDLE = '[data-search-root]'
+
+  const STRINGS: Record<'ar' | 'en', Record<string, string>> = {
+    ar: {
+      placeholder: 'ابحث في الدروس…',
+      clear_search: 'مسح',
+      load_more: 'حمّل نتائج أكتر',
+      search_label: 'ابحث في الموقع',
+      filters_label: 'فلاتر',
+      zero_results: 'مفيش نتائج لـ [SEARCH_TERM]',
+      many_results: '[COUNT] نتيجة لـ [SEARCH_TERM]',
+      one_result: 'نتيجة واحدة لـ [SEARCH_TERM]',
+      total_zero_results: 'مفيش نتائج',
+      total_one_result: 'نتيجة واحدة',
+      total_many_results: '[COUNT] نتيجة',
+      alt_search: 'مفيش نتائج لـ [SEARCH_TERM]. بنعرض نتائج [DIFFERENT_TERM] بدلًا منها',
+      search_suggestion: 'مفيش نتائج لـ [SEARCH_TERM]. جرّب واحد من دول:',
+      searching: 'جاري البحث عن [SEARCH_TERM]…',
+      results_label: 'نتائج البحث',
+      error_search: 'البحث فشل',
+      input_hint: 'النتائج هتظهر أول ما تكتب',
+      loading: 'جاري التحميل'
+    },
+    en: {
+      placeholder: 'Search lessons…',
+      clear_search: 'Clear',
+      load_more: 'Load more results',
+      search_label: 'Search this site',
+      filters_label: 'Filters',
+      zero_results: 'No results for [SEARCH_TERM]',
+      many_results: '[COUNT] results for [SEARCH_TERM]',
+      one_result: '[COUNT] result for [SEARCH_TERM]',
+      total_zero_results: 'No results',
+      total_one_result: '[COUNT] result',
+      total_many_results: '[COUNT] results',
+      alt_search: 'No results for [SEARCH_TERM]. Showing results for [DIFFERENT_TERM] instead',
+      search_suggestion: 'No results for [SEARCH_TERM]. Try one of the following searches:',
+      searching: 'Searching for [SEARCH_TERM]...',
+      results_label: 'Search results',
+      error_search: 'Search failed',
+      input_hint: 'Results will appear as you type',
+      loading: 'Loading'
+    }
+  }
+
+  const loaders = new Map<string, Promise<void>>()
+
+  function loadPagefind(bundle: string): Promise<void> {
+    const existing = loaders.get(bundle)
+    if (existing) return existing
+    const promise = new Promise<void>((resolve, reject) => {
+      if (window.PagefindUI) {
+        resolve()
+        return
+      }
+      if (!document.querySelector('link[data-pagefind-ui-css]')) {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = `${bundle}pagefind-ui.css`
+        link.dataset.pagefindUiCss = ''
+        document.head.appendChild(link)
+      }
+      if (!document.querySelector('script[data-pagefind-ui-js]')) {
+        const script = document.createElement('script')
+        script.src = `${bundle}pagefind-ui.js`
+        script.async = true
+        script.dataset.pagefindUiJs = ''
+        script.addEventListener('load', () => {
+          if (window.PagefindUI) resolve()
+          else reject(new Error('PagefindUI unavailable'))
+        })
+        script.addEventListener('error', () => reject(new Error('Failed to load Pagefind UI')))
+        document.head.appendChild(script)
+      }
+    })
+    loaders.set(bundle, promise)
+    return promise
+  }
+
+  function isMounted(root: HTMLElement) {
+    return root.dataset.searchMounted === '1'
+  }
+
+  function mount(root: HTMLElement): Promise<void> {
+    if (isMounted(root)) return Promise.resolve()
+    const mountEl = root.querySelector<HTMLElement>('[data-search-mount]')
+    if (!mountEl) return Promise.resolve()
+    const rawBundle = root.dataset.bundle ?? ''
+    const bundle = rawBundle.endsWith('/') ? rawBundle : `${rawBundle}/`
+    const isEn = root.dataset.lang === 'en'
+    return loadPagefind(bundle)
+      .then(() => {
+        if (isMounted(root) || !window.PagefindUI) return
+        root.dataset.searchMounted = '1'
+        new window.PagefindUI({
+          element: mountEl,
+          // PagefindUI's option for the asset folder; bundleDirectory is passed through as an alias
+          bundlePath: bundle,
+          bundleDirectory: bundle,
+          baseUrl: root.dataset.base,
+          showSubResults: true,
+          showImages: false,
+          resetStyles: false,
+          autofocus: false,
+          debounceTimeoutMs: 200,
+          translations: STRINGS[isEn ? 'en' : 'ar']
+        })
+      })
+      .catch(() => {
+        root.classList.add('search-failed')
+      })
+  }
+
+  function focusInput(root: HTMLElement) {
+    let tries = 0
+    const attempt = () => {
+      const input = root.querySelector<HTMLInputElement>('.pagefind-ui__search-input')
+      if (input) {
+        input.focus()
+        return
+      }
+      if (tries++ < 80) requestAnimationFrame(attempt)
+    }
+    attempt()
+  }
+
+  function searchInput(root: HTMLElement) {
+    return root.querySelector<HTMLInputElement>('.pagefind-ui__search-input')
+  }
+
+  function resultLinks(root: HTMLElement) {
+    return Array.from(root.querySelectorAll<HTMLAnchorElement>('.pagefind-ui__result-link'))
+  }
+
+  function initKeys(root: HTMLElement, onEscape?: () => void) {
+    root.addEventListener('keydown', (event) => {
+      const key = event.key
+      const input = searchInput(root)
+      const active = document.activeElement
+
+      if (key === 'Escape') {
+        if (onEscape) {
+          event.preventDefault()
+          onEscape()
+        } else if (input && active === input) {
+          input.blur()
+        }
+        return
+      }
+
+      if (key === 'ArrowDown' || key === 'ArrowUp') {
+        const links = resultLinks(root)
+        if (!links.length) return
+        const index = links.indexOf(active as HTMLAnchorElement)
+        event.preventDefault()
+        if (key === 'ArrowDown') {
+          if (index === -1) links[0].focus()
+          else if (index < links.length - 1) links[index + 1].focus()
+        } else if (index > 0) {
+          links[index - 1].focus()
+        } else if (index === 0) {
+          input?.focus()
+        }
+        return
+      }
+
+      if (key === 'Enter' && input && active === input) {
+        const links = resultLinks(root)
+        if (!links.length) return
+        event.preventDefault()
+        links[0].click()
+      }
+    })
+  }
+
+  function initHeader(root: HTMLElement) {
+    const toggle = root.querySelector<HTMLButtonElement>('.search-toggle')
+    const panel = root.querySelector<HTMLElement>('.search-panel')
+    const close = root.querySelector<HTMLButtonElement>('.search-close')
+    if (!toggle || !panel) return
+
+    const openPanel = () => {
+      panel.hidden = false
+      toggle.setAttribute('aria-expanded', 'true')
+      void mount(root).then(() => focusInput(root))
+    }
+
+    const closePanel = (restoreFocus = true) => {
+      if (panel.hidden) return
+      panel.hidden = true
+      toggle.setAttribute('aria-expanded', 'false')
+      if (restoreFocus) toggle.focus()
+    }
+
+    toggle.addEventListener('click', () => {
+      if (panel.hidden) openPanel()
+      else closePanel()
+    })
+    close?.addEventListener('click', () => closePanel())
+    document.addEventListener('click', (event) => {
+      if (!panel.hidden && !root.contains(event.target as Node)) closePanel(false)
+    })
+    initKeys(root, () => closePanel())
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>(BUNDLE).forEach((root) => {
+      if (root.dataset.variant === 'hero') {
+        void mount(root)
+        initKeys(root)
+      } else {
+        initHeader(root)
+      }
+    })
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true })
+  } else {
+    init()
+  }
+</script>
+
+<style>
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-toggle {
+    background: var(--primary-soft);
+    color: var(--primary-strong);
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    border: 1px solid var(--primary-border);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-toggle:hover { background: var(--primary-border); }
+  .search-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .search-panel {
+    position: absolute;
+    top: calc(100% + 1.1rem);
+    inset-inline-end: 0;
+    width: min(26rem, calc(100vw - 2rem));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 24px var(--shadow-md);
+    padding: 0.875rem;
+    z-index: 150;
+  }
+  .search-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .search-panel-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-strong);
+  }
+  .search-close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 0.3rem 0.45rem;
+  }
+  .search-close:hover { color: var(--text); background: var(--surface-2); }
+  .search-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .search-box--hero { display: block; margin: 0 0 1.25rem; }
+
+  .search-mount { min-width: 0; }
+  .search-panel .search-mount :global(.pagefind-ui__drawer) {
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+  }
+
+  /* Theme the runtime-injected Pagefind UI through its own CSS variables */
+  .search-box :global(.pagefind-ui) {
+    --pagefind-ui-scale: 0.78;
+    --pagefind-ui-primary: var(--primary);
+    --pagefind-ui-text: var(--text-strong);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--border-strong);
+    --pagefind-ui-tag: var(--surface-2);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-image-border-radius: 8px;
+    --pagefind-ui-font: inherit;
+  }
+  .search-box--hero :global(.pagefind-ui) {
+    --pagefind-ui-scale: 0.9;
+  }
+  .search-box :global(.pagefind-ui .pagefind-ui__search-input) {
+    color: var(--text);
+  }
+  .search-box :global(.pagefind-ui .pagefind-ui__search-input::placeholder) {
+    color: var(--muted);
+    opacity: 0.85;
+  }
+  .search-box :global(.pagefind-ui .pagefind-ui__search-clear) {
+    color: var(--primary);
+  }
+  .search-box :global(.pagefind-ui .pagefind-ui__result-excerpt) {
+    color: var(--text-3);
+  }
+  .search-box :global(.pagefind-ui .pagefind-ui__message) {
+    color: var(--muted);
+  }
+
+  @media (max-width: 480px) {
+    .search-toggle { padding: 0.2rem 0.45rem; font-size: 0.95rem; }
+    .search-panel { width: calc(100vw - 1.5rem); }
+  }
+</style>

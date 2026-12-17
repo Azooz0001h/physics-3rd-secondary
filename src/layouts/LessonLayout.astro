@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
 import '../styles/theme.css'
+import SearchBox from '../components/SearchBox.astro'
 
 interface Props {
   title: string
@@ -111,11 +112,12 @@ const t = isEn
   </script>
 </head>
 <body class:list={['lesson-page', { 'lang-en': isEn }]}>
-  <a href="#main" class="skip-link">{isEn ? 'Skip to content' : 'تخطى إلى المحتوى'}</a>
-  <header class="site-header">
+  <a href="#main" class="skip-link" data-pagefind-ignore>{isEn ? 'Skip to content' : 'تخطى إلى المحتوى'}</a>
+  <header class="site-header" data-pagefind-ignore>
     <div class="container">
       <a href={`${prefix}/`} class="logo">{t.logo}</a>
       <nav class="header-nav">
+        <SearchBox lang={lang} variant="header" />
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label={isEn ? 'Switch theme' : 'تبديل المظهر'} title={isEn ? 'Switch theme' : 'تبديل المظهر'} aria-haspopup="false">
           <span class="theme-icon" aria-hidden="true">🌙</span>
         </button>
@@ -125,14 +127,15 @@ const t = isEn
     </div>
   </header>
   
-  <main id="main" class="container" tabindex="-1">
+  <main id="main" class="container" tabindex="-1" data-pagefind-ignore={isHome ? true : undefined}>
     {!isHome && (
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
         <a href={`${prefix}/`}>{t.home}</a> › <span>{unit}</span> › <span aria-current="page">{title}</span>
       </nav>
     )}
     
-    <article class="lesson-content">
+    <article class="lesson-content" data-pagefind-body={isHome ? undefined : true}>
+      {isHome && <SearchBox lang={lang} variant="hero" />}
       {!isHome && (
         <header class="lesson-header">
           <span class="lesson-badge">{t.badge}</span>
@@ -144,7 +147,7 @@ const t = isEn
       <slot />
       
       {!isHome && (
-        <nav class="lesson-nav" aria-label="Lesson navigation">
+        <nav class="lesson-nav" aria-label="Lesson navigation" data-pagefind-ignore>
           {prev ? <a href={prev} class="nav-btn prev">{t.prevLabel} {prevLesson?.data.title}</a> : <span />}
           {next && <a href={next} class="nav-btn next">{t.nextLabel} {nextLesson?.data.title} →</a>}
         </nav>
@@ -152,7 +155,7 @@ const t = isEn
     </article>
   </main>
   
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <p>{t.footer}</p>
   </footer>
   <script is:inline>

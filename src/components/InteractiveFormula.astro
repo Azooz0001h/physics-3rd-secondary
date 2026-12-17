@@ -16,6 +16,19 @@ const formulaSvg = renderLatexToSvg(formula, true)
 <div class="formula-card" dir={isEn ? 'ltr' : 'rtl'} id={id}>
   <div class="formula-display" dir="ltr">
     <Fragment set:html={formulaSvg} />
+    <button
+      type="button"
+      class="copy-btn"
+      data-copy={formula}
+      data-copied-label={isEn ? 'Copied' : 'اتنسخ'}
+      data-failed-label={isEn ? 'Copy failed' : 'النسخ فشل'}
+      data-pagefind-ignore
+      aria-label={isEn ? 'Copy formula LaTeX' : 'نسخ صيغة LaTeX'}
+      title={isEn ? 'Copy LaTeX' : 'نسخ LaTeX'}
+    >
+      <span aria-hidden="true">⧉</span>
+      <span class="copy-btn-text">{isEn ? 'Copy' : 'نسخ'}</span>
+    </button>
   </div>
   
   <div class="variables-grid">
@@ -109,9 +122,94 @@ const formulaSvg = renderLatexToSvg(formula, true)
   })
 </script>
 
+<script>
+  (function () {
+    if (document.documentElement.dataset.formulaCopyBound) return
+    document.documentElement.dataset.formulaCopyBound = '1'
+
+    let toast = null
+    let toastTimer = 0
+
+    function ensureToast() {
+      if (toast && document.body.contains(toast)) return toast
+      toast = document.createElement('div')
+      toast.className = 'copy-toast'
+      toast.setAttribute('role', 'status')
+      toast.setAttribute('aria-live', 'polite')
+      toast.setAttribute('aria-atomic', 'true')
+      document.body.appendChild(toast)
+      return toast
+    }
+
+    function showToast(message) {
+      const el = ensureToast()
+      el.classList.remove('is-visible')
+      el.textContent = ''
+      requestAnimationFrame(function () {
+        el.textContent = message
+        el.classList.add('is-visible')
+      })
+      window.clearTimeout(toastTimer)
+      toastTimer = window.setTimeout(function () {
+        el.classList.remove('is-visible')
+      }, 1800)
+    }
+
+    function fallbackCopy(text, restore) {
+      const area = document.createElement('textarea')
+      area.value = text
+      area.setAttribute('readonly', '')
+      area.style.position = 'fixed'
+      area.style.top = '-9999px'
+      area.style.left = '-9999px'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.focus()
+      area.select()
+      area.setSelectionRange(0, area.value.length)
+      let ok = false
+      try { ok = document.execCommand('copy') } catch (err) { ok = false }
+      area.remove()
+      if (restore && typeof restore.focus === 'function') restore.focus({ preventScroll: true })
+      return ok
+    }
+
+    async function copyText(text, restore) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text)
+          return true
+        } catch (err) {}
+      }
+      return fallbackCopy(text, restore)
+    }
+
+    document.addEventListener('click', function (event) {
+      const btn = event.target instanceof Element ? event.target.closest('button[data-copy]') : null
+      if (!btn) return
+      const text = btn.getAttribute('data-copy') || ''
+      const copiedLabel = btn.getAttribute('data-copied-label') || 'Copied'
+      const failedLabel = btn.getAttribute('data-failed-label') || 'Copy failed'
+      copyText(text, btn).then(function (ok) {
+        showToast(ok ? copiedLabel : failedLabel)
+        if (ok) {
+          btn.classList.add('is-copied')
+          window.setTimeout(function () { btn.classList.remove('is-copied') }, 1400)
+        }
+      })
+    })
+  })()
+</script>
+
 <style>
   .formula-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin: 1rem 0; font-family: 'Cairo', system-ui; }
-  .formula-display { font-size: 1.25rem; text-align: center; margin-bottom: 1rem; color: var(--text); }
+  .formula-display { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; font-size: 1.25rem; text-align: center; margin-bottom: 1rem; color: var(--text); }
+  .copy-btn { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .copy-btn:hover { color: var(--primary-strong); background: var(--primary-soft); border-color: var(--primary-border); }
+  .copy-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .copy-btn.is-copied { color: var(--success); border-color: var(--success); background: var(--surface); }
+  :global(.copy-toast) { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 0.75rem); background: var(--text-strong); color: var(--surface); padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 6px 18px var(--shadow-md); opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 300; }
+  :global(.copy-toast.is-visible) { opacity: 1; transform: translate(-50%, 0); }
   .variables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
   .var-input { display: flex; flex-direction: column; gap: 0.25rem; }
   .var-input label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }

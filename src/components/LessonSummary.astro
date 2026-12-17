@@ -20,7 +20,9 @@ const renderedFormulas = formulas.map(f => ({
   
   <div class="summary-section">
     <h3>{isEn ? '📐 Key Formulas' : '📐 الصيغ الأساسية'}</h3>
-    <table>
+    <p class="table-hint" data-pagefind-ignore>{isEn ? 'Scroll the table ↔' : 'اسكرول الجدول ↔'}</p>
+    <div class="table-scroll">
+      <table>
       <thead>
         <tr>
           <th>{isEn ? 'Concept' : 'المفهوم'}</th>
@@ -55,6 +57,7 @@ const renderedFormulas = formulas.map(f => ({
         ))}
       </tbody>
     </table>
+    </div>
   </div>
   
   <div class="summary-section">
@@ -160,7 +163,9 @@ const renderedFormulas = formulas.map(f => ({
   .lesson-summary { background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-border) 100%); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 2px solid var(--accent); }
   .lesson-summary h2 { color: var(--accent-strong); margin-bottom: 1.5rem; text-align: center; border: none; padding: 0; }
   .lesson-summary h3 { color: var(--accent-mid); border-bottom: 2px solid var(--accent); padding-bottom: 0.25rem; margin-top: 1.5rem; }
-  table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: var(--summary-table); border-radius: 8px; overflow: hidden; }
+  table { width: 100%; min-width: 560px; border-collapse: collapse; margin: 1rem 0; background: var(--summary-table); border-radius: 8px; overflow: hidden; }
+  .table-scroll { width: 100%; max-width: 100%; }
+  .table-hint { display: none; margin: 0.25rem 0; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--accent-deep); }
   th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid var(--accent-border); }
   .lesson-summary.lang-en th, .lesson-summary.lang-en td { text-align: left; }
   th { background: var(--accent-soft); color: var(--accent-strong); }
@@ -177,5 +182,14 @@ const renderedFormulas = formulas.map(f => ({
   dd { margin: 0; color: var(--accent-deep); }
   ul { columns: 2; column-gap: 2rem; }
   li { margin: 0.5rem 0; color: var(--accent-deep); }
-  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } ul { columns: 1; } }
+  @media (max-width: 1023px) {
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+  @media (max-width: 768px) {
+    .copy-btn { min-height: 44px; min-width: 44px; padding: 0.45rem 0.8rem; }
+  }
+  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } ul { columns: 1; } .table-hint { display: block; } }
+  @media (max-width: 480px) {
+    .lesson-summary { padding: 1.5rem; margin: 1.5rem 0; }
+  }
 </style>

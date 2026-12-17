@@ -370,6 +370,13 @@ const COOLDOWN_MS = 60 * 1000
     cursor: pointer;
   }
   #fb-retry:hover { background: var(--primary-soft); }
+  @media (max-width: 768px) {
+    #fb-submit, #fb-retry, #fb-resend, .fb-card button { min-height: 44px; }
+    .field input, .field select, .field textarea { min-height: 44px; }
+  }
+  @media (max-width: 480px) {
+    .feedback { padding: 1.125rem 0; }
+  }
   @media (max-width: 360px) {
     .feedback { padding: 1rem 0; }
     .field input,

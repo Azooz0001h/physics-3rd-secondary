@@ -119,6 +119,12 @@ function typeColor(type: string) {
   .updates-wrap::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 6px; }
   .updates-wrap::-webkit-scrollbar-thumb:hover { background: var(--primary-hover); }
 
+  @media (max-width: 768px) {
+    .updates-toggle { min-height: 44px; padding: 0.4rem 0.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; }
+    .updates-item { flex-wrap: wrap; row-gap: 0.15rem; }
+    .updates-item-text { flex: 1 1 100%; order: 3; overflow-wrap: anywhere; }
+  }
+
   @media (max-width: 360px) {
     .updates-wrap { padding: 0.5rem 0.75rem; }
     .updates-text { font-size: 0.9rem; }

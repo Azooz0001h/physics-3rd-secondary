@@ -57,7 +57,8 @@ const t = isEn
       nextLabel: 'Next Lesson:',
       footer: 'Designed for Egyptian 3rd Secondary Students • Open Source',
       switchLabel: '🌐 العربية',
-      borderSide: 'left'
+      borderSide: 'left',
+      tocLabel: 'On this page'
     }
   : {
       siteTitle: `${title} | فيزياء ٣ ثانوي - الكهربية التيارية والكهرومغناطيسية`,
@@ -70,7 +71,8 @@ const t = isEn
       nextLabel: 'الدرس التالي:',
       footer: 'مصمم لطلاب الثانوية العامة المصرية • مفتوح المصدر',
       switchLabel: '🌐 English',
-      borderSide: 'right'
+      borderSide: 'right',
+      tocLabel: 'في الصفحة دي'
     }
 ---
 <!DOCTYPE html>
@@ -127,32 +129,48 @@ const t = isEn
     </div>
   </header>
   
-  <main id="main" class="container" tabindex="-1" data-pagefind-ignore={isHome ? true : undefined}>
+  <main id="main" class:list={['container', { 'has-toc': !isHome }]} tabindex="-1" data-pagefind-ignore={isHome ? true : undefined}>
     {!isHome && (
       <nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
         <a href={`${prefix}/`}>{t.home}</a> › <span>{unit}</span> › <span aria-current="page">{title}</span>
       </nav>
     )}
-    
-    <article class="lesson-content" data-pagefind-body={isHome ? undefined : true}>
-      {isHome && <SearchBox lang={lang} variant="hero" />}
+
+    {!isHome && (
+      <details class="toc-mobile" data-toc-mobile data-pagefind-ignore>
+        <summary>{t.tocLabel}</summary>
+        <nav class="toc-nav" aria-label={t.tocLabel}></nav>
+      </details>
+    )}
+
+    <div class:list={['lesson-wrap', { 'lesson-wrap--toc': !isHome }]}>
+      <article class="lesson-content" data-pagefind-body={isHome ? undefined : true}>
+        {isHome && <SearchBox lang={lang} variant="hero" />}
+        {!isHome && (
+          <header class="lesson-header">
+            <span class="lesson-badge">{t.badge}</span>
+            <h1>{title}</h1>
+            <p class="lesson-meta">{t.meta}</p>
+          </header>
+        )}
+        
+        <slot />
+        
+        {!isHome && (
+          <nav class="lesson-nav" aria-label="Lesson navigation" data-pagefind-ignore>
+            {prev ? <a href={prev} class="nav-btn prev">{t.prevLabel} {prevLesson?.data.title}</a> : <span />}
+            {next && <a href={next} class="nav-btn next">{t.nextLabel} {nextLesson?.data.title} →</a>}
+          </nav>
+        )}
+      </article>
+
       {!isHome && (
-        <header class="lesson-header">
-          <span class="lesson-badge">{t.badge}</span>
-          <h1>{title}</h1>
-          <p class="lesson-meta">{t.meta}</p>
-        </header>
+        <aside class="toc-desktop" data-toc-desktop aria-label={t.tocLabel} data-pagefind-ignore>
+          <p class="toc-title">{t.tocLabel}</p>
+          <nav class="toc-nav" aria-label={t.tocLabel}></nav>
+        </aside>
       )}
-      
-      <slot />
-      
-      {!isHome && (
-        <nav class="lesson-nav" aria-label="Lesson navigation" data-pagefind-ignore>
-          {prev ? <a href={prev} class="nav-btn prev">{t.prevLabel} {prevLesson?.data.title}</a> : <span />}
-          {next && <a href={next} class="nav-btn next">{t.nextLabel} {nextLesson?.data.title} →</a>}
-        </nav>
-      )}
-    </article>
+    </div>
   </main>
   
   <footer class="site-footer" data-pagefind-ignore>
@@ -188,6 +206,163 @@ const t = isEn
         }
 
         init()
+      })()
+    }
+  </script>
+  <script is:inline>
+    if (typeof document !== 'undefined') {
+      (function() {
+        const article = document.querySelector('.lesson-content[data-pagefind-body]')
+        const desktopBox = document.querySelector('[data-toc-desktop]')
+        const mobileBox = document.querySelector('[data-toc-mobile]')
+        const desktopNav = desktopBox?.querySelector('.toc-nav')
+        const mobileNav = mobileBox?.querySelector('.toc-nav')
+        if (!article || !desktopBox || !mobileBox || !desktopNav || !mobileNav) return
+
+        function slugify(text) {
+          return String(text || '')
+            .replace(/[\u200e\u200f\u202a-\u202e]/g, '')
+            .trim()
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}]+/gu, '-')
+            .replace(/^-+|-+$/g, '')
+        }
+
+        const headings = Array.from(article.querySelectorAll('h2, h3'))
+        const used = new Set()
+        const items = []
+
+        headings.forEach(function(heading) {
+          let id = heading.id
+          if (!id || used.has(id)) {
+            const base = slugify(heading.textContent) || slugify(id) || 'section'
+            let candidate = base
+            let n = 2
+            while (used.has(candidate) || document.getElementById(candidate)) {
+              candidate = base + '-' + n
+              n += 1
+            }
+            id = candidate
+            heading.id = id
+          }
+          used.add(id)
+          items.push({
+            id: id,
+            el: heading,
+            text: (heading.textContent || '').replace(/\s+/g, ' ').trim(),
+            level: heading.tagName === 'H3' ? 3 : 2
+          })
+        })
+
+        if (!items.length) {
+          desktopBox.style.display = 'none'
+          mobileBox.style.display = 'none'
+          return
+        }
+
+        function buildNav(container) {
+          const ol = document.createElement('ol')
+          ol.className = 'toc-list'
+          items.forEach(function(item) {
+            const li = document.createElement('li')
+            const a = document.createElement('a')
+            a.setAttribute('href', '#' + item.id)
+            a.dataset.target = item.id
+            a.textContent = item.text
+            a.className = item.level === 3 ? 'toc-link toc-link--h3' : 'toc-link'
+            li.appendChild(a)
+            ol.appendChild(li)
+          })
+          container.replaceChildren(ol)
+        }
+
+        buildNav(desktopNav)
+        buildNav(mobileNav)
+
+        const links = Array.from(document.querySelectorAll('.toc-nav a[data-target]'))
+        const header = document.querySelector('.site-header')
+        let activeId = ''
+
+        function headerOffset() {
+          return (header ? header.getBoundingClientRect().height : 0) + 16
+        }
+
+        function setActive(id) {
+          activeId = id || ''
+          links.forEach(function(link) {
+            const on = link.dataset.target === activeId
+            link.classList.toggle('is-active', on)
+            if (on) link.setAttribute('aria-current', 'location')
+            else link.removeAttribute('aria-current')
+          })
+        }
+
+        function updateActive(force) {
+          const offset = headerOffset() + 4
+          const doc = document.documentElement
+          const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2
+          let current = ''
+          if (atBottom) {
+            current = items[items.length - 1].id
+          } else {
+            items.forEach(function(item) {
+              if (item.el.getBoundingClientRect().top <= offset) current = item.id
+            })
+          }
+          if (force || current !== activeId) setActive(current)
+        }
+
+        let observer = null
+        function setupObserver() {
+          if (observer) observer.disconnect()
+          if (!('IntersectionObserver' in window)) return
+          const offset = Math.round(headerOffset())
+          observer = new IntersectionObserver(function() {
+            updateActive(false)
+          }, {
+            rootMargin: '-' + offset + 'px 0px -55% 0px',
+            threshold: 0
+          })
+          items.forEach(function(item) { observer.observe(item.el) })
+        }
+
+        function scrollToTarget(link) {
+          const id = link.dataset.target
+          if (!id) return false
+          const details = link.closest('details')
+          if (details && details.open) details.open = false
+          const target = document.getElementById(id)
+          if (!target) return false
+          const top = target.getBoundingClientRect().top + window.scrollY - headerOffset()
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' })
+          if (history.replaceState) history.replaceState(null, '', '#' + id)
+          return true
+        }
+
+        document.addEventListener('click', function(event) {
+          const target = event.target instanceof Element ? event.target.closest('.toc-nav a[data-target]') : null
+          if (!target) return
+          if (scrollToTarget(target)) event.preventDefault()
+        })
+
+        let ticking = false
+        window.addEventListener('scroll', function() {
+          if (ticking) return
+          ticking = true
+          requestAnimationFrame(function() {
+            ticking = false
+            updateActive(false)
+          })
+        }, { passive: true })
+
+        window.addEventListener('resize', function() {
+          setupObserver()
+          updateActive(false)
+        }, { passive: true })
+
+        setupObserver()
+        updateActive(true)
       })()
     }
   </script>
@@ -228,6 +403,7 @@ const t = isEn
   .lesson-content :global(h2) { color: var(--text); border-right: 4px solid var(--primary); padding-right: 1rem; margin-top: 2.5rem; }
   body.lang-en .lesson-content :global(h2) { border-right: none; padding-right: 0; border-left: 4px solid var(--primary); padding-left: 1rem; }
   .lesson-content :global(h3) { color: var(--text-strong); margin-top: 1.5rem; }
+  .lesson-content :global(h2), .lesson-content :global(h3) { scroll-margin-top: 5.5rem; }
   .lesson-content :global(p) { margin: 1rem 0; }
   .lesson-content :global(ul), .lesson-content :global(ol) { padding-right: 1.5rem; }
   body.lang-en .lesson-content :global(ul), body.lang-en .lesson-content :global(ol) { padding-right: 0; padding-left: 1.5rem; }
@@ -240,6 +416,29 @@ const t = isEn
   .nav-btn:hover { background: var(--primary-hover); }
   .site-footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.875rem; }
   .site-footer a { color: var(--primary); }
+  .toc-mobile { margin-top: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.65rem 1rem; box-shadow: 0 2px 8px var(--shadow); }
+  .toc-mobile summary { cursor: pointer; font-weight: 700; color: var(--text-strong); font-size: 0.95rem; }
+  .toc-mobile[open] summary { margin-bottom: 0.5rem; }
+  .toc-desktop { display: none; }
+  .toc-title { margin: 0 0 0.6rem; font-size: 0.85rem; font-weight: 800; color: var(--text-strong); }
+  .toc-nav :global(ol) { list-style: none; margin: 0; padding: 0; }
+  .toc-nav :global(li) { margin: 0.15rem 0; }
+  .toc-nav :global(a) { display: block; padding: 0.32rem 0.55rem; border-radius: 6px; border-inline-start: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: 0.85rem; line-height: 1.45; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+  .toc-nav :global(a:hover) { color: var(--primary); background: var(--primary-soft); }
+  .toc-nav :global(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .toc-nav :global(a.toc-link--h3) { padding-inline-start: 1.15rem; font-size: 0.8rem; }
+  .toc-nav :global(a.is-active) { color: var(--primary-strong); background: var(--primary-soft); border-inline-start-color: var(--primary); font-weight: 700; }
+  @media (min-width: 1024px) {
+    .toc-mobile { display: none; }
+    main.container.has-toc { max-width: 1120px; }
+    .lesson-wrap--toc { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 1.75rem; align-items: start; }
+    .lesson-wrap--toc > .lesson-content { grid-column: 1; grid-row: 1; min-width: 0; }
+    .lesson-wrap--toc > .toc-desktop { grid-column: 2; grid-row: 1; }
+    html[dir="rtl"] .lesson-wrap--toc { grid-template-columns: 13.5rem minmax(0, 1fr); }
+    html[dir="rtl"] .lesson-wrap--toc > .lesson-content { grid-column: 2; grid-row: 1; }
+    html[dir="rtl"] .lesson-wrap--toc > .toc-desktop { grid-column: 1; grid-row: 1; }
+    .toc-desktop { display: block; margin-top: 1.5rem; position: sticky; top: 5.25rem; max-height: calc(100vh - 6.5rem); overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; box-shadow: 0 2px 8px var(--shadow); }
+  }
   @media (max-width: 640px) {
     .lesson-content { padding: 1.5rem; }
     .lesson-header h1 { font-size: 1.5rem; }

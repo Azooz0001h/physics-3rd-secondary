@@ -3,135 +3,78 @@
 # ⚡ فيزياء ٣ ثانوي | Physics 3rd Secondary
 
 **منهج الفيزياء للصف الثالث الثانوي المصري — شرح تفاعلي بالعربي والإنجليزي**
-*The Egyptian 3rd-secondary physics curriculum, rebuilt as an interactive bilingual learning platform.*
+مجاني • بدون حساب • يشتغل على الموبايل والكمبيوتر • وضع ليلي
 
-[![Deploy](https://github.com/Azooz0001h/physics-3rd-secondary/actions/workflows/deploy.yml/badge.svg)](https://github.com/Azooz0001h/physics-3rd-secondary/actions/workflows/deploy.yml)
-[![Live](https://img.shields.io/badge/Live-GitHub_Pages-22c55e?logo=github&logoColor=white)](https://azooz0001h.github.io/physics-3rd-secondary/)
-[![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
-[![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-3b82f6.svg)](https://github.com/Azooz0001h/physics-3rd-secondary/issues)
-
-[🌐 الموقع بالعربي](https://azooz0001h.github.io/physics-3rd-secondary/) · [🌐 English version](https://azooz0001h.github.io/physics-3rd-secondary/en/) · [💡 اقترح تحسين](https://azooz0001h.github.io/physics-3rd-secondary/#feedback)
+[🌐 افتح الموقع بالعربي](https://azooz0001h.github.io/physics-3rd-secondary/) · [🌐 Open in English](https://azooz0001h.github.io/physics-3rd-secondary/en/)
 
 </div>
 
 ---
 
-## ✨ ليه المنصة دي مختلفة؟
+## 🎯 الموقع ده إيه؟
 
-كل درس مش صفحة شرح — ده **مختبر صغير**: غيّر القيم في القانون وشوف النتيجة لحظيًا، شغّل محاكاة PhET، اختبر نفسك، واتفرج على فيديو شرح لكل جزء.
+منصة مذاكرة لمنهج الفيزياء للثانوية العامة المصرية. كل درس مش مجرد صفحة شرح: فيه حاسبات تفاعلية للقوانين، اختبار بتصحيح فوري، محاكاة عملية بإيدك، وفيديو شرح لكل جزء وشرائح تقدر تحملها. UNIT 1 (الكهربية التيارية والكهرومغناطيسية) متاح كامل، والوحدة التانية قيد التجهيز.
 
-| للطالب | اللي بيحصل |
+## ✨ إيه اللي هتلاقيه جوه كل درس
+
+| الأداة | بتعملك إيه |
 |---|---|
-| 🧮 **صيغ تفاعلية** | حاسبات لحظية لكل قانون (أوم، فاراداي، المعاوقة…) بوحدات القياس |
-| ✅ **اختبارات فورية** | تصحيح لحظي مع تفسير لكل إجابة |
-| 🔬 **محاكاة PhET** | محاكات embedded مباشرة جوه الدرس |
-| 🎬 **فيديو لكل جزء + شرائح** | ملخص فيديو وشرائح قابلة للتحميل، وفيديوهات شرح لكل جزء بتتنزل تدريجيًا |
+| 📖 شرح مبسّط | بالعربي المصري أو الإنجليزي، مقسّم أجزاء واضحة |
+| 🧮 صيغ تفاعلية | غيّر القيم في أي قانون وشوف النتيجة تتحدث لحظيًا بوحدات القياس |
+| ✅ اختبار سريع | تصحيح فوري + تفسير لكل إجابة، ودرجتك بتتحفظ |
+| 🔬 محاكاة PhET | شغّل التجربة بإيدك وغيّر المتغيرات وراقب النتيجة |
+| 🎬 فيديو لكل جزء | فيديو شرح مستقل لكل جزء من الدرس + ملخص فيديو للمراجعة |
+| 📥 شرائح للتحميل | حمّل شرائح الشرح PDF وذاكر منها offline |
+| 📝 ملخص الدرس | جدول القوانين + المفاهيم + نقاط المراجعة السريعة في مكان واحد |
 
-وللمالك والمجتمع:
+## 🧭 إزاي تستخدم الموقع (خطوة بخطوة)
 
-- 🆕 **شريط آخر التحديثات** في الرئيسية — كل جديد في المحتوى بتاريخه ونوعه.
-- 💬 **فورم فييدباك** بيوصل مباشرة بالإيميل (اقتراحات، مشاكل تقنية، أخطاء علمية).
-- 🤖 **مستودع صديق للـ AI agents**: خريطة مشروع في `AGENTS.md` وسجل حالة في `STATE.md` عشان أي agent يشتغل من غير ما يحرق توكنز في الاستكشاف.
+1. **افتح الرابط** واختار لغتك من زر 🌐 في الهيدر (عربي/إنجليزي).
+2. **اختار الوحدة** من التابات في الصفحة الرئيسية، وبعدين افتح أي درس من الكروت.
+3. **اقرأ الجزء** وجرّب الحاسبة التفاعلية: حرّك القيم وشوف إزاي النتيجة بتتغير.
+4. **جاوب الاختبار السريع** في آخر الدرس — هتعرف صح/غلط فورًا مع التفسير.
+5. **شغّل المحاكاة** أو **اتفرج على فيديو الجزء**، و**حمّل الشرائح** لو عايز تذاكر بره الموقع.
+6. **علّم الدرس مكتمل** (أو بيتعلّم تلقائيًا لما تخلص الاختبار) — هيظهر badge على الكارت.
+7. **ارجع تاني يوم؟** زرار "كمّل من حيث وقفت" في الرئيسية يودّيك لآخر درس وقفت عنده.
 
-> [!NOTE]
-> المنصة static بالكامل: مفيش backend ولا حسابات ولا تتبع. كل التفاعل بيحصل في متصفح الطالب، والاستضافة مجانية على GitHub Pages.
+## 🧰 أدوات الصفحة الرئيسية
 
----
+- 🔍 **بحث:** دوّر على أي درس أو مصطلح بالعربي أو الإنجليزي.
+- 🆕 **شريط التحديثات:** كل جديد في المحتوى بتاريخه، وشارة "جديد" للحديث.
+- ▶ **كمّل من حيث وقفت:** يفتح آخر درس كنت فيه (أو "ابدأ من الدرس 1" لو أول زيارة).
+- 🌙 **الوضع الليلي:** زرار الشمس/القمر في الهيدر، واختيارك بيتحفظ.
+- 💡 **فورم الاقتراحات:** عندك تحسين أو لقيت خطأ؟ ابعتهولنا مباشرة من الصفحة الرئيسية.
 
-## 📚 المنهج الحالي
+## 💡 نصائح سريعة
 
-| الوحدة / الفصل | الدروس | الحالة |
-|---|---|---|
-| ⚡ الفصل 1: التيار الكهربي وقانون أوم وقانونا كيرشوف | 1–3 | ✅ متاح |
-| 🧲 الفصل 2: التأثير المغناطيسي وأجهزة القياس | 4–6 | ✅ متاح |
-| 🔄 الفصل 3: الحث الكهرومغناطيسي | 7–9 | ✅ متاح |
-| 〰️ الفصل 4: دوائر التيار المتردد | 10–12 | ✅ متاح |
-| 🌊 الوحدة 2: الموجات الكهرومغناطيسية | — | 🚧 قيد التجهيز |
+- 📱 الموقع متظبط للموبايل: الجداول والمعادلات بتسكرول جوه كارتها من غير ما الصفحة تتقص.
+- 🔒 **مفيش حسابات:** درجاتك وتقدمك محفوظين على جهازك بس (localStorage). لو مسحت بيانات المتصفح هتبدأ من جديد.
+- 👋 أول زيارة بتسألك اسمك عشان التحية تبقى شخصية — تقدر تتخطاها.
+- 🎬 الفيديوهات unlisted على يوتيوب بس شغالة عادي من روابط الموقع.
 
-كل درس متاح بنسختين: **عربي (RTL)** و**إنجليزي (LTR)** بنفس البنية والمكونات.
+## ❓ أسئلة سريعة
 
----
-
-## 🧱 Tech stack
-
-- **[Astro 7](https://astro.build)** — static output, zero JS by default
-- **MDX** — الشرح مكتوب كمحتوى مش كود، مع components تفاعلية جواه
-- **MathJax (build-time)** — المعادلات بتترندر SVG وقت البناء، مش في المتصفح
-- **PhET simulations** — via lazy iframes
-- **GitHub Actions → GitHub Pages** — نشر تلقائي مع كل push
-
----
-
-## 🚀 شغّلها محليًا
-
-```bash
-git clone https://github.com/Azooz0001h/physics-3rd-secondary.git
-cd physics-3rd-secondary
-npm install
-npm run dev      # http://localhost:4321/physics-3rd-secondary/
-```
-
-```bash
-npm run build    # ناتج static في dist/
-npm run preview  # معاينة الناتج قبل النشر
-```
-
-> [!IMPORTANT]
-> الموقع بيتنشر تحت base path `/physics-3rd-secondary/` — أي رابط أو أصل جوه الكود لازم يتبنى من `import.meta.env.BASE_URL`.
+**محتاج account أو اشتراك؟** لأ، مجاني بالكامل ومن غير تسجيل.
+**درجاتي اختفت؟** التقدم محفوظ على نفس المتصفح/الجهاز؛ مسح البيانات أو جهاز تاني = بداية جديدة.
+**لقيت خطأ علمي أو عندي اقتراح؟** استخدم فورم "عندك اقتراح تحسين؟" في الرئيسية، أو افتح issue على المستودع.
 
 ---
 
-## 📁 هيكل المشروع
+## 🌐 English quick guide
 
-```text
-src/
-├── content/
-│   ├── lessons/          # 12 درس عربي (MDX)
-│   └── lessons-en/       # 12 درس إنجليزي (MDX)
-├── content.config.ts     # schema الـ frontmatter (مصدر الحقيقة)
-├── data/
-│   ├── units.ts          # الوحدات وحالتها (live / construction)
-│   └── updates.ts        # شريط آخر التحديثات
-├── components/           # الصيغ، الاختبارات، المحاكاة، الفيديو، الترحيب، الفييدباك…
-├── layouts/              # LessonLayout: RTL/LTR + تنقل السابق/التالي
-├── pages/                # الرئيسية باللغتين + مسارات الدروس
-└── utils/mathjax.ts      # LaTeX → SVG وقت البناء
-```
-
----
-
-## ✍️ إضافة محتوى (للمساهمين والـ agents)
-
-1. **درس جديد:** ملف MDX في `lessons/` و`lessons-en/` بنفس الاسم والبنية، والـ frontmatter حسب `content.config.ts`.
-2. **فيديو لجزء:** ارفعه YouTube unlisted وضيف عنصر في `videos:` في frontmatter الدرس (`part`, `youtubeId`, `title`, `minutes`).
-3. **تحديث محتوى:** أي فيديو/شرائح/درس جديد = سطر مطابق في `src/data/updates.ts` **في نفس الـ commit**.
-4. **وحدة جديدة:** سطر واحد في `src/data/units.ts`.
-
-> [!TIP]
-> بتستخدم coding agent؟ خليّه يقرا `AGENTS.md` + `STATE.md` بس، ويشتغل على الملفات المحددة في المهمة. مفيش استكشاف للريبو = استهلاك توكنز أقل بكتير.
-
----
-
-## 🗺️ Roadmap
-
-- [ ] الوحدة 2: الموجات الكهرومغناطيسية
-- [ ] فيديوهات شرح لكل جزء في كل الدروس
-- [ ] بحث static (Pagefind)
-- [ ] حفظ تقدم الطالب ودرجات الاختبارات محليًا
-- [ ] SEO: hreflang + Open Graph
-
----
-
-## 💬 الفييدباك والمساهمة
-
-لقيت خطأ علمي؟ عندك اقتراح تحسين؟ استخدم [فورم الفييدباك في الموقع](https://azooz0001h.github.io/physics-3rd-secondary/#feedback) أو افتح [issue](https://github.com/Azooz0001h/physics-3rd-secondary/issues). المساهمات بالمحتوى أو الكود مرحب بها.
+1. Open the site and pick your language (🌐 in the header).
+2. Choose a unit tab, then open any lesson card.
+3. Play with the interactive formula sliders; answers update live with units.
+4. Take the quick quiz for instant grading + explanations; your score is saved.
+5. Run the PhET simulation, watch the per-part video, or download the slides PDF.
+6. Mark the lesson complete (or finish the quiz) to earn a badge; use "Continue where you left off" next visit.
+Extras: search, updates bar, dark mode, and a feedback form — all on the homepage. No account needed; progress lives in your browser only.
 
 ---
 
 <div align="center">
 
-صنع بـ ⚡ بواسطة **Eng. Abdelrhman Azooz**
-لو المنصة شايفها مفيدة، نجمة للمستودع بتوصلها لطلاب أكتر ⭐
+صنع بـ ⚡ لطلاب الثانوية العامة المصرية • [المستودع مفتوح المصدر](https://github.com/Azooz0001h/physics-3rd-secondary)
+لو الموقع faydatak، نجمة ⭐ للمستودع بتوصله لطلاب أكتر
 
 </div>

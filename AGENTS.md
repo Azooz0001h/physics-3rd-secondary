@@ -10,8 +10,11 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/content.config.ts          → frontmatter schema (source of truth)
 - src/pages/index.astro + src/pages/en/index.astro → homepages (manual i18n duplication)
 - src/pages/lessons/[slug].astro + src/pages/en/lessons/[slug].astro → lesson routes
-- src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch
-- src/components/ → the 5 components below
+- src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch, SEO, theme init, mounts SearchBox
+- src/components/ → components below (incl. SearchBox)
+- src/styles/theme.css → all colour tokens (:root light + [data-theme="dark"]), imported by LessonLayout
+- src/data/units.ts / lessons.ts / updates.ts → units tabs, homepage lesson cards, updates feed
+- tests/*.test.mjs → node:test suite for src/utils/*.ts
 - src/utils/mathjax.ts → renderLatexToSvg (build-time)
 
 ## Frontmatter (required unless marked)
@@ -28,6 +31,13 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - VideoEmbed: youtubeId (string), title (string), lang?: 'ar'|'en', minutes?: number
 - UnitTabs: no props (reads from src/data/units.ts)
 - UnderConstruction: lang: 'ar'|'en'
+- SearchBox: lang?: 'ar'|'en', variant?: 'header' | 'hero' (lazy-loads Pagefind UI from `${BASE_URL}pagefind/`, no props needed for indexing)
+
+## Build & Search
+- `npm run build` = `astro build && pagefind --site dist` (pagefind is the only devDependency for search; output in dist/pagefind/).
+- Indexing: only lesson pages have `data-pagefind-body` (on `<article>` in LessonLayout when `!isHome`); homepages and all chrome/nav/footer/header/feedback updates carry `data-pagefind-ignore`.
+- Pagefind auto-detects language from `<html lang>` (ar/en); SearchBox passes matching translations and a base-path-prefixed `bundlePath` + `baseUrl` so results work under `/physics-3rd-secondary/`.
+- Search UI is themed via Pagefind CSS variables mapped to theme.css tokens; no backend needed.
 
 ## Units
 - src/data/units.ts — single source of truth for units. Each unit: { id, ar, en, status: 'live' | 'construction' }.

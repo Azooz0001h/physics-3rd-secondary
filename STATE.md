@@ -1,4 +1,4 @@
-# STATE — updated: 2026-12-16
+# STATE — updated: 2026-12-17
 ## Done
 - Corrected Arabic language in all 12 lessons (hamza/tanween/grammar/typos: أثلاث→ثلاثة, مضخافات→مضاعفات, جداً→جدًا, يلقاها→يلاقيها, بقاء→حفظ, etc.) and removed non-Arabic artifacts.
 - Merged each ar/en pair as a union: added Arabic-only content to English and English-only content to Arabic (examples, sections, simulations, quizzes, summaries, video scripts); both directions fully translated.
@@ -24,14 +24,14 @@
 - **Accessibility/perf pass: skip link → `<main id="main" tabindex="-1">`, global `:focus-visible` (2px primary, offset 2px), `aria-current="page"` on the active nav link and breadcrumb crumb, quiz score `aria-live="polite" aria-atomic` + `aria-pressed` on options, explicit focus rings on quiz options, and explicit iframe `width`/`height`. Lighthouse (ar+en): home a11y 100, lesson 1 a11y 98, SEO/best-practices 100.**
 - **Re-verified the a11y head items in HEAD: skip link is the first `<body>` child on every page, `<main id="main">` exists, exactly one `aria-current="page"` per page (active nav / last crumb), theme toggle has a bilingual `aria-label`, and the single global `:focus-visible` rule is in the built CSS. No layout code change was needed.**
 - **Fixed the CI build crash on lesson-02 (ar): a stray line (`صلح ده كمان`) sat before the opening `---`, so Astro read the frontmatter as body text and the collection schema reported every required field missing. Removed the line; build (26 pages) and tests pass.**
+- **Added offline Pagefind search (ar/en): `pagefind` 1.6.0 devDependency + build script `astro build && pagefind --site dist`; lesson `<article>` has `data-pagefind-body` (homepages/skip-link/header/breadcrumb/lesson-nav/footer marked `data-pagefind-ignore`), indexing 24 lesson pages in 2 languages. New `src/components/SearchBox.astro` lazy-loads Pagefind UI from `${BASE_URL}pagefind/`, mounted as a header toggle panel and a homepage hero search, with ar/en translations, base-path-safe result URLs, token-themed via Pagefind CSS vars, and Esc/Arrow/Enter keyboard support. Verified "كيرشوف" → ar lesson-03 and "Kirchhoff" → en lesson-03 under `/physics-3rd-secondary/`.**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 2. localStorage: quiz scores + lesson completion.
-3. Pagefind search.
 ## Issues
 - WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL نُقل إلى .env (مستبعد من git عبر .gitignore، مثال في .env.example). mailto fallback يشتغل لو المفتاح غير مضبوط أو الإيميل غير مضبوط.
 - لسه فيه hex جوه MDX: لينكات سلايدات lesson-01/lesson-02 (ar+en) فيها `style="background:#eff6ff;border:#bfdbfe;color:#1d4ed8"` — تفضل فاتحة في الداكن (مقروءة لكن مش متسقة) لأن ملفات المحتوى مش مسموحة في المهمة.
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- fix: remove stray text before lesson-02 (ar) frontmatter that broke the content schema build; STATE.md note.
+- feat: add offline Pagefind search (ar/en) with header panel and homepage hero; AGENTS.md + STATE.md updated.

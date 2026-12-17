@@ -10,7 +10,7 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/content.config.ts          → frontmatter schema (source of truth)
 - src/pages/index.astro + src/pages/en/index.astro → homepages (manual i18n duplication)
 - src/pages/lessons/[slug].astro + src/pages/en/lessons/[slug].astro → lesson routes
-- src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch, SEO, theme init, mounts SearchBox
+- src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch, SEO, theme init, mounts SearchBox, sticky lesson TOC
 - src/components/ → components below (incl. SearchBox)
 - src/styles/theme.css → all colour tokens (:root light + [data-theme="dark"]), imported by LessonLayout
 - src/data/units.ts / lessons.ts / updates.ts → units tabs, homepage lesson cards, updates feed
@@ -23,9 +23,9 @@ prerequisites: string[], tags: string[], simulationUrl?: URL, videoScript?: bool
 videos?: array of { part: string, youtubeId: string (11 chars), title?: string, minutes?: number }
 
 ## Component API (all accept lang?: 'ar'|'en', default 'ar')
-- InteractiveFormula: formula (LaTeX containing "="), variables: {key: {label, unit, default?}}, constantValues?: {key: value}
+- InteractiveFormula: formula (LaTeX containing "="), variables: {key: {label, unit, default?}}, constantValues?: {key: value}; renders a copy-LaTeX button (original `formula` prop)
 - InteractiveQuiz: title?, questions: [{question, options: string[], correctIndex: number, explanation?}]
-- LessonSummary: title, formulas: [{name, latex, note}], concepts: [{term, definition}], keyPoints: string[]
+- LessonSummary: title, formulas: [{name, latex, note}], concepts: [{term, definition}], keyPoints: string[]; one copy-LaTeX button per formula (original `latex` prop)
 - SimulationEmbed: src (PhET embed URL), title, height? (default 500)
 - VideoScript: lessonTitle, sections: [{title, duration, content, visualCue?}], totalMinutes: number
 - VideoEmbed: youtubeId (string), title (string), lang?: 'ar'|'en', minutes?: number
@@ -80,6 +80,8 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - SEO كله في LessonLayout: canonical + hreflang (ar/en/x-default من switchHref) + OG/Twitter. الصفحات بتعدّي `title` و`description` بس وممنوع تضيف meta جواها. صورة المشاركة `public/og.png` (1200×630) لازم تكون موجودة.
 - إتاحة (a11y): سكيب لينك أول عنصر جوه `<body>` بيروح لـ `<main id="main">`، و`:focus-visible` عام واحد في LessonLayout (2px primary + offset 2px) مع الحفاظ على قواعد المكونات. أي زر أيقونة لازم `aria-label`، واللينك النشط في الهيدر وآخر crumb في الـ breadcrumb لازم `aria-current="page"`، والـ disclosures `aria-expanded`. ممنوع `outline: none` من غير بديل واضح.
 - أي `<iframe>` لازم له `width`/`height` صريحين (أو aspect-ratio) + `title` + `loading="lazy"` علشان مفيش CLS.
+- **جدول المحتويات (TOC):** بيتبني client-side في `LessonLayout` من كل `h2`/`h3` جوه `<article data-pagefind-body>` (بيرقم الـ ids الناقصة بـ slugify + dedupe). على `>=1024px` بيظهر sticky `<aside>` في عمود جنبي (RTL-aware grid)، وعلى الأصغر `<details>` collapsible فوق المحتوى — الاتنين shell ثابت في HTML فمفيش CLS. الـ scroll offset بيحسب ارتفاع الهيدر، والـ active highlight بـ IntersectionObserver + scroll fallback (`is-active` + `aria-current="location"`).
+- **نسخ LaTeX:** زراير النسخ في `LessonSummary` و`InteractiveFormula` بتنسخ الـ prop الأصلي (`latex` / `formula`) عن طريق delegated click listener واحد (guard على `document.documentElement.dataset.formulaCopyBound`)، بـ `navigator.clipboard.writeText` وfallback `execCommand('copy')`، وتوست `role="status" aria-live="polite"` ("Copied"/"اتنسخ"). الزراير عليها `data-pagefind-ignore`.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

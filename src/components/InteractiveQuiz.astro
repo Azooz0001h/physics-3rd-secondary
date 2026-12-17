@@ -48,15 +48,29 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
       </div>
     ))}
   </div>
+
+  <p class="quiz-saved" role="status" aria-live="polite" hidden>
+    {isEn ? 'Progress saved locally ✓' : 'تم حفظ النتيجة محليًا ✓'}
+  </p>
 </section>
 
-<script is:inline define:vars={{ id, total: questions.length, isEn }}>
-  document.addEventListener('DOMContentLoaded', () => {
-    const root = document.getElementById(id)
-    if (!root) return
+<script>
+  import { setQuizScore } from '../utils/progress'
+
+  function initQuiz(root) {
+    if (root.dataset.quizReady) return
+    root.dataset.quizReady = '1'
+
+    const isEn = document.documentElement.lang === 'en'
     const scoreEl = root.querySelector('.quiz-score')
-    const items = root.querySelectorAll('.quiz-item')
+    const savedEl = root.querySelector('.quiz-saved')
+    const items = Array.from(root.querySelectorAll('.quiz-item'))
+    const total = items.length
+    const segments = location.pathname.split('/').filter(Boolean)
+    const lessonsIndex = segments.lastIndexOf('lessons')
+    const lessonId = lessonsIndex >= 0 && segments[lessonsIndex + 1] ? segments[lessonsIndex + 1] : ''
     let score = 0
+    let answeredCount = 0
 
     items.forEach((item) => {
       const correct = Number(item.dataset.correct)
@@ -84,10 +98,25 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
               ? `Score: ${score} / ${total}`
               : `النتيجة: ${score} / ${total}`
           }
+          answeredCount += 1
+          if (answeredCount === total) {
+            if (lessonId) setQuizScore(lessonId, score, total)
+            if (savedEl) savedEl.hidden = false
+            document.dispatchEvent(new CustomEvent('quiz-finished', {
+              detail: { lessonId, score, total }
+            }))
+          }
         })
       })
     })
-  })
+  }
+
+  const initAll = () => document.querySelectorAll('.quiz-card').forEach(initQuiz)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll)
+  } else {
+    initAll()
+  }
 </script>
 
 <style>
@@ -179,6 +208,12 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     color: var(--text-3);
     font-size: 0.9rem;
     border-radius: 4px;
+  }
+  .quiz-saved {
+    margin: 1rem 0 0 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--success-deep);
   }
   @media (max-width: 768px) {
     .quiz-opt { min-height: 44px; }

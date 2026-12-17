@@ -16,6 +16,7 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/data/units.ts / lessons.ts / updates.ts → units tabs, homepage lesson cards, updates feed
 - tests/*.test.mjs → node:test suite for src/utils/*.ts
 - src/utils/mathjax.ts → renderLatexToSvg (build-time)
+- src/utils/progress.ts → localStorage progress helpers (physics-progress / physics-last-lesson)
 
 ## Frontmatter (required unless marked)
 title: string, unit: string, lesson: number (1-12),
@@ -24,7 +25,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 
 ## Component API (all accept lang?: 'ar'|'en', default 'ar')
 - InteractiveFormula: formula (LaTeX containing "="), variables: {key: {label, unit, default?}}, constantValues?: {key: value}; renders a copy-LaTeX button (original `formula` prop)
-- InteractiveQuiz: title?, questions: [{question, options: string[], correctIndex: number, explanation?}]
+- InteractiveQuiz: title?, questions: [{question, options: string[], correctIndex: number, explanation?}]; saves the finished score for the current lesson ID and dispatches `quiz-finished` with `{ lessonId, score, total }`
 - LessonSummary: title, formulas: [{name, latex, note}], concepts: [{term, definition}], keyPoints: string[]; one copy-LaTeX button per formula (original `latex` prop)
 - SimulationEmbed: src (PhET embed URL), title, height? (default 500)
 - VideoScript: lessonTitle, sections: [{title, duration, content, visualCue?}], totalMinutes: number
@@ -83,6 +84,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - **جدول المحتويات (TOC):** بيتبني client-side في `LessonLayout` من كل `h2`/`h3` جوه `<article data-pagefind-body>` (بيرقم الـ ids الناقصة بـ slugify + dedupe). على `>=1024px` بيظهر sticky `<aside>` في عمود جنبي (RTL-aware grid)، وعلى الأصغر `<details>` collapsible فوق المحتوى — الاتنين shell ثابت في HTML فمفيش CLS. الـ scroll offset بيحسب ارتفاع الهيدر، والـ active highlight بـ IntersectionObserver + scroll fallback (`is-active` + `aria-current="location"`).
 - **نسخ LaTeX:** زراير النسخ في `LessonSummary` و`InteractiveFormula` بتنسخ الـ prop الأصلي (`latex` / `formula`) عن طريق delegated click listener واحد (guard على `document.documentElement.dataset.formulaCopyBound`)، بـ `navigator.clipboard.writeText` وfallback `execCommand('copy')`، وتوست `role="status" aria-live="polite"` ("Copied"/"اتنسخ"). الزراير عليها `data-pagefind-ignore`.
 - **موبايل (320–768px):** تحت `480px` الهيدر بيلتف (`.logo` 1.05rem، `.header-nav` gap .5rem) وكل عنصر تفاعلي >=44×44px (أزرار الهيدر/البحث/المظهر/اللغة، تابس الوحدات، اختيارات الكويز، أزرار النسخ والـ nav، summary/link الـ TOC، أزرار الفورم). `UnitTabs` بتعرض `shortAr`/`shortEn` تحت 480px والـ `full` label من 480px، والـ badge ظاهر دايمًا، والـ no-JS fallback لازم يستخدم `:global(html:not(.js-tabs-ready))` علشان Astro scoping ميدوسش على `.unit-tabs` نفسه. جدول `LessonSummary` جوه `.table-scroll` (`overflow-x:auto` تحت 1024px + تلميح "اسكرول الجدول ↔" تحت 640px)، جداول الـ MDX المباشرة (`article > table`) بتسكرول تحت 768px، و`mjx-container` `max-width:100%; overflow-x:auto`. لوحة بحث الهيدر متثبتة جوه الكونتيرنر تحت 768px ونتايجها بتلتف. `SimulationEmbed` `320px` عند `<=360` و`350px` عند `<=640`. أوامر `<meta name="theme-color">` light/dark في `LessonLayout`.
+- **حفظ التقدم محليًا (localStorage):** `src/utils/progress.ts` بيخزن `physics-progress` (`{[lessonId]: {completed, quiz: {score, total, at}}}`) و`physics-last-lesson`، وكل localStorage calls ملفوفة في try/catch. `InteractiveQuiz` بيحفظ النتيجة عبر `setQuizScore` ويرسل `CustomEvent("quiz-finished", {detail: {lessonId, score, total}})` لما آخر سؤال يتحل، ويعرض ملاحظة "تم حفظ النتيجة محليًا ✓". صفحة الدرس (ar/en) بتسجل آخر درس عند التحميل، فيها زر "إنهاء الدرس"/"Mark lesson complete"، وبتعمل auto-complete عند `quiz-finished`. الرئيسيتين بيضيفوا badge "✓ تم الإنهاء"/"✓ Completed" للكروت المكتملة وزر "كمّل من حيث وقفت"/"Continue where you left off" بيشاور على `getResumeLesson` (أول درس غير مكتمل، وإلا آخر درس).
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

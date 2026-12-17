@@ -26,7 +26,7 @@ export const updates: Update[] = [
   {
     date: '2026-12-12',
     type: 'new',
-    ar: 'ملخص للمراجعة فقط للدرس الثاني شابتر 2',
+    ar: 'ملخص للمراجعة فقط للدرس الثاني — الفصل الأول',
     en: 'Chapter1, Lesson 2 summary video',
     lesson: 2,
   },    

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Linear V-I graph through the origin with slope R and marked point V, I">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b82f6"/></marker>
+  </defs>
+  <line x1="150" y1="360" x2="730" y2="360" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" marker-end="url(#ahb)"/>
+  <line x1="150" y1="360" x2="150" y2="55" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" marker-end="url(#ahb)"/>
+  <line x1="150" y1="360" x2="620" y2="95" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+  <line x1="490" y1="168" x2="490" y2="360" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 8"/>
+  <line x1="150" y1="168" x2="490" y2="168" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 8"/>
+  <circle cx="490" cy="168" r="10" fill="#f59e0b" stroke="#3b82f6" stroke-width="4"/>
+  <g fill="#64748b" font-family="sans-serif" font-size="28">
+    <text x="125" y="58">V</text>
+    <text x="745" y="371">I</text>
+    <text x="118" y="392">0</text>
+    <text x="500" y="145">(V, I)</text>
+    <text x="430" y="78">slope = R</text>
+  </g>
+</svg>

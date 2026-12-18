@@ -1,33 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Two-loop circuit with two batteries, R1, R2, R3, traversal arrow and sign marks">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Two-loop circuit with two batteries, resistors and traversal arrows">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
   </defs>
-  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M100 100 V 350 H 210"/><path d="M240 350 H 580"/><path d="M610 350 H 700 V 100 H 580"/>
-    <path d="M100 100 H 220 L 235 84 L 255 116 L 275 84 L 295 116 L 310 100 H 400 V 180 L 416 190 L 384 205 L 416 220 L 384 235 L 416 250 L 400 260 V 350"/>
-    <path d="M400 100 H 490 L 505 84 L 525 116 L 545 84 L 565 116 L 580 100"/>
-    <line x1="210" y1="325" x2="210" y2="375"/><line x1="240" y1="335" x2="240" y2="365"/>
-    <line x1="580" y1="325" x2="580" y2="375"/><line x1="610" y1="335" x2="610" y2="365"/>
+  <g stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="140" x2="205" y2="140"/>
+    <line x1="295" y1="140" x2="505" y2="140"/>
+    <line x1="595" y1="140" x2="700" y2="140"/>
+    <line x1="100" y1="320" x2="700" y2="320"/>
+    <line x1="100" y1="140" x2="100" y2="220"/>
+    <line x1="100" y1="240" x2="100" y2="320"/>
+    <line x1="80" y1="220" x2="120" y2="220"/>
+    <line x1="90" y1="240" x2="110" y2="240"/>
+    <line x1="400" y1="140" x2="400" y2="220"/>
+    <line x1="400" y1="240" x2="400" y2="320"/>
+    <line x1="380" y1="220" x2="420" y2="220"/>
+    <line x1="390" y1="240" x2="410" y2="240"/>
+    <line x1="700" y1="140" x2="700" y2="320"/>
+    <rect x="205" y="118" width="90" height="44"/>
+    <rect x="505" y="118" width="90" height="44"/>
   </g>
-  <circle cx="400" cy="100" r="8" fill="#3b82f6"/>
-  <path d="M230 260 A 55 55 0 1 1 300 190" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <g fill="#64748b" font-family="sans-serif" font-size="28">
-    <text x="260" y="70" text-anchor="middle">R₁</text>
-    <text x="540" y="70" text-anchor="middle">R₂</text>
-    <text x="435" y="230">R₃</text>
-    <text x="210" y="410" text-anchor="middle">V_B1</text>
-    <text x="595" y="410" text-anchor="middle">V_B2</text>
-    <text x="155" y="95">+</text>
-    <text x="155" y="380">−</text>
-    <text x="630" y="95">−</text>
-    <text x="630" y="380">+</text>
-    <text x="185" y="130">+</text>
-    <text x="330" y="130">−</text>
-    <text x="470" y="130">+</text>
-    <text x="620" y="130">−</text>
-    <text x="330" y="320">+</text>
-    <text x="475" y="320">−</text>
-    <text x="140" y="230">+</text>
-    <text x="660" y="230">−</text>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#a)">
+    <line x1="220" y1="320" x2="280" y2="320"/>
+    <line x1="520" y1="320" x2="580" y2="320"/>
+  </g>
+  <g fill="#64748b" font-family="sans-serif" font-size="26" text-anchor="middle">
+    <text x="250" y="45">R1</text>
+    <text x="550" y="45">R2</text>
+    <text x="220" y="92">+</text>
+    <text x="280" y="92">−</text>
+    <text x="520" y="92">+</text>
+    <text x="580" y="92">−</text>
+    <text x="250" y="420">loop1</text>
+    <text x="550" y="420">loop2</text>
   </g>
 </svg>

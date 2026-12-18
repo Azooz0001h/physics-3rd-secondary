@@ -10,10 +10,14 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/content.config.ts          → frontmatter schema (source of truth)
 - src/pages/index.astro + src/pages/en/index.astro → homepages (manual i18n duplication)
 - src/pages/lessons/[slug].astro + src/pages/en/lessons/[slug].astro → lesson routes
+- src/pages/story/chapter-01.astro + src/pages/en/story/chapter-01.astro → 12-page illustrated story reader (ar/en)
+- src/components/StoryEntry.astro → "Illustrated Story" entry card in the Chapter 1 block on both homepages
+- src/data/story.ts → storyPages metadata (n, src, w, h, captionAr/En) for the 12 story pages
 - src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch, SEO, theme init, mounts SearchBox, sticky lesson TOC
 - src/components/ → components below (incl. SearchBox, Figure)
 - public/images/<lesson-slug>/ → lesson figures (use with Figure component)
 - public/images/chapter-01/ → Chapter 1 per-section visual catalog: 17 SVG diagrams (current-flow, potential-hill, direction-loop, resistance-factors, ohm-vi-graph, temp-lattice, series-circuit, parallel-circuit, compound-circuit, closed-circuit-emf, terminal-voltage-cases, kirchhoff-junction, kirchhoff-loop, sign-convention, worked-example-01/02/03) + portraits (portrait-ampere/volta/kirchhoff .jpg from Wikimedia Commons, portrait-ohm.svg)
+- public/images/chapter-01-story/ → Chapter 1 story pages `page-01.jpg` … `page-12.jpg` (natural numeric order, lowercase/kebab dir, no spaces; dimensions in `src/data/story.ts`)
 - src/styles/theme.css → all colour tokens (:root light + [data-theme="dark"]), imported by LessonLayout
 - src/data/units.ts / lessons.ts / updates.ts → units tabs, homepage lesson cards, updates feed
 - tests/*.test.mjs → node:test suite for src/utils/*.ts
@@ -36,6 +40,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - UnderConstruction: lang: 'ar'|'en'
 - SearchBox: lang?: 'ar'|'en', variant?: 'header' | 'hero' (lazy-loads Pagefind UI from `${BASE_URL}pagefind/`, no props needed for indexing)
 - Figure: src, alt (required), caption?, size?: 'full' | 'half' | 'third' (default 'full'), align?: 'center' | 'start' | 'end' (default 'center'), width?, height?; base-path-safe `<figure>` with lazy image and caption, `clear: both` own-row block (no floats), collapses to full-width below 640px
+- StoryEntry: lang?: 'ar'|'en'; gradient-bordered book-icon card linking to `/story/chapter-01` (en: `/en/story/chapter-01`), with 12-page badge, bilingual title/subtitle (subtitle hidden ≤640px) and RTL-flipped logical-end arrow
 
 ## Build & Search
 - `npm run build` = `astro build && pagefind --site dist` (pagefind is the only devDependency for search; output in dist/pagefind/).
@@ -92,6 +97,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - **الصور (Figure):** أي صورة داخل الدروس تتعمل عبر `src/components/Figure.astro` بس — ممنوع مسارات صور Markdown مباشرة (بتكسر تحت base path على GitHub Pages). خزّن الصور في `public/images/<lesson-slug>/`، و`alt` إلزامي، وابعت `width`/`height` لحجز المساحة (CLS). فضّل SVG أو WebP ≤150KB. `size` (`full`/`half`/`third`) و`align` (`center`/`start`/`end`)؛ ممنوع float نهائيًا: `.fig` عليها `clear: both` و`margin: 1.5rem auto` وكل صورة في صف مستقل، والـ half/third بتتحول full-width تحت `640px`.
 - **صورة لكل قسم (Chapter 1):** كل قسم محتوى غير محذوف (مش محاكاة/اختبار/ملخص) لازم يكون فيه `<Figure>` واحد على الأقل من كتالوج `public/images/chapter-01/`، بيتحط بعد أول فقرة في القسم وقبل المعادلات؛ الـ diagrams `size="full" align="center"` والصور الشخصية `size="third" align="center"` والـ worked examples `full align="center"`. لازم `alt` و`caption` بلغة الصفحة + `width`/`height` مطابقين لأبعاد الأصل. الصور المنزّلة من Wikimedia Commons لازم credit "Public domain / Wikimedia Commons". الكتالوج: lesson-01 → current-flow/potential-hill/direction-loop/resistance-factors/temp-lattice/ohm-vi-graph/worked-example-01 + portrait-ampere/volta/ohm؛ lesson-02 → series/parallel/compound-circuit، closed-circuit-emf، terminal-voltage-cases، worked-example-02؛ lesson-03 → kirchhoff-junction، kirchhoff-loop، sign-convention، worked-example-03 + portrait-kirchhoff.
 - **قواعد رسم SVG (chapter-01):** `viewBox="0 0 800 450"` بخلفية شفافة؛ الأسلاك `#3b82f6` عرض 6، الـ accent `#f59e0b`، والنصوص `#64748b` font-size 26 sans-serif `text-anchor="middle"`. النصوص فقط في الـ lane العلوي `y=45` أو السفلي `y=420` أو داخل فراغ الحلقة بعيد >=40px عن أي سلك/عنصر؛ مقاومة = rect 90×44 متمركز على السلك، بطارية = خطين متوازيين (طويل 40 وقصير 20) عموديين على السلك، ورؤوس الأسهم عبر `<marker ... orient="auto">`. ممنوع أي نص يتقاطع مع سلك أو صندوق أو سهم — اعمل تحقق رقمي للإحداثيات قبل الكتابة.
+- **القصة المصورة (Chapter 1 Story):** صورها في `public/images/chapter-01-story/page-01.jpg … page-12.jpg` بترتيب رقمي طبيعي (lowercase kebab dir، بدون مسافات)؛ أي صور جديدة تتسمى `page-NN.<ext>` وتتسجل `n/src/w/h/captionAr/captionEn` في `src/data/story.ts`. الراوتر `/story/chapter-01` (ar) و`/en/story/chapter-01` (en) بيستخدم `LessonLayout lessonNumber={0} totalLessons={12}`؛ `StoryEntry` في الرئيسيتين جوه بلوك الفصل الأول بعد شبكة دروس الفصل الأول وقبل عنوان الفصل الثاني. الراوتر فيه `.story-bar` sticky تحت الهيدر (عنوان + عداد "صفحة N / 12" / "Page N of 12" + شريط تقدم + أزرار السابق/التالي + لينك الرئيسية)، 12 `<figure id="page-N">` بصور `loading="lazy" decoding="async"` بأبعاد صريحة و`alt` بلغة الصفحة، والتنقل بـ IntersectionObserver + كيبورد (ArrowLeft/ArrowRight بيتقلبوا في RTL) + تحديث `location.hash` عبر `replaceState` من غير jump؛ الصور full-content-width على 320px بدون horizontal body scroll.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

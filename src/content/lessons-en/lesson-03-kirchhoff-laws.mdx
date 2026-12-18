@@ -26,7 +26,7 @@ In simple circuits containing one source and resistors connected in series or pa
 
 Ohm's Law alone is not sufficient, so **Gustav Kirchhoff** introduced two general laws applicable to any electrical network regardless of complexity, based on **conservation of electric charge** and **conservation of energy**.
 
-<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="Electrical network with two sources V_B1 and V_B2, resistors R1, R2, R3, a junction, two loops, current arrows and a traversal direction" caption="A complex network with two sources and two loops: why Kirchhoff needs two general laws" size="half" align="float-end" width={800} height={450} />
+<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="Electrical network with two sources V_B1 and V_B2, resistors R1, R2, R3, a junction, two loops, current arrows and a traversal direction" caption="A complex network with two sources and two loops: why Kirchhoff needs two general laws" width={800} height={450} size="full" align="center" />
 
 ---
 
@@ -44,8 +44,8 @@ $$\sum I = 0 \quad \text{or} \quad \sum I_{in} = \sum I_{out}$$
 ### Illustrative example:
 At a junction through which currents $I_1$ and $I_2$ enter, and $I_3$ and $I_4$ leave:
 
-<Figure src="images/chapter-01/kirchhoff-junction.svg" alt="Junction node with two incoming currents I1 and I2 and two outgoing currents I3 and I4 with the rule sum I_in = sum I_out" caption="Kirchhoff's First Law: the sum of currents entering a junction equals the sum of currents leaving it" size="half" align="float-end" width={800} height={450} />
-<Figure src="images/chapter-01/portrait-kirchhoff.jpg" alt="Portrait of Gustav Robert Kirchhoff" caption="Gustav Robert Kirchhoff (1824–1887) — Public domain / Wikimedia Commons" size="third" align="float-start" width={500} height={705} />
+<Figure src="images/chapter-01/kirchhoff-junction.svg" alt="Junction node with two incoming currents I1 and I2 and two outgoing currents I3 and I4 with the rule sum I_in = sum I_out" caption="Kirchhoff's First Law: the sum of currents entering a junction equals the sum of currents leaving it" width={800} height={450} size="full" align="center" />
+<Figure src="images/chapter-01/portrait-kirchhoff.jpg" alt="Portrait of Gustav Robert Kirchhoff" caption="Gustav Robert Kirchhoff (1824–1887) — Public domain / Wikimedia Commons" width={500} height={705} size="third" align="center" />
 
 $$I_1 + I_2 - I_3 - I_4 = 0$$
 $$\therefore I_1 + I_2 = I_3 + I_4$$
@@ -81,12 +81,12 @@ $$\sum V = 0$$
    - **Positive (+):** if the direction of traversal is **opposite** to the current direction (potential rise).
    - **Negative (-):** if the direction of traversal is **the same** as the current direction (potential drop).
 
-<Figure src="images/chapter-01/sign-convention.svg" alt="Sign conventions for resistor IR and battery EMF when loop traversal is with or opposite to current" caption="Sign convention in Kirchhoff's Second Law for resistors and sources" size="half" align="float-end" width={800} height={450} />
+<Figure src="images/chapter-01/sign-convention.svg" alt="Sign conventions for resistor IR and battery EMF when loop traversal is with or opposite to current" caption="Sign convention in Kirchhoff's Second Law for resistors and sources" width={800} height={450} size="full" align="center" />
 
 ### Direction of loop traversal:
 The loop can be traversed clockwise or counterclockwise; the result is the same in both cases.
 
-<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="Two closed loops with sources V_B1 and V_B2, resistors R1, R2, R3, a traversal direction arrow and +/− sign marks across elements" caption="Applying Kirchhoff's Second Law to two loops with a chosen traversal direction" size="half" align="float-end" width={800} height={450} />
+<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="Two closed loops with sources V_B1 and V_B2, resistors R1, R2, R3, a traversal direction arrow and +/− sign marks across elements" caption="Applying Kirchhoff's Second Law to two loops with a chosen traversal direction" width={800} height={450} size="full" align="center" />
 
 <InteractiveFormula lang="en"
   formula="V_1 + V_2 + ... + V_n = 0"
@@ -110,7 +110,7 @@ The loop can be traversed clockwise or counterclockwise; the result is the same 
 ### Example (1): Circuit with two sources and resistors (pages 14-15)
 In the figure, there are two batteries $V_{B1} = 6\,\text{V}$ and $V_{B2} = 12\,\text{V}$, and resistors $R_1 = 10\,\Omega$, $R_2 = 5\,\Omega$, $R_3 = 5\,\Omega$. Calculate the currents $I_1, I_2, I_3$.
 
-<Figure src="images/chapter-01/worked-example-03.svg" alt="Example 1 circuit: two batteries 6 V and 12 V and resistors 10, 5 and 5 ohms, giving I1 = 0, I2 = 1.2 A and I3 = 1.2 A" caption="Example (1): a two-source circuit with 6 V and 12 V batteries and 10 Ω, 5 Ω, 5 Ω resistors" width={800} height={450} />
+<Figure src="images/chapter-01/worked-example-03.svg" alt="Example 1 circuit: two batteries 6 V and 12 V and resistors 10, 5 and 5 ohms, giving I1 = 0, I2 = 1.2 A and I3 = 1.2 A" caption="Example (1): a two-source circuit with 6 V and 12 V batteries and 10 Ω, 5 Ω, 5 Ω resistors" width={800} height={450} size="full" align="center" />
 
 **Solution:**
 **Step 1:** Choose the current directions (as in the figure).
@@ -303,7 +303,7 @@ A circuit contains three batteries and four resistors. Using Kirchhoff's laws, f
 | 6 | **Algebra**: use substitution, elimination, or determinants (Cramer's Rule). |
 | 7 | **Interpret the results**: a negative sign means the current is opposite to the assumed direction. |
 
-<Figure src="images/chapter-01/sign-convention.svg" alt="Sign reminder for resistor IR and battery EMF when loop traversal is with or opposite to current" caption="Reminder: follow the sign conventions for V_B and IR when applying the loop law" size="half" align="float-end" width={800} height={450} />
+<Figure src="images/chapter-01/sign-convention.svg" alt="Sign reminder for resistor IR and battery EMF when loop traversal is with or opposite to current" caption="Reminder: follow the sign conventions for V_B and IR when applying the loop law" width={800} height={450} size="full" align="center" />
 
 ---
 

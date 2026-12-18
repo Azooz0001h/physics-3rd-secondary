@@ -2,7 +2,7 @@
 interface Props {
   src: string; alt: string; caption?: string
   size?: 'full' | 'half' | 'third'
-  align?: 'center' | 'start' | 'end' | 'float-start' | 'float-end'
+  align?: 'center' | 'start' | 'end'
   width?: number; height?: number
 }
 const { src, alt, caption, size = 'full', align = 'center', width, height } = Astro.props
@@ -14,7 +14,7 @@ const url = src.startsWith('http') || src.startsWith('/') ? src : `${base}/${src
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <style>
-  .fig { margin: 1.25rem auto; }
+  .fig { clear: both; margin: 1.5rem auto; }
   .fig img { max-width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: var(--surface, #fff); }
   .fig-full { width: 100%; }
   .fig-half { width: 50%; }
@@ -22,11 +22,8 @@ const url = src.startsWith('http') || src.startsWith('/') ? src : `${base}/${src
   .fig-center { margin-inline: auto; }
   .fig-start { margin-inline-end: auto; }
   .fig-end { margin-inline-start: auto; }
-  .fig-float-start { float: inline-start; margin-inline-end: 1rem; }
-  .fig-float-end { float: inline-end; margin-inline-start: 1rem; }
   figcaption { font-size: .85rem; color: var(--muted, #64748b); text-align: center; margin-top: .4rem; }
   @media (max-width: 640px) {
     .fig-half, .fig-third { width: 100%; }
-    .fig-float-start, .fig-float-end { float: none; margin-inline: 0; }
   }
 </style>

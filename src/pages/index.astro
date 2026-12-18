@@ -5,6 +5,7 @@ import UnitTabs from '../components/UnitTabs.astro'
 import UnderConstruction from '../components/UnderConstruction.astro'
 import UpdatesBar from '../components/UpdatesBar.astro'
 import FeedbackForm from '../components/FeedbackForm.astro'
+import StoryEntry from '../components/StoryEntry.astro'
 import { lessons } from '../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const lessonSlugs = lessons.map(l => l.slug).join(',')
@@ -39,6 +40,8 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
             </a>
           ))}
         </div>
+
+        <StoryEntry lang="ar" />
 
         <h3 class="unit-title">🧲 الفصل الثاني: التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي <span class="page-ref">(ص 25)</span></h3>
         <div class="lessons-grid">

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Compound circuit with R1 and R2 in parallel, in series with R3 and a battery, reducing to R equivalent">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 125 H 240"/><path d="M500 125 H 670"/>
+    <path d="M240 85 H 330 L 345 69 L 365 101 L 385 69 L 405 101 L 420 85 H 500"/>
+    <path d="M240 165 H 330 L 345 149 L 365 181 L 385 149 L 405 181 L 420 165 H 500"/>
+    <path d="M240 85 V 165"/><path d="M500 85 V 165"/>
+    <path d="M130 125 V 335 H 400"/><path d="M422 335 H 670 V 210 L 686 200 L 654 185 L 686 170 L 654 155 L 686 140 L 670 130 V 125"/>
+    <line x1="400" y1="310" x2="400" y2="360"/><line x1="422" y1="320" x2="422" y2="350"/>
+  </g>
+  <circle cx="240" cy="125" r="8" fill="#3b82f6"/><circle cx="500" cy="125" r="8" fill="#3b82f6"/>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="260" y1="405" x2="330" y2="405"/>
+    <line x1="540" y1="405" x2="470" y2="405"/>
+  </g>
+  <g fill="#64748b" font-family="sans-serif" font-size="28">
+    <text x="370" y="62" text-anchor="middle">R₁</text>
+    <text x="370" y="207" text-anchor="middle">R₂</text>
+    <text x="705" y="235">R₃</text>
+    <text x="445" y="300">V_B</text>
+    <text x="400" y="438" text-anchor="middle">R_eq</text>
+  </g>
+</svg>

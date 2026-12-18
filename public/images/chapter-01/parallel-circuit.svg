@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Parallel circuit with three branches R1, R2, R3 and equal voltage brackets">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 105 V 345"/><path d="M630 105 V 345"/>
+    <path d="M170 125 H 350 L 365 109 L 385 141 L 405 109 L 425 141 L 445 109 L 460 125 H 630"/>
+    <path d="M170 225 H 350 L 365 209 L 385 241 L 405 209 L 425 241 L 445 209 L 460 225 H 630"/>
+    <path d="M170 325 H 350 L 365 309 L 385 341 L 405 309 L 425 341 L 445 309 L 460 325 H 630"/>
+  </g>
+  <circle cx="170" cy="225" r="10" fill="#3b82f6"/><circle cx="630" cy="225" r="10" fill="#3b82f6"/>
+  <g stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M170 85 V 73 H 630 V 85"/><path d="M170 365 V 377 H 630 V 365"/>
+  </g>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="210" y1="125" x2="300" y2="125"/>
+    <line x1="210" y1="225" x2="300" y2="225"/>
+    <line x1="210" y1="325" x2="300" y2="325"/>
+    <line x1="630" y1="225" x2="735" y2="225"/>
+  </g>
+  <g fill="#64748b" font-family="sans-serif" font-size="28">
+    <text x="405" y="100" text-anchor="middle">R₁</text>
+    <text x="405" y="200" text-anchor="middle">R₂</text>
+    <text x="405" y="300" text-anchor="middle">R₃</text>
+    <text x="255" y="105" text-anchor="middle">I₁</text>
+    <text x="255" y="205" text-anchor="middle">I₂</text>
+    <text x="255" y="305" text-anchor="middle">I₃</text>
+    <text x="400" y="60" text-anchor="middle">V</text>
+    <text x="400" y="410" text-anchor="middle">V</text>
+    <text x="755" y="235" text-anchor="middle">I</text>
+    <text x="140" y="208" text-anchor="middle">A</text>
+    <text x="665" y="208" text-anchor="middle">B</text>
+    <text x="400" y="442" text-anchor="middle" font-size="25">I = I₁ + I₂ + I₃</text>
+  </g>
+</svg>

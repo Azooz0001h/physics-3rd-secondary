@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Worked example 2: three series resistors 25, 70 and 85 ohms across 45 volts giving 0.25 ampere">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 130 H 190 L 205 114 L 225 146 L 245 114 L 265 146 L 280 130 H 330 L 345 114 L 365 146 L 385 114 L 405 146 L 420 130 H 470 L 485 114 L 505 146 L 525 114 L 545 146 L 560 130 H 720 V 350 H 422"/>
+    <path d="M80 130 V 350 H 400"/>
+    <line x1="400" y1="320" x2="400" y2="380"/><line x1="422" y1="332" x2="422" y2="368"/>
+  </g>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="80" y1="300" x2="80" y2="215"/>
+    <line x1="720" y1="215" x2="720" y2="300"/>
+  </g>
+  <g fill="#64748b" font-family="sans-serif" font-size="28" text-anchor="middle">
+    <text x="400" y="42">R = 180 Ω</text>
+    <text x="230" y="82">R₁=25Ω</text>
+    <text x="370" y="82">R₂=70Ω</text>
+    <text x="510" y="82">R₃=85Ω</text>
+    <text x="230" y="190">V₁=6.25V</text>
+    <text x="370" y="190">V₂=17.5V</text>
+    <text x="510" y="190">V₃=21.25V</text>
+    <text x="400" y="272" font-size="32">I = 0.25 A</text>
+    <text x="411" y="420">V_B = 45 V</text>
+  </g>
+</svg>

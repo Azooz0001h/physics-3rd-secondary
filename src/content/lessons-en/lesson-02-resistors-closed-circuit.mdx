@@ -14,6 +14,7 @@ import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 import VideoEmbed from '../../components/VideoEmbed.astro'
+import Figure from '../../components/Figure.astro'
 
 ## Quick summary (video + slides)
 
@@ -57,6 +58,9 @@ import VideoEmbed from '../../components/VideoEmbed.astro'
 />
 
 - **Purpose:** To obtain a **large equivalent resistance** from a group of small resistors.
+
+<Figure src="images/chapter-01/series-circuit.svg" alt="Series circuit with a battery and three resistors R1, R2, R3 with equal-current arrows and voltage brackets" caption="Series connection: same current and divided potential differences" size="half" align="float-end" width={800} height={450} />
+
 - **Characteristics of series connection:**
   1. **Current intensity:** Is the same in all resistors and in the external circuit:
      $$I_{\text{total}} = I_1 = I_2 = I_3$$
@@ -85,6 +89,9 @@ import VideoEmbed from '../../components/VideoEmbed.astro'
 ### B. Parallel Connection
 
 - **Purpose:** To obtain a **small equivalent resistance** from a group of large resistors, so that the larger part of the total current passes through the smaller resistance.
+
+<Figure src="images/chapter-01/parallel-circuit.svg" alt="Parallel circuit with two nodes and three branches R1, R2, R3 with equal-voltage brackets and branch current arrows" caption="Parallel connection: same voltage and current divided among branches" size="half" align="float-end" width={800} height={450} />
+
 - **Characteristics of parallel connection:**
   1. **Potential difference:** Is constant and equal across all resistors and across the whole group:
      $$V_{\text{total}} = V_1 = V_2 = V_3 = V$$
@@ -122,6 +129,8 @@ import VideoEmbed from '../../components/VideoEmbed.astro'
 ### C. Compound Connection (Series and Parallel)
 
 When a circuit contains resistors connected both in series and in parallel, calculate the equivalent resistance step by step:
+
+<Figure src="images/chapter-01/compound-circuit.svg" alt="Compound circuit: R1 and R2 in parallel, then in series with R3 and a battery, with reduction arrows to R_eq" caption="Compound connection: reduce the parallel group first, then add the series resistor" size="half" align="float-end" width={800} height={450} />
 1. Calculate the equivalent resistance of the parallel group first.
 2. Then add it to the resistors connected in series with it.
 
@@ -158,6 +167,8 @@ When a circuit contains resistors connected both in series and in parallel, calc
 - **Electromotive force of a cell ($V_B$ or e.m.f):** It is the total work done to transfer a quantity of electric charge of $1\text{ C}$ through the whole electric circuit (outside and inside the cell).
 - **Internal resistance of the cell ($r$):** It is the resistance encountered by the electric current inside the source itself.
 
+<Figure src="images/chapter-01/closed-circuit-emf.svg" alt="Closed circuit showing a battery box with EMF V_B and internal resistance r, external resistance R' and terminal voltage V" caption="Ohm's law for a closed circuit: EMF V_B, internal resistance r and terminal voltage V" size="half" align="float-end" width={800} height={450} />
+
 ### A. Mathematical form of Ohm's Law for a closed circuit
 
 When a circuit is closed containing an equivalent external resistance $R'$, a source with electromotive force $V_B$, and internal resistance $r$:
@@ -189,6 +200,8 @@ $$\text{Current intensity in a circuit} = \frac{\text{Total electromotive force}
 
 From the figure, we find that:
 
+<Figure src="images/chapter-01/terminal-voltage-cases.svg" alt="Four terminal voltage cases: open V=V_B, loaded V=V_B−Ir, charging V=V_B+Ir, and short circuit I=V_B/r with V=0" caption="Cases of terminal voltage across a cell" width={800} height={450} />
+
 $$V = V_B - I r$$
 
 Where $V$ is the potential difference across the terminals of the cell (terminal voltage).
@@ -206,6 +219,8 @@ Where $V$ is the potential difference across the terminals of the cell (terminal
 Three resistors of $25\,\Omega$, $70\,\Omega$, and $85\,\Omega$ are connected in series with a battery of EMF $45\,\text{V}$, neglecting the internal resistance of the battery. Calculate:
 (a) The current intensity passing through each of the three resistors.
 (b) The potential difference across each resistor.
+
+<Figure src="images/chapter-01/worked-example-02.svg" alt="Example 1 circuit: three series resistors 25, 70 and 85 ohms with a 45 V battery, current 0.25 A and voltages 6.25, 17.5 and 21.25 V" caption="Example (1): three series resistors, R = 180 Ω and I = 0.25 A" width={800} height={450} />
 
 **Solution:**
 

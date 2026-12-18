@@ -12,6 +12,7 @@ import InteractiveQuiz from '../../components/InteractiveQuiz.astro'
 import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
+import Figure from '../../components/Figure.astro'
 
 # قانونا كيرشوف وتطبيقاتهما
 
@@ -23,6 +24,8 @@ import VideoScript from '../../components/VideoScript.astro'
 - عقد ودوائر متعددة
 
 لا يكفي قانون أوم وحده، لذا قدّم **جوستاف كيرشوف (Gustav Kirchhoff)** قانونين عامين ينطبقان على أي شبكة كهربية مهما كان تعقيدها، ويعتمدان على **حفظ الشحنة الكهربية** و**حفظ الطاقة**.
+
+<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="شبكة كهربية بها مصدران V_B1 وV_B2 ومقاومات R1 وR2 وR3 مع عقدة ودائرتين وأسهم للتيار واتجاه الدوران" caption="شبكة كهربية معقدة بمصدرين ودائرتين: لماذا نحتاج إلى قانوني كيرشوف" size="half" align="float-end" width={800} height={450} />
 
 ---
 
@@ -39,6 +42,10 @@ $$\sum I = 0 \quad \text{أو} \quad \sum I_{in} = \sum I_{out}$$
 
 ### مثال توضيحي:
 في عقدة تمر بها التيارات $I_1$ و $I_2$ داخلة، و $I_3$ و $I_4$ خارجة:
+
+<Figure src="images/chapter-01/kirchhoff-junction.svg" alt="عقدة لها تياران داخلان I1 وI2 وتياران خارجان I3 وI4 مع القانون ΣI_in = ΣI_out" caption="قانون كيرشوف الأول: مجموع التيارات الداخلة إلى العقدة يساوي مجموع التيارات الخارجة منها" size="half" align="float-end" width={800} height={450} />
+<Figure src="images/chapter-01/portrait-kirchhoff.jpg" alt="صورة جوستاف روبرت كيرشوف" caption="جوستاف روبرت كيرشوف (1824–1887) — Public domain / Wikimedia Commons" size="third" align="float-start" width={500} height={705} />
+
 $$I_1 + I_2 - I_3 - I_4 = 0$$
 $$\therefore I_1 + I_2 = I_3 + I_4$$
 
@@ -73,8 +80,12 @@ $$\sum V = 0$$
    - **موجبة (+):** إذا كان اتجاه الدوران **معاكسًا** لاتجاه التيار (ارتفاع في الجهد).
    - **سالبة (-):** إذا كان اتجاه الدوران **في نفس** اتجاه التيار (هبوط في الجهد).
 
+<Figure src="images/chapter-01/sign-convention.svg" alt="قواعد الإشارة لفرق الجهد IR والقوة الدافعة EMF عند الدوران مع التيار أو عكسه" caption="قواعد الإشارة في قانون كيرشوف الثاني لكل من المقاومة والمصدر" size="half" align="float-end" width={800} height={450} />
+
 ### اتجاه الدوران:
 يمكن أن يكون اتجاه الدوران في الدائرة المغلقة مع عقارب الساعة أو عكسها، والنتيجة واحدة في الحالتين.
+
+<Figure src="images/chapter-01/kirchhoff-loop.svg" alt="دائرتان مغلقتان بمصدرين V_B1 وV_B2 ومقاومات R1 وR2 وR3 مع سهم لاتجاه الدوران وإشارات + و− على العناصر" caption="تطبيق قانون كيرشوف الثاني على دائرتين مغلقتين باتجاه دوران محدد" size="half" align="float-end" width={800} height={450} />
 
 <InteractiveFormula
   formula="V_1 + V_2 + ... + V_n = 0"
@@ -97,6 +108,8 @@ $$\sum V = 0$$
 
 ### مثال (١): دائرة ذات مصدرين ومقاومات (صفحة ١٤-١٥)
 في الشكل، يوجد عمودان $V_{B1} = 6\,\text{V}$ و $V_{B2} = 12\,\text{V}$، ومقاومات $R_1 = 10\,\Omega$، $R_2 = 5\,\Omega$، $R_3 = 5\,\Omega$. احسب التيارات $I_1, I_2, I_3$.
+
+<Figure src="images/chapter-01/worked-example-03.svg" alt="دائرة المثال الأول: بطاريتان 6 فولت و12 فولت ومقاومات 10 و5 و5 أوم والنتيجة I1 = 0 وI2 = 1.2 وI3 = 1.2 أمبير" caption="المثال (١): دائرة بمصدرين 6 V و12 V ومقاومات 10 Ω و5 Ω و5 Ω" width={800} height={450} />
 
 **الحل:**
 **الخطوة 1:** نختار اتجاهات التيارات (كما في الشكل).
@@ -288,6 +301,8 @@ $$I_2 = I_4 = \frac{12}{30} = 0.4\,\text{A}$$
 | 5 | **الإشارات**: التزم بقواعد الإشارة لقيم $V_B$ و $IR$ بدقة. |
 | 6 | **حل الجبر**: بالتعويض أو الحذف أو المحددات (Cramer's Rule). |
 | 7 | **تفسير النتائج**: الإشارة السالبة تعني أن التيار في عكس الاتجاه المفترض. |
+
+<Figure src="images/chapter-01/sign-convention.svg" alt="تذكير بقواعد الإشارة لفرق الجهد IR والقوة الدافعة EMF عند الدوران مع التيار أو عكسه" caption="تذكير: التزم بقواعد إشارة V_B وIR عند تطبيق قانون الدوائر" size="half" align="float-end" width={800} height={450} />
 
 ---
 

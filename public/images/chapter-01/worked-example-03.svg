@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Worked example 3: two-source circuit with 6 V and 12 V batteries and currents I1 0 A, I2 1.2 A, I3 1.2 A">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+  </defs>
+  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 110 H 205 L 220 94 L 240 126 L 260 94 L 280 126 L 295 110 H 400"/>
+    <path d="M400 110 H 515 L 530 94 L 550 126 L 570 94 L 590 126 L 605 110 H 710"/>
+    <path d="M90 110 V 350 H 235"/><path d="M255 350 H 400"/><path d="M400 350 H 545"/><path d="M565 350 H 710 V 110"/>
+    <line x1="235" y1="320" x2="235" y2="380"/><line x1="255" y1="332" x2="255" y2="368"/>
+    <line x1="545" y1="320" x2="545" y2="380"/><line x1="565" y1="332" x2="565" y2="368"/>
+    <path d="M400 110 V 185 L 416 195 L 384 210 L 416 225 L 384 240 L 416 255 L 400 265 V 350"/>
+  </g>
+  <circle cx="400" cy="110" r="9" fill="#3b82f6"/>
+  <g stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+    <line x1="115" y1="110" x2="175" y2="110"/>
+    <line x1="685" y1="110" x2="625" y2="110"/>
+    <line x1="400" y1="145" x2="400" y2="180"/>
+  </g>
+  <g fill="#64748b" font-family="sans-serif" font-size="28" text-anchor="middle">
+    <text x="245" y="72">R₁ = 10 Ω</text>
+    <text x="555" y="72">R₂ = 5 Ω</text>
+    <text x="430" y="175">R₃ = 5 Ω</text>
+    <text x="245" y="235">I₁ = 0 A</text>
+    <text x="555" y="235">I₂ = 1.2 A</text>
+    <text x="400" y="305">I₃ = 1.2 A</text>
+    <text x="245" y="418">6 V</text>
+    <text x="555" y="418">12 V</text>
+    <text x="430" y="142">A</text>
+  </g>
+</svg>

@@ -1,0 +1,445 @@
+---
+import LessonLayout from '../../layouts/LessonLayout.astro'
+import { storyPages } from '../../data/story.ts'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const isEn = false
+const total = storyPages.length
+const title = isEn ? 'Chapter 1 Illustrated Story' : 'القصة المصورة للفصل الأول'
+const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية'
+---
+<LessonLayout title={title} description="القصة المصورة للفصل الأول: 12 صفحة مرسومة تشرح مفاهيم التيار الكهربي وقانون أوم وقانونا كيرشوف كقصة." lessonNumber={0} totalLessons={total} unit={unit} lang="ar">
+  <section class="story-reader" data-story-reader data-total={total} data-en="false" dir="rtl">
+    <header class="story-head">
+      <h1>{title}</h1>
+      <p>اتفرج على مفاهيم الفصل الأول كقصة مصورة من 12 صفحة — استخدم الأسهم أو الأزرار للتنقل بين الصفحات.</p>
+    </header>
+
+    <div class="story-bar" data-story-bar>
+      <div class="story-bar-row">
+        <span class="story-bar-title">{title}</span>
+        <span class="story-counter" data-story-counter aria-live="polite">صفحة 1 / {total}</span>
+        <div class="story-controls">
+          <button type="button" class="story-btn" data-story-prev aria-label="الصفحة السابقة">السابق</button>
+          <button type="button" class="story-btn" data-story-next aria-label="الصفحة التالية">التالي</button>
+        </div>
+        <a class="story-home" href={`${base}/`}>الرئيسية</a>
+      </div>
+      <div class="story-progress" data-story-progress role="progressbar" aria-label="تقدم القراءة" aria-valuemin="1" aria-valuemax={total} aria-valuenow="1">
+        <div class="story-progress-fill" data-story-fill></div>
+      </div>
+    </div>
+
+    <div class="story-pages" data-story-pages>
+      {storyPages.map((p) => (
+        <figure class="story-page" id={`page-${p.n}`} data-page={p.n}>
+          <span class="page-chip" aria-hidden="true">صفحة {p.n}</span>
+          <img
+            src={`${base}/${p.src}`}
+            width={p.w}
+            height={p.h}
+            loading="lazy"
+            decoding="async"
+            alt={`صفحة ${p.n} من القصة المصورة للفصل الأول`}
+          />
+          {p.captionAr && <figcaption>{p.captionAr}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+</LessonLayout>
+
+<script>
+  (function () {
+    const reader = document.querySelector('[data-story-reader]') as HTMLElement | null
+    if (!reader) return
+    const pages = Array.from(reader.querySelectorAll<HTMLElement>('.story-page'))
+    const total = pages.length
+    if (!total) return
+    const isEn = reader.dataset.en === 'true'
+    const bar = reader.querySelector<HTMLElement>('[data-story-bar]')
+    const counter = reader.querySelector<HTMLElement>('[data-story-counter]')
+    const progress = reader.querySelector<HTMLElement>('[data-story-progress]')
+    const fill = reader.querySelector<HTMLElement>('[data-story-fill]')
+    const prevBtn = reader.querySelector<HTMLButtonElement>('[data-story-prev]')
+    const nextBtn = reader.querySelector<HTMLButtonElement>('[data-story-next]')
+    const header = document.querySelector<HTMLElement>('.site-header')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    let current = 0
+    let topOffset = 0
+    let goingTo: number | null = null
+    let lockTimer = 0
+
+    function measure() {
+      const headerH = header ? header.getBoundingClientRect().height : 0
+      if (bar) {
+        bar.style.top = `${Math.round(headerH)}px`
+        topOffset = headerH + bar.offsetHeight
+      } else {
+        topOffset = headerH
+      }
+      pages.forEach((p) => {
+        p.style.scrollMarginTop = `${Math.round(topOffset + 12)}px`
+      })
+    }
+
+    function counterText(n: number) {
+      return isEn ? `Page ${n} of ${total}` : `صفحة ${n} / ${total}`
+    }
+
+    function setCurrent(n: number) {
+      n = Math.max(1, Math.min(total, n))
+      if (n === current) return
+      current = n
+      if (counter) counter.textContent = counterText(n)
+      if (progress) progress.setAttribute('aria-valuenow', String(n))
+      if (fill) fill.style.width = `${(n / total) * 100}%`
+      if (prevBtn) prevBtn.disabled = n <= 1
+      if (nextBtn) nextBtn.disabled = n >= total
+      const hash = `#page-${n}`
+      if (window.location.hash !== hash) {
+        try {
+          history.replaceState(null, '', hash)
+        } catch {
+          window.location.hash = hash
+        }
+      }
+    }
+
+    function initCurrent(n: number) {
+      current = 0
+      setCurrent(n)
+    }
+
+    function atBottom() {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    }
+
+    function pageAtLine() {
+      const line = topOffset + 24
+      let best = 1
+      for (const p of pages) {
+        if (p.getBoundingClientRect().top <= line) best = Number(p.dataset.page || 1)
+        else break
+      }
+      return best
+    }
+
+    function syncFromScroll() {
+      if (goingTo !== null) return
+      const n = atBottom() ? total : pageAtLine()
+      if (n !== current) setCurrent(n)
+      else if (!window.location.hash || !window.location.hash.startsWith('#page-')) {
+        setCurrent(n)
+      }
+    }
+
+    let raf = 0
+    function scheduleSync() {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        syncFromScroll()
+      })
+    }
+
+    function goTo(n: number) {
+      n = Math.max(1, Math.min(total, n))
+      setCurrent(n)
+      const target = pages[n - 1]
+      if (!target) return
+      goingTo = n
+      window.clearTimeout(lockTimer)
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+      lockTimer = window.setTimeout(() => {
+        goingTo = null
+        syncFromScroll()
+      }, reduced ? 0 : 700)
+    }
+
+    let io: IntersectionObserver | null = null
+    function observe() {
+      if (!('IntersectionObserver' in window)) return
+      if (io) io.disconnect()
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) scheduleSync()
+        },
+        { rootMargin: `-${Math.round(topOffset + 8)}px 0px -55% 0px`, threshold: 0 }
+      )
+      pages.forEach((p) => io && io.observe(p))
+    }
+
+    function remeasure() {
+      measure()
+      observe()
+    }
+
+    remeasure()
+    window.addEventListener('resize', remeasure)
+    if ('ResizeObserver' in window && header) {
+      new ResizeObserver(remeasure).observe(header)
+    }
+
+    prevBtn?.addEventListener('click', () => goTo(current - 1))
+    nextBtn?.addEventListener('click', () => goTo(current + 1))
+
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
+        const target = e.target as HTMLElement | null
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+        const forward = isEn ? e.key === 'ArrowRight' : e.key === 'ArrowLeft'
+        e.preventDefault()
+        goTo(forward ? current + 1 : current - 1)
+      },
+      { passive: false }
+    )
+
+    window.addEventListener('scroll', scheduleSync, { passive: true })
+    window.addEventListener('hashchange', () => {
+      const m = /^#page-(\d+)$/.exec(window.location.hash)
+      if (m) goTo(Number(m[1]))
+    })
+
+    const hashMatch = /^#page-(\d+)$/.exec(window.location.hash)
+    if (hashMatch) {
+      const n = Math.max(1, Math.min(total, Number(hashMatch[1])))
+      initCurrent(n)
+      const target = pages[n - 1]
+      if (target) {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }))
+      }
+      if (!reduced) {
+        goingTo = n
+        window.clearTimeout(lockTimer)
+        lockTimer = window.setTimeout(() => {
+          goingTo = null
+          syncFromScroll()
+        }, 120)
+      }
+    } else {
+      initCurrent(1)
+    }
+  })()
+</script>
+
+<style>
+  .story-reader {
+    text-align: start;
+    max-width: 980px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+  }
+  :global(.lesson-content > .search-box--hero) {
+    display: none;
+  }
+  .story-head {
+    margin: 0 0 1rem;
+  }
+  .story-head h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    color: var(--text-strong);
+    line-height: 1.3;
+  }
+  .story-head p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .story-bar {
+    box-sizing: border-box;
+    position: sticky;
+    top: 68px;
+    z-index: 90;
+    margin: 0 auto 1.25rem;
+    padding: 0.65rem 0.85rem 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+  .story-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .story-bar-title {
+    font-weight: 800;
+    color: var(--text-strong);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    min-width: 0;
+    margin-inline-end: auto;
+  }
+  .story-counter {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-strong);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    white-space: nowrap;
+  }
+  .story-controls {
+    display: inline-flex;
+    gap: 0.375rem;
+  }
+  .story-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .story-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary-strong);
+  }
+  .story-btn:focus-visible,
+  .story-home:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .story-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .story-home {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .story-home:hover {
+    background: var(--primary-soft);
+  }
+  .story-progress {
+    margin-top: 0.55rem;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .story-progress-fill {
+    width: 8.3333%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.2s ease;
+  }
+  .story-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .story-page {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    scroll-margin-top: 140px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .story-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  .page-chip {
+    box-sizing: border-box;
+    position: absolute;
+    top: 0.6rem;
+    inset-inline-start: 0.6rem;
+    z-index: 1;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px var(--shadow);
+  }
+  figcaption {
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .story-head h1 {
+      font-size: 1.3rem;
+    }
+    .story-bar {
+      padding: 0.45rem 0.6rem;
+    }
+    .story-bar-row {
+      gap: 0.4rem 0.6rem;
+    }
+    .story-counter {
+      padding: 0.1rem 0.5rem;
+      font-size: 0.78rem;
+    }
+    .story-progress {
+      margin-top: 0.4rem;
+    }
+    .story-bar-title {
+      flex: 1 1 0;
+      min-width: 0;
+      margin-inline-end: 0;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .story-home {
+      margin-inline-start: auto;
+    }
+    .story-btn {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+    }
+    .story-page {
+      border-radius: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story-progress-fill {
+      transition: none;
+    }
+  }
+</style>

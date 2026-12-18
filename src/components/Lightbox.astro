@@ -167,7 +167,7 @@ const labels = isEn
     function open(source: HTMLImageElement) {
       opener = source
       const alt = source.alt || ''
-      imgEl!.src = source.currentSrc || source.src
+      imgEl!.src = source.dataset.full || source.currentSrc || source.src
       imgEl!.alt = alt
       if (caption) {
         caption.textContent = alt

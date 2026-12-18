@@ -34,16 +34,23 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
       {storyPages.map((p) => (
         <figure class="story-page" id={`page-${p.n}`} data-page={p.n}>
           <span class="page-chip" aria-hidden="true">صفحة {p.n}</span>
-          <img
-            class="zoomable"
-            tabindex="0"
-            src={`${base}/${p.src}`}
-            width={p.w}
-            height={p.h}
-            loading="lazy"
-            decoding="async"
-            alt={`صفحة ${p.n} من القصة المصورة للفصل الأول`}
-          />
+          <div class="story-media">
+            <img
+              class="zoomable"
+              tabindex="0"
+              src={`${base}/${p.src800}`}
+              srcset={`${base}/${p.src800} 800w, ${base}/${p.src1600} 1600w`}
+              sizes="(max-width: 960px) 100vw, 900px"
+              width={p.w}
+              height={p.h}
+              loading={p.n === 1 ? 'eager' : 'lazy'}
+              fetchpriority={p.n === 1 ? 'high' : undefined}
+              decoding="async"
+              data-full={`${base}/${p.src1600}`}
+              alt={`صفحة ${p.n} من القصة المصورة للفصل الأول`}
+            />
+            <span class="story-loading" data-story-loading aria-hidden="true">جاري التحميل…</span>
+          </div>
           {p.captionAr && <figcaption>{p.captionAr}</figcaption>}
         </figure>
       ))}
@@ -67,6 +74,17 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
     const nextBtn = reader.querySelector<HTMLButtonElement>('[data-story-next]')
     const header = document.querySelector<HTMLElement>('.site-header')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    pages.forEach((page) => {
+      const img = page.querySelector<HTMLImageElement>('img')
+      const chip = page.querySelector<HTMLElement>('[data-story-loading]')
+      if (!img || !chip) return
+      const hideChip = () => {
+        chip.hidden = true
+      }
+      if (img.complete && img.naturalWidth > 0) hideChip()
+      else img.addEventListener('load', hideChip, { once: true })
+    })
 
     let current = 0
     let topOffset = 0
@@ -375,12 +393,36 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
     border-radius: 12px;
     overflow: hidden;
   }
+  .story-media {
+    position: relative;
+  }
   .story-page img {
     display: block;
     width: 100%;
     height: auto;
     max-width: 100%;
     cursor: zoom-in;
+  }
+  .story-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px var(--shadow);
+    pointer-events: none;
+  }
+  .story-loading[hidden] {
+    display: none;
   }
   .story-zoom-hint {
     margin: 0.35rem 0 0;

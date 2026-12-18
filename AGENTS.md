@@ -11,7 +11,8 @@ Deploy: GitHub Actions on push to main → GitHub Pages. Don't touch dist/ or .g
 - src/pages/index.astro + src/pages/en/index.astro → homepages (manual i18n duplication)
 - src/pages/lessons/[slug].astro + src/pages/en/lessons/[slug].astro → lesson routes
 - src/layouts/LessonLayout.astro → shared layout: RTL/LTR, prev/next nav, lang switch, SEO, theme init, mounts SearchBox, sticky lesson TOC
-- src/components/ → components below (incl. SearchBox)
+- src/components/ → components below (incl. SearchBox, Figure)
+- public/images/<lesson-slug>/ → lesson figures (use with Figure component)
 - src/styles/theme.css → all colour tokens (:root light + [data-theme="dark"]), imported by LessonLayout
 - src/data/units.ts / lessons.ts / updates.ts → units tabs, homepage lesson cards, updates feed
 - tests/*.test.mjs → node:test suite for src/utils/*.ts
@@ -33,6 +34,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - UnitTabs: no props (reads from src/data/units.ts)
 - UnderConstruction: lang: 'ar'|'en'
 - SearchBox: lang?: 'ar'|'en', variant?: 'header' | 'hero' (lazy-loads Pagefind UI from `${BASE_URL}pagefind/`, no props needed for indexing)
+- Figure: src, alt (required), caption?, size?: 'full' | 'half' | 'third' (default 'full'), align?: 'center' | 'start' | 'end' | 'float-start' | 'float-end' (default 'center'), width?, height?; base-path-safe `<figure>` with lazy image and caption, collapses to full-width below 640px
 
 ## Build & Search
 - `npm run build` = `astro build && pagefind --site dist` (pagefind is the only devDependency for search; output in dist/pagefind/).
@@ -86,6 +88,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - **موبايل (320–768px):** تحت `480px` الهيدر بيلتف (`.logo` 1.05rem، `.header-nav` gap .5rem) وكل عنصر تفاعلي >=44×44px (أزرار الهيدر/البحث/المظهر/اللغة، تابس الوحدات، اختيارات الكويز، أزرار النسخ والـ nav، summary/link الـ TOC، أزرار الفورم). `UnitTabs` بتعرض `shortAr`/`shortEn` تحت 480px والـ `full` label من 480px، والـ badge ظاهر دايمًا، والـ no-JS fallback لازم يستخدم `:global(html:not(.js-tabs-ready))` علشان Astro scoping ميدوسش على `.unit-tabs` نفسه. جدول `LessonSummary` جوه `.table-scroll` (`overflow-x:auto` تحت 1024px + تلميح "اسكرول الجدول ↔" تحت 640px)، جداول الـ MDX المباشرة (`article > table`) بتسكرول تحت 768px، و`mjx-container` `max-width:100%; overflow-x:auto`. لوحة بحث الهيدر متثبتة جوه الكونتيرنر تحت 768px ونتايجها بتلتف. `SimulationEmbed` `320px` عند `<=360` و`350px` عند `<=640`. أوامر `<meta name="theme-color">` light/dark في `LessonLayout`.
 - **حفظ التقدم محليًا (localStorage):** `src/utils/progress.ts` بيخزن `physics-progress` (`{[lessonId]: {completed, quiz: {score, total, at}}}`) و`physics-last-lesson`، وكل localStorage calls ملفوفة في try/catch. `InteractiveQuiz` بيحفظ النتيجة عبر `setQuizScore` ويرسل `CustomEvent("quiz-finished", {detail: {lessonId, score, total}})` لما آخر سؤال يتحل، ويعرض ملاحظة "تم حفظ النتيجة محليًا ✓". صفحة الدرس (ar/en) بتسجل آخر درس عند التحميل، فيها زر "إنهاء الدرس"/"Mark lesson complete"، وبتعمل auto-complete عند `quiz-finished`. الرئيسيتين بيضيفوا badge "✓ تم الإنهاء"/"✓ Completed" للكروت المكتملة وزر "كمّل من حيث وقفت"/"Continue where you left off" بيشاور على `getResumeLesson` (أول درس غير مكتمل، وإلا آخر درس)؛ ولو مفيش أي progress محفوظ النص بيبقى "ابدأ من الدرس 1"/"Start from Lesson 1" وبيوصل لأول درس.
 - **الرئيسية (hero عام):** الهيرو فوق التابات لازم يكون عام على الموقع كله: h2 "📚 فيزياء ٣ ثانوي" / "📚 3rd Sec Physics" + سطر واحد "منهج الفيزياء للثانوية العامة المصرية — شرح تفاعلي بالعربي والإنجليزي" / "Egyptian 3rd-secondary physics — interactive explanations in Arabic & English". ممنوع أي كلام خاص بوحدة معينة فوق التابات؛ عنوان الوحدة الأولى + وصف المنهج بيتحطوا في أول `slot="unit-1"` جوه `UnitTabs` فوق الفصول (و`slot="unit-2"` يفضل زي ما هو). ترتيب الهيرو: h2، الوصف، greeting، زر الاقتراحات، زر resume، `UpdatesBar`، `UnitTabs`.
+- **الصور (Figure):** أي صورة داخل الدروس تتعمل عبر `src/components/Figure.astro` بس — ممنوع مسارات صور Markdown مباشرة (بتكسر تحت base path على GitHub Pages). خزّن الصور في `public/images/<lesson-slug>/`، و`alt` إلزامي، وابعت `width`/`height` لحجز المساحة (CLS). فضّل SVG أو WebP ≤150KB. `size` (`full`/`half`/`third`) و`align` (`center`/`start`/`end`/`float-start`/`float-end`)؛ تحت `640px` الـ half/third والـ floats بيتحولوا full-width مع إلغاء الـ float.
 
 ## DO NOT
 - Read package-lock.json, dist/, node_modules/, .astro/ (huge, zero value)

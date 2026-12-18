@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import '../styles/theme.css'
 import SearchBox from '../components/SearchBox.astro'
+import Lightbox from '../components/Lightbox.astro'
 
 interface Props {
   title: string
@@ -178,6 +179,7 @@ const t = isEn
   <footer class="site-footer" data-pagefind-ignore>
     <p>{t.footer}</p>
   </footer>
+  <Lightbox lang={lang} />
   <script is:inline>
     if (typeof document !== 'undefined') {
       (function() {

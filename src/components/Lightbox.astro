@@ -1,0 +1,514 @@
+---
+interface Props {
+  lang?: 'ar' | 'en'
+}
+const { lang = 'ar' } = Astro.props
+const isEn = lang === 'en'
+const labels = isEn
+  ? {
+      dialog: 'Image viewer',
+      out: 'Zoom out',
+      reset: 'Reset zoom',
+      zoomIn: 'Zoom in',
+      close: 'Close image viewer',
+      hint: 'Use the buttons, mouse wheel or pinch to zoom'
+    }
+  : {
+      dialog: 'عارض الصور',
+      out: 'تصغير',
+      reset: 'إعادة ضبط التكبير',
+      zoomIn: 'تكبير',
+      close: 'إغلاق عارض الصور',
+      hint: 'استخدم الأزرار أو عجلة الماوس أو اللمس للتكبير'
+    }
+---
+<div
+  class="lb"
+  data-lightbox
+  data-lang={isEn ? 'en' : 'ar'}
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label={labels.dialog}
+  data-pagefind-ignore
+>
+  <div class="lb-backdrop" data-lb-backdrop></div>
+  <div class="lb-stage" data-lb-stage>
+    <img class="lb-img" data-lb-img alt="" draggable="false" />
+  </div>
+  <div class="lb-bottom">
+    <p class="lb-caption" data-lb-caption hidden></p>
+    <div class="lb-controls" role="group" aria-label={labels.dialog}>
+      <button type="button" class="lb-btn" data-lb-out aria-label={labels.out} title={labels.out}>
+        <span aria-hidden="true">−</span>
+      </button>
+      <button type="button" class="lb-btn lb-reset" data-lb-reset aria-label={`${labels.reset} (100%)`} title={labels.reset}>100%</button>
+      <button type="button" class="lb-btn" data-lb-in aria-label={labels.zoomIn} title={labels.zoomIn}>
+        <span aria-hidden="true">+</span>
+      </button>
+      <button type="button" class="lb-btn lb-close" data-lb-close aria-label={labels.close} title={labels.close}>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+    <p class="lb-hint">{labels.hint}</p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.querySelector<HTMLElement>('[data-lightbox]')
+    if (!overlay) return
+    const stage = overlay.querySelector<HTMLElement>('[data-lb-stage]')
+    const imgEl = overlay.querySelector<HTMLImageElement>('[data-lb-img]')
+    const caption = overlay.querySelector<HTMLElement>('[data-lb-caption]')
+    const backdrop = overlay.querySelector<HTMLElement>('[data-lb-backdrop]')
+    const outBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-out]')
+    const inBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-in]')
+    const resetBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-reset]')
+    const closeBtn = overlay.querySelector<HTMLButtonElement>('[data-lb-close]')
+    if (!stage || !imgEl || !closeBtn) return
+
+    const isEn = overlay.dataset.lang === 'en'
+    const MIN = 1
+    const MAX = 6
+    const STEP = 1.25
+    let scale = 1
+    let tx = 0
+    let ty = 0
+    let opener: HTMLImageElement | null = null
+    let dragStart: { x: number; y: number; tx: number; ty: number } | null = null
+    let pinchStart: { dist: number; mid: { x: number; y: number }; scale: number; tx: number; ty: number } | null = null
+    const pointers = new Map<number, { x: number; y: number }>()
+    let moved = false
+    let lastTap = 0
+    let lastTapPos = { x: 0, y: 0 }
+    let lastTouchTapHandled = 0
+    let scrollLocked = false
+    let prevHtmlOverflow = ''
+    let prevHtmlGutter = ''
+    let prevBodyOverflow = ''
+    let prevBodyPad = ''
+
+    function clamp() {
+      const cs = getComputedStyle(stage!)
+      const sw = stage!.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+      const sh = stage!.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+      const maxX = Math.max(0, (imgEl!.offsetWidth * scale - sw) / 2)
+      const maxY = Math.max(0, (imgEl!.offsetHeight * scale - sh) / 2)
+      tx = Math.max(-maxX, Math.min(maxX, tx))
+      ty = Math.max(-maxY, Math.min(maxY, ty))
+    }
+
+    function apply() {
+      clamp()
+      imgEl!.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`
+      const pct = Math.round(scale * 100)
+      if (resetBtn) {
+        resetBtn.textContent = `${pct}%`
+        resetBtn.setAttribute('aria-label', isEn ? `Reset zoom (${pct}%)` : `إعادة ضبط التكبير (${pct}%)`)
+      }
+      imgEl!.style.cursor = scale > 1 ? 'grab' : 'default'
+    }
+
+    function reset() {
+      scale = 1
+      tx = 0
+      ty = 0
+      apply()
+    }
+
+    function zoomTo(next: number, clientX?: number, clientY?: number) {
+      next = Math.max(MIN, Math.min(MAX, next))
+      if (Math.abs(next - scale) < 0.0001) return
+      const r = stage!.getBoundingClientRect()
+      const cx = (clientX ?? r.left + r.width / 2) - (r.left + r.width / 2)
+      const cy = (clientY ?? r.top + r.height / 2) - (r.top + r.height / 2)
+      const k = next / scale
+      tx = cx - k * (cx - tx)
+      ty = cy - k * (cy - ty)
+      scale = next
+      if (scale <= 1.0001) {
+        scale = 1
+        tx = 0
+        ty = 0
+      }
+      apply()
+    }
+
+    function lockScroll() {
+      if (scrollLocked) return
+      scrollLocked = true
+      const root = document.documentElement
+      prevHtmlOverflow = root.style.overflow
+      prevHtmlGutter = root.style.scrollbarGutter
+      prevBodyOverflow = document.body.style.overflow
+      prevBodyPad = document.body.style.paddingInlineEnd
+      const gap = window.innerWidth - root.clientWidth
+      const gutterOk = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('scrollbar-gutter', 'stable')
+      if (gutterOk) {
+        root.style.scrollbarGutter = 'stable'
+      } else if (gap > 0) {
+        document.body.style.paddingInlineEnd = `${gap}px`
+      }
+      root.style.overflow = 'hidden'
+      document.body.style.overflow = 'hidden'
+    }
+
+    function unlockScroll() {
+      if (!scrollLocked) return
+      scrollLocked = false
+      const root = document.documentElement
+      root.style.overflow = prevHtmlOverflow
+      root.style.scrollbarGutter = prevHtmlGutter
+      document.body.style.overflow = prevBodyOverflow
+      document.body.style.paddingInlineEnd = prevBodyPad
+    }
+
+    function open(source: HTMLImageElement) {
+      opener = source
+      const alt = source.alt || ''
+      imgEl!.src = source.currentSrc || source.src
+      imgEl!.alt = alt
+      if (caption) {
+        caption.textContent = alt
+        caption.hidden = !alt
+      }
+      overlay!.hidden = false
+      document.documentElement.classList.add('lb-open')
+      lockScroll()
+      reset()
+      closeBtn!.focus({ preventScroll: true })
+    }
+
+    function close() {
+      if (overlay!.hidden) return
+      overlay!.hidden = true
+      document.documentElement.classList.remove('lb-open')
+      unlockScroll()
+      pointers.clear()
+      dragStart = null
+      pinchStart = null
+      moved = false
+      imgEl!.removeAttribute('src')
+      imgEl!.alt = ''
+      if (caption) {
+        caption.textContent = ''
+        caption.hidden = true
+      }
+      const target = opener
+      opener = null
+      if (target) {
+        try {
+          target.focus({ preventScroll: true })
+        } catch {
+          target.focus()
+        }
+      }
+    }
+
+    function trapFocus(e: KeyboardEvent) {
+      const focusables = Array.from(
+        overlay!.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0)
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !overlay!.contains(active))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !overlay!.contains(active))) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null
+      const img = target?.closest<HTMLImageElement>('img.zoomable')
+      if (!img) return
+      e.preventDefault()
+      open(img)
+    })
+
+    document.addEventListener('keydown', (e) => {
+      if (overlay!.hidden) {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        const active = document.activeElement as HTMLElement | null
+        if (active && active.matches('img.zoomable')) {
+          e.preventDefault()
+          open(active as HTMLImageElement)
+        }
+        return
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        close()
+        return
+      }
+      if (e.key === 'Tab') trapFocus(e)
+    })
+
+    backdrop?.addEventListener('click', close)
+    closeBtn.addEventListener('click', close)
+    outBtn?.addEventListener('click', () => zoomTo(scale / STEP))
+    inBtn?.addEventListener('click', () => zoomTo(scale * STEP))
+    resetBtn?.addEventListener('click', reset)
+
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        if (overlay!.hidden) return
+        e.preventDefault()
+        const factor = Math.exp(-e.deltaY * 0.0015)
+        zoomTo(scale * factor, e.clientX, e.clientY)
+      },
+      { passive: false }
+    )
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (overlay!.hidden) return
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      e.preventDefault()
+      try {
+        stage.setPointerCapture(e.pointerId)
+      } catch {}
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      moved = false
+      if (pointers.size === 1) {
+        dragStart = { x: e.clientX, y: e.clientY, tx, ty }
+        pinchStart = null
+      } else if (pointers.size === 2) {
+        const [a, b] = Array.from(pointers.values())
+        pinchStart = {
+          dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+          mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+          scale,
+          tx,
+          ty
+        }
+        dragStart = null
+      }
+    })
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pointers.size === 1 && dragStart) {
+        const dx = e.clientX - dragStart.x
+        const dy = e.clientY - dragStart.y
+        if (Math.abs(dx) + Math.abs(dy) > 4) moved = true
+        if (scale > 1) {
+          tx = dragStart.tx + dx
+          ty = dragStart.ty + dy
+          apply()
+        }
+      } else if (pointers.size === 2 && pinchStart) {
+        const [a, b] = Array.from(pointers.values())
+        const dist = Math.hypot(a.x - b.x, a.y - b.y)
+        const next = Math.max(MIN, Math.min(MAX, (pinchStart.scale * dist) / pinchStart.dist))
+        const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+        const r = stage.getBoundingClientRect()
+        const cx = r.left + r.width / 2
+        const cy = r.top + r.height / 2
+        const c0 = { x: pinchStart.mid.x - cx, y: pinchStart.mid.y - cy }
+        const c1 = { x: mid.x - cx, y: mid.y - cy }
+        const k = next / pinchStart.scale
+        tx = c1.x - k * (c0.x - pinchStart.tx)
+        ty = c1.y - k * (c0.y - pinchStart.ty)
+        scale = next
+        if (scale <= 1.0001) {
+          scale = 1
+          tx = 0
+          ty = 0
+        }
+        apply()
+        if (Math.abs(mid.x - pinchStart.mid.x) + Math.abs(mid.y - pinchStart.mid.y) > 4) moved = true
+      }
+    })
+
+    function endPointer(e: PointerEvent) {
+      if (!pointers.has(e.pointerId)) return
+      pointers.delete(e.pointerId)
+      if (pointers.size < 2) pinchStart = null
+      if (pointers.size === 1) {
+        const [p] = Array.from(pointers.values())
+        dragStart = { x: p.x, y: p.y, tx, ty }
+      } else if (pointers.size === 0) {
+        dragStart = null
+        if (e.pointerType === 'touch' && !moved) {
+          const now = Date.now()
+          const dist = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y)
+          if (now - lastTap < 320 && dist < 40) {
+            if (scale > 1.2) reset()
+            else zoomTo(2.5, e.clientX, e.clientY)
+            lastTap = 0
+            lastTouchTapHandled = Date.now()
+          } else {
+            lastTap = now
+            lastTapPos = { x: e.clientX, y: e.clientY }
+          }
+        }
+      }
+    }
+
+    stage.addEventListener('pointerup', endPointer)
+    stage.addEventListener('pointercancel', endPointer)
+
+    stage.addEventListener('dblclick', (e) => {
+      if (Date.now() - lastTouchTapHandled < 600) return
+      e.preventDefault()
+      if (scale > 1.2) reset()
+      else zoomTo(2.5, e.clientX, e.clientY)
+    })
+
+    stage.addEventListener('click', (e) => {
+      if (e.target !== stage) return
+      if (moved) {
+        moved = false
+        return
+      }
+      close()
+    })
+
+    imgEl.addEventListener('load', () => {
+      if (!overlay!.hidden) apply()
+    })
+
+    window.addEventListener('resize', () => {
+      if (!overlay!.hidden) apply()
+    })
+  })()
+</script>
+
+<style>
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    color: var(--text);
+    touch-action: none;
+  }
+  .lb[hidden] {
+    display: none;
+  }
+  .lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+  }
+  .lb-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  .lb-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+  .lb-caption {
+    margin: 0;
+    max-width: min(900px, 92vw);
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  }
+  .lb-caption[hidden] {
+    display: none;
+  }
+  .lb-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  .lb-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lb-btn:hover {
+    background: var(--surface-2);
+  }
+  .lb-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .lb-reset {
+    min-width: 64px;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-close {
+    margin-inline-start: 0.35rem;
+  }
+  .lb-hint {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .lb-stage {
+      padding: 0.5rem;
+    }
+    .lb-bottom {
+      gap: 0.35rem;
+      padding: 0.35rem 0.5rem max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .lb-caption {
+      font-size: 0.78rem;
+    }
+    .lb-hint {
+      font-size: 0.68rem;
+    }
+  }
+</style>

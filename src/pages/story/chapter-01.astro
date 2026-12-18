@@ -24,6 +24,7 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
         </div>
         <a class="story-home" href={`${base}/`}>الرئيسية</a>
       </div>
+      <p class="story-zoom-hint">دوس على أي صفحة للتكبير</p>
       <div class="story-progress" data-story-progress role="progressbar" aria-label="تقدم القراءة" aria-valuemin="1" aria-valuemax={total} aria-valuenow="1">
         <div class="story-progress-fill" data-story-fill></div>
       </div>
@@ -34,6 +35,8 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
         <figure class="story-page" id={`page-${p.n}`} data-page={p.n}>
           <span class="page-chip" aria-hidden="true">صفحة {p.n}</span>
           <img
+            class="zoomable"
+            tabindex="0"
             src={`${base}/${p.src}`}
             width={p.w}
             height={p.h}
@@ -188,6 +191,7 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
       'keydown',
       (e) => {
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
+        if (document.documentElement.classList.contains('lb-open')) return
         const target = e.target as HTMLElement | null
         if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -376,6 +380,14 @@ const unit = isEn ? 'Unit 1: Current Electricity & Electromagnetism' : 'الوح
     width: 100%;
     height: auto;
     max-width: 100%;
+    cursor: zoom-in;
+  }
+  .story-zoom-hint {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
   }
   .page-chip {
     box-sizing: border-box;

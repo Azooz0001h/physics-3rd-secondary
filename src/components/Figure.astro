@@ -10,12 +10,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const url = src.startsWith('http') || src.startsWith('/') ? src : `${base}/${src}`
 ---
 <figure class:list={['fig', `fig-${size}`, `fig-${align}`]}>
-  <img src={url} alt={alt} loading="lazy" decoding="async" width={width} height={height} />
+  <img class="zoomable" src={url} alt={alt} loading="lazy" decoding="async" width={width} height={height} tabindex="0" />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 <style>
   .fig { clear: both; margin: 1.5rem auto; }
-  .fig img { max-width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: var(--surface, #fff); }
+  .fig img { max-width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: var(--surface, #fff); cursor: zoom-in; }
   .fig-full { width: 100%; }
   .fig-half { width: 50%; }
   .fig-third { width: 33.333%; }

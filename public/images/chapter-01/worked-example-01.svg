@@ -1,21 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Worked example 1: charge 180 coulombs passing in 180 seconds gives current 1 ampere">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Worked example 1: charge 180 coulombs passing in 180 seconds gives 1 ampere">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
   </defs>
-  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M120 130 H 680 V 201"/>
-    <path d="M680 269 V 340 H 420"/>
-    <path d="M400 340 H 120 V 130"/>
-    <line x1="400" y1="315" x2="400" y2="365"/><line x1="420" y1="325" x2="420" y2="355"/>
-    <circle cx="680" cy="235" r="34"/>
+  <g stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="140" x2="205" y2="140"/>
+    <line x1="295" y1="140" x2="355" y2="140"/>
+    <line x1="445" y1="140" x2="505" y2="140"/>
+    <line x1="595" y1="140" x2="700" y2="140"/>
+    <line x1="700" y1="140" x2="700" y2="320"/>
+    <line x1="700" y1="320" x2="100" y2="320"/>
+    <line x1="100" y1="140" x2="100" y2="220"/>
+    <line x1="100" y1="240" x2="100" y2="320"/>
+    <line x1="80" y1="220" x2="120" y2="220"/>
+    <line x1="90" y1="240" x2="110" y2="240"/>
+    <rect x="205" y="118" width="90" height="44"/>
+    <rect x="355" y="118" width="90" height="44"/>
+    <rect x="505" y="118" width="90" height="44"/>
   </g>
-  <line x1="410" y1="112" x2="410" y2="148" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
-  <line x1="120" y1="290" x2="120" y2="200" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <g fill="#64748b" font-family="sans-serif" font-size="28" text-anchor="middle">
-    <text x="410" y="88">Q = 180 C</text>
-    <text x="410" y="185">t = 180 s</text>
-    <text x="680" y="246">A</text>
-    <text x="400" y="260" font-size="34">I = 1 A</text>
-    <text x="400" y="415">I = Q / t = 180 / 180 = 1 A</text>
+  <line x1="360" y1="320" x2="440" y2="320" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+  <g fill="#64748b" font-family="sans-serif" font-size="26" text-anchor="middle">
+    <text x="250" y="45">Q = 180 C</text>
+    <text x="400" y="45">t = 180 s</text>
+    <text x="550" y="45">I = 1 A</text>
+    <text x="250" y="230">charge</text>
+    <text x="400" y="230">time</text>
+    <text x="550" y="230">current</text>
+    <text x="400" y="420">I = Q/t = 1 A</text>
   </g>
 </svg>

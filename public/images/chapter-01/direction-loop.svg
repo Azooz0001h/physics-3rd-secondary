@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Single loop with battery showing conventional and electron current directions">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Single loop showing conventional current and electron drift directions">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
-    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b82f6"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/></marker>
   </defs>
-  <g fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M140 345 H 360"/>
-    <path d="M140 345 V 120 H 660 V 345 H 380"/>
+  <g stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="140" x2="700" y2="140"/>
+    <line x1="700" y1="140" x2="700" y2="320"/>
+    <line x1="700" y1="320" x2="100" y2="320"/>
+    <line x1="100" y1="140" x2="100" y2="220"/>
+    <line x1="100" y1="240" x2="100" y2="320"/>
+    <line x1="80" y1="220" x2="120" y2="220"/>
+    <line x1="90" y1="240" x2="110" y2="240"/>
   </g>
-  <line x1="360" y1="315" x2="360" y2="375" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
-  <line x1="380" y1="328" x2="380" y2="362" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
-  <line x1="250" y1="82" x2="550" y2="82" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
-  <line x1="550" y1="170" x2="250" y2="170" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" marker-end="url(#ahb)"/>
-  <g fill="#64748b" font-family="sans-serif" font-size="28" text-anchor="middle">
-    <text x="400" y="55">I (conventional)</text>
-    <text x="400" y="212">e⁻ (actual)</text>
-    <text x="342" y="405">+</text>
-    <text x="398" y="405">−</text>
+  <line x1="240" y1="140" x2="360" y2="140" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+  <line x1="560" y1="166" x2="440" y2="166" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#a)"/>
+  <g fill="#64748b" font-family="sans-serif" font-size="26" text-anchor="middle">
+    <text x="300" y="45">+ to - outside</text>
+    <text x="500" y="230">electrons - to +</text>
   </g>
 </svg>

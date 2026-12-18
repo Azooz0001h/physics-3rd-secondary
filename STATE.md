@@ -1,4 +1,4 @@
-# STATE — updated: 2026-12-17
+# STATE — updated: 2026-12-18
 ## Done
 - Corrected Arabic language in all 12 lessons (hamza/tanween/grammar/typos: أثلاث→ثلاثة, مضخافات→مضاعفات, جداً→جدًا, يلقاها→يلاقيها, بقاء→حفظ, etc.) and removed non-Arabic artifacts.
 - Merged each ar/en pair as a union: added Arabic-only content to English and English-only content to Arabic (examples, sections, simulations, quizzes, summaries, video scripts); both directions fully translated.
@@ -31,6 +31,7 @@
 - **Added local progress persistence: `src/utils/progress.ts` (readProgress/writeProgress/markCompleted/setQuizScore/readLastLesson/writeLastLesson/getResumeLesson over `physics-progress` + `physics-last-lesson`, all try/catch) + `tests/progress.test.mjs` (empty storage, score write, completion preservation, resume order, corrupt/throwing storage, clear resets). `InteractiveQuiz` saves score and dispatches `quiz-finished` when all questions are answered; ar/en lesson pages record last lesson on load, add "Mark lesson complete" button and auto-complete on `quiz-finished`; homepages add completed badges from progress and a bilingual "Continue where you left off" resume link. Verified quiz persistence across reload, badges, resume link, manual completion and storage clear in browser.**
 - **Restructured homepage hero to be site-wide only ("📚 فيزياء ٣ ثانوي" / "📚 3rd Sec Physics" + one-line tagline) and moved Unit-1 title + curriculum intro into the top of the `unit-1` tab (above chapter grids) in ar/en. Empty-progress resume link now labels "ابدأ من الدرس 1"/"Start from Lesson 1" while progress keeps "كمّل من حيث وقفت"/"Continue where you left off". Fixed AR updates.ts entry to "ملخص للمراجعة فقط للدرس الثاني — الفصل الأول". Verified no overflow at 320px and desktop.**
 - **Added `Figure` component (`src/components/Figure.astro`) for lesson images: base-path-safe src, lazy/async img with required alt, optional caption, `size` full/half/third and align center/start/end/float-start/float-end; half/third and floats collapse to full-width below 640px. Added hand-authored `public/images/lesson-01/ohm-circuit.svg` series circuit and wired it into lesson-01 ar/en right after section 3 heading (`size="half" align="float-end"`). Documented image rules in AGENTS.md.**
+- **Added per-section Chapter 1 visuals (lessons 01–03 ar/en, 3 commits): 17 hand-written SVG diagrams + 4 portraits in `public/images/chapter-01/` (21 files total, all ≤150KB; portraits ampere/volta/kirchhoff downloaded as Public domain from Wikimedia Commons, ohm as local SVG fallback card) wired through `Figure` with localized alt/caption + width/height. Every content section in lessons 01–03 now has a matching visual (lesson-03 §1 and §5 reuse mapped assets; lesson-02 video-only Introduction skipped); build 26 pages + tests 26/26 pass. Documented visual-per-section rule in AGENTS.md.**
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 ## Issues
@@ -39,7 +40,7 @@
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- feat: add Figure component, Ohm's law circuit SVG asset, lesson-01 ar/en example, and image rules docs.
+- docs: add Chapter 1 per-section visual catalog and state log.
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

@@ -9,7 +9,14 @@ export interface Update {
 }
 
 export const updates: Update[] = [
-   {
+  {
+    date: '2026-12-23',
+    type: 'new',
+    ar: 'التوصيل المركب الفصل الأول الدرس الثاني',
+    en: 'Compound Connection video Chapter1-lesson2',
+    lesson: 2,
+  },    
+  {
     date: '2026-12-23',
     type: 'new',
     ar: 'التوصيل على التوازي الفصل الأول الدرس الثاني',
@@ -44,13 +51,6 @@ export const updates: Update[] = [
     en: 'Videos for Lesson 1 of Chapter One (Completed)',
     lesson: 1,
   }, 
-  {
-    date: '2026-12-07',
-    type: 'new',
-    ar: 'فيديوهات شرح الجزء 4 والجزء 5 من الفصل الأول (المقاومة)',
-    en: 'Explainer videos for Chapter 1 parts 4 & 5 (Resistance)',
-    lesson: 1,
-  },
   {
     date: '2026-12-06',
     type: 'soon',

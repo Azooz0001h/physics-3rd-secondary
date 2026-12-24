@@ -61,6 +61,8 @@
 
 - **Added chapter accents + progress rings to lesson cards:** `theme.css` adds `--ch-1:#3b82f6; --ch-2:#8b5cf6; --ch-3:#10b981; --ch-4:#f59e0b` (dark `#60a5fa,#a78bfa,#34d399,#fbbf24`) plus `--ch-ink` (light `#000000`, dark `#0b1220`; badge text contrast 4.96–11.22 AA). Card chapter = `num<=3?1:num<=6?2:num<=9?3:4` via `data-chapter` and inline `--ch:var(--ch-N)`; `.lesson-num` background `var(--ch)`, card `border-top:3px solid var(--ch)`, hover shadow `color-mix(in srgb, var(--ch) 25%, transparent)`. `.ring` wraps `.lesson-num` + inline SVG circle r=16, `stroke-dasharray="100.53"`, dashoffset `100.53*(1-p)`, p = completed?1:(quiz? score/total:0) from `readProgress()` on load + `storage` event; badges add/remove with completion. Verified headless Chrome: 4 distinct accents, partial 2/4 dashoffset 50.265, completed 0, cleared storage 100.53 + badge removed, desktop/320px no overflow, 12 rings ar/en. Build 28 pages, tests 26/26.**
 
+- **Added fluid type scale, 8pt spacing scale and Arabic readability:** `theme.css` adds `--fs-0..3` fluid clamps and `--space-1..6` (8pt increments); colors unchanged. `LessonLayout` sets Arabic body line-height 1.8 (`body:not(.lang-en)`), English 1.7, paragraph `max-width:65ch; font-size:var(--fs-1)`, h2 `var(--fs-3)` with `margin-top:var(--space-5)`, h3 `var(--fs-2)`, hero/lesson titles `var(--fs-3)+`; hardcoded rem margins/paddings across layout, homepages, lesson routes and theme hero switched to scale tokens. Build 28 pages, tests 26/26. Commits: 4825af1, 509eec1, 6608a80.
+
 ### Story image payload before/after
 | Asset set | Files | Total bytes | Size |
 |---|---|---|---|
@@ -77,7 +79,7 @@
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- feat: add chapter accents and progress rings to lesson cards.
+- style: apply fluid type and spacing scale to homepages and lesson routes.
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

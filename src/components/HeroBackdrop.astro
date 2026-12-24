@@ -1,0 +1,66 @@
+---
+// Decorative circuit motif rendered behind the homepage hero content.
+---
+<svg
+  class="hero-backdrop"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1200 320"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="var(--primary)"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <!-- Trace 1 (with battery glyph) -->
+  <path d="M0 72 H260 L320 36 H560 L620 72 H860 L920 36 H1200" />
+  <path d="M408 16 V56" />
+  <path d="M426 24 V48" />
+
+  <!-- Trace 2 (with resistor glyph) -->
+  <path d="M0 150 H120 L180 190 H420 L480 150 H760 L820 190 H1000 L1060 150 H1200" />
+  <rect x="585" y="138" width="90" height="24" rx="2" />
+
+  <!-- Trace 3 -->
+  <path d="M0 236 H340 L400 200 H700 L760 236 H980 L1040 200 H1200" />
+
+  <!-- Trace 4 -->
+  <path d="M0 290 H180 L240 260 H460 L520 290 H820 L880 260 H1200" />
+
+  <!-- Nodes -->
+  <circle cx="260" cy="72" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="620" cy="72" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="180" cy="190" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="420" cy="190" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="820" cy="190" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="400" cy="200" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="700" cy="200" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="980" cy="236" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="240" cy="260" r="5" fill="var(--primary)" stroke="none" />
+  <circle cx="880" cy="260" r="5" fill="var(--primary)" stroke="none" />
+</svg>
+
+<style>
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    stroke: var(--primary);
+  }
+
+  .hero-backdrop path,
+  .hero-backdrop circle,
+  .hero-backdrop rect {
+    vector-effect: non-scaling-stroke;
+  }
+
+  :global([data-theme="dark"]) .hero-backdrop {
+    opacity: 0.1;
+  }
+</style>

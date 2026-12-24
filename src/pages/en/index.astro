@@ -6,6 +6,7 @@ import UnderConstruction from '../../components/UnderConstruction.astro'
 import UpdatesBar from '../../components/UpdatesBar.astro'
 import FeedbackForm from '../../components/FeedbackForm.astro'
 import StoryEntry from '../../components/StoryEntry.astro'
+import HeroBackdrop from '../../components/HeroBackdrop.astro'
 import { lessons } from '../../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const lessonSlugs = lessons.map(l => l.slug).join(',')
@@ -13,12 +14,15 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
 <LessonLayout title="Unit 1: Current Electricity & Electromagnetism" description="3rd Secondary Physics - Unit 1: Current Electricity and Electromagnetism (Pages 1 - 105)" lessonNumber={0} totalLessons={12} unit="Unit 1" lang="en">
   <WelcomeOverlay lang="en" />
   <section class="curriculum-overview" data-lessons={lessonSlugs}>
-    <h2>📚 3rd Sec Physics</h2>
-    <p class="intro">Egyptian 3rd-secondary physics — interactive explanations in Arabic & English</p>
-    <p data-hero-greeting class="hero-greeting"></p>
+    <header class="hero">
+      <HeroBackdrop />
+      <h2>📚 3rd Sec Physics</h2>
+      <p class="intro">Egyptian 3rd-secondary physics — interactive explanations in Arabic & English</p>
+      <p data-hero-greeting class="hero-greeting"></p>
 
-    <button class="hero-feedback-btn" type="button">Tap here if you have any complaints or suggestions</button>
-    <a class="hero-resume-btn" href={`${base}/en/lessons/${lessons[0].slug}`} hidden>▶ Continue where you left off</a>
+      <button class="hero-feedback-btn" type="button">Tap here if you have any complaints or suggestions</button>
+      <a class="hero-resume-btn" href={`${base}/en/lessons/${lessons[0].slug}`} hidden>▶ Continue where you left off</a>
+    </header>
 
     <UpdatesBar lang="en" />
 

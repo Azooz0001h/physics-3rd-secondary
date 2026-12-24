@@ -6,6 +6,7 @@ import UnderConstruction from '../components/UnderConstruction.astro'
 import UpdatesBar from '../components/UpdatesBar.astro'
 import FeedbackForm from '../components/FeedbackForm.astro'
 import StoryEntry from '../components/StoryEntry.astro'
+import HeroBackdrop from '../components/HeroBackdrop.astro'
 import { lessons } from '../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const lessonSlugs = lessons.map(l => l.slug).join(',')
@@ -13,12 +14,15 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
 <LessonLayout title="الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية" description="منهج فيزياء الصف الثالث الثانوي - الوحدة الأولى: الكهربية التيارية والكهرومغناطيسية (ص 1 - 105)" lessonNumber={0} totalLessons={12} unit="الوحدة الأولى">
   <WelcomeOverlay lang="ar" />
   <section class="curriculum-overview" data-lessons={lessonSlugs}>
-    <h2>📚 فيزياء ٣ ثانوي</h2>
-    <p class="intro">منهج الفيزياء للثانوية العامة المصرية — شرح تفاعلي بالعربي والإنجليزي</p>
-    <p data-hero-greeting class="hero-greeting"></p>
+    <header class="hero">
+      <HeroBackdrop />
+      <h2>📚 فيزياء ٣ ثانوي</h2>
+      <p class="intro">منهج الفيزياء للثانوية العامة المصرية — شرح تفاعلي بالعربي والإنجليزي</p>
+      <p data-hero-greeting class="hero-greeting"></p>
 
-    <button class="hero-feedback-btn" type="button">دوس هنا لو عندك أي شكاوى أو اقتراحات</button>
-    <a class="hero-resume-btn" href={`${base}/lessons/${lessons[0].slug}`} hidden>▶ كمّل من حيث وقفت</a>
+      <button class="hero-feedback-btn" type="button">دوس هنا لو عندك أي شكاوى أو اقتراحات</button>
+      <a class="hero-resume-btn" href={`${base}/lessons/${lessons[0].slug}`} hidden>▶ كمّل من حيث وقفت</a>
+    </header>
 
     <UpdatesBar lang="ar" />
 

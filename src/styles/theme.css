@@ -132,3 +132,36 @@
   --danger-soft:#2a1414;
   --danger-strong:#fca5a5;
 }
+
+/* Homepage hero */
+.hero {
+  position: relative;
+  padding-block: 2.5rem 1.5rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in srgb, var(--primary) 8%, transparent),
+    transparent 72%
+  );
+}
+
+.hero > :not(.hero-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: clamp(1.75rem, 4.5vw + 1rem, 2.75rem);
+}
+
+.hero .intro {
+  font-size: clamp(1rem, 1.5vw + 0.8rem, 1.25rem);
+  color: var(--muted);
+}

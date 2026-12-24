@@ -10,6 +10,7 @@ import HeroBackdrop from '../../components/HeroBackdrop.astro'
 import { lessons } from '../../data/lessons.ts'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const lessonSlugs = lessons.map(l => l.slug).join(',')
+const chapterOf = (num: number) => (num <= 3 ? 1 : num <= 6 ? 2 : num <= 9 ? 3 : 4)
 ---
 <LessonLayout title="Unit 1: Current Electricity & Electromagnetism" description="3rd Secondary Physics - Unit 1: Current Electricity and Electromagnetism (Pages 1 - 105)" lessonNumber={0} totalLessons={12} unit="Unit 1" lang="en">
   <WelcomeOverlay lang="en" />
@@ -36,8 +37,14 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
         <h3 class="unit-title">⚡ Chapter 1: Electric Current, Ohm's Law & Kirchhoff's Laws <span class="page-ref">(p. 2)</span></h3>
         <div class="lessons-grid">
           {lessons.slice(0, 3).map(l => (
-            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug}>
-              <span class="lesson-num">Lesson {l.num}</span>
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug} data-chapter={chapterOf(l.num)} style={`--ch: var(--ch-${chapterOf(l.num)})`}>
+              <span class="ring">
+                <svg class="ring-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <circle class="ring-track" cx="18" cy="18" r="16" />
+                  <circle class="ring-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 18 18)" />
+                </svg>
+                <span class="lesson-num">Lesson {l.num}</span>
+              </span>
               <h3>{l.title.en}</h3>
               <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
@@ -50,8 +57,14 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
         <h3 class="unit-title">🧲 Chapter 2: Magnetic Effect of Electric Current & Measuring Instruments <span class="page-ref">(p. 25)</span></h3>
         <div class="lessons-grid">
           {lessons.slice(3, 6).map(l => (
-            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug}>
-              <span class="lesson-num">Lesson {l.num}</span>
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug} data-chapter={chapterOf(l.num)} style={`--ch: var(--ch-${chapterOf(l.num)})`}>
+              <span class="ring">
+                <svg class="ring-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <circle class="ring-track" cx="18" cy="18" r="16" />
+                  <circle class="ring-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 18 18)" />
+                </svg>
+                <span class="lesson-num">Lesson {l.num}</span>
+              </span>
               <h3>{l.title.en}</h3>
               <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
@@ -64,8 +77,14 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
         <h3 class="unit-title">🔄 Chapter 3: Electromagnetic Induction <span class="page-ref">(p. 54)</span></h3>
         <div class="lessons-grid">
           {lessons.slice(6, 9).map(l => (
-            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug}>
-              <span class="lesson-num">Lesson {l.num}</span>
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug} data-chapter={chapterOf(l.num)} style={`--ch: var(--ch-${chapterOf(l.num)})`}>
+              <span class="ring">
+                <svg class="ring-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <circle class="ring-track" cx="18" cy="18" r="16" />
+                  <circle class="ring-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 18 18)" />
+                </svg>
+                <span class="lesson-num">Lesson {l.num}</span>
+              </span>
               <h3>{l.title.en}</h3>
               <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
@@ -78,8 +97,14 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
         <h3 class="unit-title">〰️ Chapter 4: Alternating Current (AC) Circuits <span class="page-ref">(p. 90)</span></h3>
         <div class="lessons-grid">
           {lessons.slice(9, 12).map(l => (
-            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug}>
-              <span class="lesson-num">Lesson {l.num}</span>
+            <a href={`${base}/en/lessons/${l.slug}`} class="lesson-card" data-lesson-slug={l.slug} data-chapter={chapterOf(l.num)} style={`--ch: var(--ch-${chapterOf(l.num)})`}>
+              <span class="ring">
+                <svg class="ring-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false">
+                  <circle class="ring-track" cx="18" cy="18" r="16" />
+                  <circle class="ring-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" transform="rotate(-90 18 18)" />
+                </svg>
+                <span class="lesson-num">Lesson {l.num}</span>
+              </span>
               <h3>{l.title.en}</h3>
               <div class="lesson-topics">{l.topics.en.map(t => <span class="topic-tag">{t}</span>)}</div>
               <div class="lesson-footer">
@@ -102,31 +127,56 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
 <script>
   import { getResumeLesson, readLastLesson, readProgress } from '../../utils/progress'
 
+  const RING_CIRCUMFERENCE = 100.53
   const isEn = document.documentElement.lang === 'en'
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   const overview = document.querySelector('.curriculum-overview')
   const lessonSlugs = (overview?.getAttribute('data-lessons') || '').split(',').filter(Boolean)
-  const progress = readProgress()
-  const hasProgress = Object.keys(progress).length > 0 || Boolean(readLastLesson())
-
   const resumeLink = document.querySelector('.hero-resume-btn')
   const resumeLesson = getResumeLesson(lessonSlugs)
-  if (resumeLink && resumeLesson) {
-    resumeLink.setAttribute('href', `${base}${isEn ? '/en' : ''}/lessons/${resumeLesson}`)
-    if (!hasProgress) resumeLink.textContent = isEn ? 'Start from Lesson 1' : 'ابدأ من الدرس 1'
-    resumeLink.hidden = false
+  const continueLabel = resumeLink?.textContent || ''
+
+  function applyProgress() {
+    const progress = readProgress()
+    const hasProgress = Object.keys(progress).length > 0 || Boolean(readLastLesson())
+
+    if (resumeLink && resumeLesson) {
+      resumeLink.setAttribute('href', `${base}${isEn ? '/en' : ''}/lessons/${resumeLesson}`)
+      resumeLink.textContent = hasProgress
+        ? continueLabel
+        : (isEn ? 'Start from Lesson 1' : 'ابدأ من الدرس 1')
+      resumeLink.hidden = false
+    }
+
+    document.querySelectorAll('.lesson-card[data-lesson-slug]').forEach((card) => {
+      const slug = card.getAttribute('data-lesson-slug')
+      const entry = slug ? progress[slug] : undefined
+      const completed = Boolean(entry?.completed)
+      const quizTotal = entry?.quiz?.total ?? 0
+      const quizScore = entry?.quiz?.score ?? 0
+      const raw = completed ? 1 : (quizTotal > 0 ? quizScore / quizTotal : 0)
+      const p = Math.min(1, Math.max(0, raw))
+
+      const ring = card.querySelector('.ring-progress')
+      if (ring) {
+        ring.setAttribute('stroke-dashoffset', String(RING_CIRCUMFERENCE * (1 - p)))
+      }
+
+      const footer = card.querySelector('.lesson-footer')
+      const existingBadge = footer?.querySelector('.completed-badge')
+      if (completed && footer && !existingBadge) {
+        const badge = document.createElement('span')
+        badge.className = 'completed-badge'
+        badge.textContent = isEn ? '✓ Completed' : '✓ تم الإنهاء'
+        footer.prepend(badge)
+      } else if (!completed && existingBadge) {
+        existingBadge.remove()
+      }
+    })
   }
 
-  document.querySelectorAll('.lesson-card[data-lesson-slug]').forEach((card) => {
-    const slug = card.getAttribute('data-lesson-slug')
-    if (!slug || !progress[slug]?.completed) return
-    const footer = card.querySelector('.lesson-footer')
-    if (!footer || footer.querySelector('.completed-badge')) return
-    const badge = document.createElement('span')
-    badge.className = 'completed-badge'
-    badge.textContent = isEn ? '✓ Completed' : '✓ تم الإنهاء'
-    footer.prepend(badge)
-  })
+  applyProgress()
+  window.addEventListener('storage', applyProgress)
 
   document.querySelector('.hero-feedback-btn')?.addEventListener('click', () => {
     const el = document.getElementById('feedback')
@@ -140,9 +190,13 @@ const lessonSlugs = lessons.map(l => l.slug).join(',')
   .unit-title { color: var(--text); font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.5rem; border: none; padding: 0; }
   .page-ref { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
   .lessons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; text-align: left; }
-  .lesson-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
-  .lesson-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px var(--shadow-md); }
-  .lesson-num { background: var(--primary); color: var(--on-primary); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; width: fit-content; margin-bottom: 0.75rem; }
+  .lesson-card { --ch: var(--primary); background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ch); border-radius: 16px; padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
+  .lesson-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px color-mix(in srgb, var(--ch) 25%, transparent); }
+  .ring { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; margin-bottom: 0.75rem; }
+  .ring-svg { display: block; flex: none; width: 36px; height: 36px; }
+  .ring-track { stroke: var(--border); }
+  .ring-progress { stroke: var(--ch); transition: stroke-dashoffset 0.3s ease; }
+  .lesson-num { background: var(--ch); color: var(--ch-ink); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; width: fit-content; }
   .lesson-card h3 { margin: 0 0 1rem; font-size: 1.05rem; color: var(--text-strong); }
   .lesson-topics { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 1rem; }
   .topic-tag { background: var(--surface-2); color: var(--muted); padding: 0.25rem 0.625rem; border-radius: 999px; font-size: 0.75rem; }

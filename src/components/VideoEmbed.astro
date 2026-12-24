@@ -7,18 +7,25 @@ interface Props {
 }
 const { youtubeId, title, lang = 'ar', minutes } = Astro.props
 const isAr = lang === 'ar'
-const thumbnailUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+const thumbnailUrls = [
+  `https://i.ytimg.com/vi_webp/${youtubeId}/maxresdefault.webp`,
+  `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`,
+  `https://i.ytimg.com/vi/${youtubeId}/sddefault.jpg`,
+  `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`
+]
 const playLabel = isAr ? 'شغّل الفيديو' : 'Play video'
 const minLabel = isAr ? 'دقيقة' : 'min'
 ---
 <div class="video-embed" data-video-embed data-youtube-id={youtubeId}>
   <div class="video-facade" role="button" tabindex="0" aria-label={playLabel}>
     <img
-      src={thumbnailUrl}
+      src={thumbnailUrls[0]}
+      data-srcs={JSON.stringify(thumbnailUrls)}
       alt=""
       loading="lazy"
-      width="560"
-      height="315"
+      decoding="async"
+      width="1280"
+      height="720"
       class="video-thumbnail"
     />
     <button class="play-btn" aria-label={playLabel} type="button">
@@ -33,6 +40,25 @@ const minLabel = isAr ? 'دقيقة' : 'min'
 
 <script>
   (() => {
+    document.querySelectorAll('.video-thumbnail').forEach((thumb) => {
+      let urls: string[] = []
+      try {
+        const parsed = JSON.parse(thumb.getAttribute('data-srcs') || '[]')
+        if (Array.isArray(parsed)) {
+          urls = parsed.filter((u): u is string => typeof u === 'string' && u.length > 0)
+        }
+      } catch {}
+      if (urls.length < 2) return
+      let index = Math.max(0, urls.indexOf(thumb.getAttribute('src') || ''))
+      thumb.addEventListener('error', () => {
+        if (index >= urls.length - 1) return
+        index += 1
+        const next = urls[index]
+        if (!next || thumb.getAttribute('src') === next) return
+        thumb.setAttribute('src', next)
+      })
+    })
+
     document.querySelectorAll('[data-video-embed]').forEach((root) => {
       const facade = root.querySelector('.video-facade')
       const youtubeId = root.dataset.youtubeId

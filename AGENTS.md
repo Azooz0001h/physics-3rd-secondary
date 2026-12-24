@@ -47,6 +47,8 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - StoryEntry: lang?: 'ar'|'en'; gradient-bordered book-icon card linking to `/story/chapter-01` (en: `/en/story/chapter-01`), with a lazy 96×128 cover thumbnail (`story-cover`, first flex child, `src` from `storyPages[0].src800` under base path; 72×96 ≤640px), 12-page badge, bilingual title/subtitle (subtitle hidden ≤640px) and RTL-flipped logical-end arrow; sits between UpdatesBar and UnitTabs on both homepages
 - Lightbox: lang?: 'ar'|'en' (labels; defaults ar). No props needed from pages. Delegated `document` click (and Enter/Space on focused `img.zoomable`) opens `[data-lightbox]` with the img alt caption and src from `data-full` when present (crisp 1600w story zoom), else `currentSrc`/`src`.
 
+- public/logo.webp + public/logo.png + public/favicon-logo.png → Physics Orbit brand mark: 44px header logo next to site title on all pages, 36px ≤768px, PNG favicon/apple-touch-icon (optimized from the source logo, no new colors/tokens).
+
 ## Build & Search
 - `npm run build` = `astro build && pagefind --site dist` (pagefind is the only devDependency for search; output in dist/pagefind/).
 - Indexing: only lesson pages have `data-pagefind-body` (on `<article>` in LessonLayout when `!isHome`); homepages and all chrome/nav/footer/header/feedback updates carry `data-pagefind-ignore`.

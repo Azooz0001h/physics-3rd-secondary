@@ -49,7 +49,7 @@ const ogLocaleAlt = isEn ? 'ar_EG' : 'en_US'
 const t = isEn
   ? {
       siteTitle: `${title} | 3rd Sec Physics - Electricity & Electromagnetism`,
-      logo: '⚡ 3rd Sec Physics',
+      logo: '3rd Sec Physics',
       curriculum: 'Curriculum',
       home: 'Home',
       badge: `Lesson ${lessonNumber} of ${totalLessons}`,
@@ -63,7 +63,7 @@ const t = isEn
     }
   : {
       siteTitle: `${title} | فيزياء ٣ ثانوي - الكهربية التيارية والكهرومغناطيسية`,
-      logo: '⚡ فيزياء ٣ ثانوي',
+      logo: 'فيزياء ٣ ثانوي',
       curriculum: 'المنهج',
       home: 'الرئيسية',
       badge: `الدرس ${lessonNumber} من ${totalLessons}`,
@@ -102,7 +102,8 @@ const t = isEn
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
   <title>{t.siteTitle}</title>
-  <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  <link rel="icon" type="image/png" sizes="64x64" href={`${base}/favicon-logo.png`} />
+  <link rel="apple-touch-icon" href={`${base}/logo.png`} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
@@ -121,7 +122,7 @@ const t = isEn
   <a href="#main" class="skip-link" data-pagefind-ignore>{isEn ? 'Skip to content' : 'تخطى إلى المحتوى'}</a>
   <header class="site-header" data-pagefind-ignore>
     <div class="container">
-      <a href={`${prefix}/`} class="logo">{t.logo}</a>
+      <a href={`${prefix}/`} class="logo"><img class="logo-mark" src={`${base}/logo.webp`} alt="" width="44" height="44" decoding="async" /><span>{t.logo}</span></a>
       <nav class="header-nav">
         <SearchBox lang={lang} variant="header" />
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label={isEn ? 'Switch theme' : 'تبديل المظهر'} title={isEn ? 'Switch theme' : 'تبديل المظهر'} aria-haspopup="false">
@@ -385,7 +386,8 @@ const t = isEn
   .container { max-width: 800px; margin: 0 auto; padding: 0 var(--space-3); }
   .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--space-2) 0; position: sticky; top: 0; z-index: 100; }
   .site-header .container { display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-weight: 800; font-size: var(--fs-2); color: var(--primary); text-decoration: none; }
+  .logo { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 800; font-size: var(--fs-2); color: var(--primary); text-decoration: none; line-height: 1.2; }
+  .logo-mark { width: 44px; height: 44px; object-fit: contain; flex: none; border-radius: 10px; }
   .header-nav { display: flex; align-items: center; gap: 1rem; }
   .header-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
   .header-nav a:hover { color: var(--primary); }
@@ -474,7 +476,8 @@ const t = isEn
     }
     .site-header .container :global(.search-panel .pagefind-ui__result-inner) { width: 100%; }
     .site-header .container :global(.search-panel .pagefind-ui__result-excerpt) { min-width: 0; }
-    .logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; gap: .375rem; }
+    .logo-mark { width: 36px; height: 36px; }
     .header-nav a,
     .theme-toggle,
     .site-header :global(.search-toggle),

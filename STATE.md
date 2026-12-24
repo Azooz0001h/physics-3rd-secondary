@@ -65,6 +65,8 @@
 
 - **Built local zero-dependency Content Studio (`scripts/studio.mjs`, `npm run studio`):** HTTP server on 127.0.0.1:4322 with embedded dark admin UI + JSON API for tree/file/save/commit/push/status/backups/restore. Writes restricted to `src/content/**`, `src/data/updates.ts`, `src/data/story.ts`; every write backs up original bytes to `.studio-backup/<ISO timestamp>/<relpath>` (git-excluded). Lesson editor structured frontmatter + videos table (add/remove/move) + verbatim MDX body + 7 component snippets; serializer preserves untouched frontmatter blocks and body byte-identically. Lint blocks bad first fence/chat artifacts, missing keys, duplicate lesson numbers, invalid youtubeId, odd `$$`, non-ISO update dates. Updates/story editors regenerate only intended data; git panel status/commit/push + backup restore. Verified via API + headless Chrome: AR/EN preview URLs, lesson-02 AR title + video row diff contains only those changes, bad-first-line rejected, backup restore original bytes, search filter, updates 7 rows / story 12 rows. Build 28 pages, tests 26/26.
 
+- **Added Physics Orbit brand logo to the site:** optimized source logo (`Physics Orbit A Logo.png`, 1254×1254 RGBA) to `public/logo.webp` (512×512, 66KB), `public/logo.png` (256×256, 84KB) and `public/favicon-logo.png` (64×64, 8.8KB). `LessonLayout` header now renders `<img class="logo-mark">` (44×44, 36×36 ≤768px) beside the site title with the emoji removed; favicon + apple-touch-icon use the logo. Applies to homepages, lessons and story pages in ar/en, base-path-safe.
+
 ### Story image payload before/after
 | Asset set | Files | Total bytes | Size |
 |---|---|---|---|
@@ -81,7 +83,7 @@
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- feat: add local Content Studio admin.
+- feat: use Physics Orbit logo in site header and favicons.
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

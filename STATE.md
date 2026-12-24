@@ -38,6 +38,23 @@
 - **Added site-wide image Lightbox (`src/components/Lightbox.astro`, included once in `LessonLayout`): `Figure` images and all 12 story pages get `class="zoomable"` + `tabindex="0"` + `cursor: zoom-in`; story bar adds hint "دوس على أي صفحة للتكبير"/"Tap any page to zoom". Overlay supports wheel-around-cursor, pinch, buttons ×1.25, reset 100%, drag pan, double-click/double-tap 1↔2.5, Esc/backdrop/close, scroll lock with `scrollbar-gutter: stable` (no layout shift), focus trap/restore, bilingual controls ≥44×44px, scrim rgba(0,0,0,.85), transform-only img with `will-change: transform`, and disables story arrow navigation while open (`html.lb-open`). Verified in headless Chrome (ar/en, light/dark, desktop + 320px): all checks pass, build 28 pages, tests 26/26.**
 - **Speed pass for story reader: moved 12 original JPGs to `assets-src/story-originals/page-01..12.jpg` (not published), added `scripts/optimize-story.mjs` using ffmpeg/libwebp (scale 800/1600, quality 72, retries q65/q60, budget 300KB/700KB), generated 24 WebP files in `public/images/chapter-01-story/`, and updated `src/data/story.ts` to `src800`/`src1600`/`w=1600`/`h=842`. Both readers now use `srcset`/`sizes`, page 1 `loading="eager" fetchpriority="high"`, pages 2-12 `loading="lazy" decoding="async"`, `data-full` 1600w for Lightbox zoom, and per-figure loading chips hidden on `load` (and immediately for already-complete images). Before: 12 JPGs = 13,899,721 bytes (13.26 MiB); after: 24 WebP = 2,450,126 bytes (2.34 MiB), mobile 390px first page uses 800w 46,560 bytes. Build 28 pages, tests 26/26.**
 
+- **Upgraded video facades to highest-quality YouTube thumbnails with fallback chain:** `VideoEmbed.astro` img now uses `src` = `vi_webp/{id}/maxresdefault.webp`, `data-srcs` JSON list (`maxresdefault.webp` → `maxresdefault.jpg` → `sddefault.jpg` → `hqdefault.jpg`), 1280×720, lazy/async, decorative `alt=""`; existing script attaches an `error` listener per `.video-thumbnail` that advances down `data-srcs` and stops at the last candidate (no loop); click/keyboard/iframe-swap untouched. `LessonLayout` head adds `<link rel="preconnect" href="https://i.ytimg.com" crossorigin>`. Verified via `curl -I` all 11 unique youtubeIds used in src/content/**/*.mdx: every candidate[0] returns 200 (table below), so fallback covers any future 404. Build 28 pages, tests 26/26.**
+
+### Video maxres thumbnail availability (curl -I)
+| YouTube ID | Lesson | maxresdefault.webp | maxresdefault.jpg | sddefault.jpg | hqdefault.jpg |
+|---|---|---:|---:|---:|---:|
+| zVB3iVjxApI | lesson-01 | 200 | 200 | 200 | 200 |
+| 0a05I5KAHB4 | lesson-01 | 200 | 200 | 200 | 200 |
+| 3AojB2Vc_rw | lesson-01 | 200 | 200 | 200 | 200 |
+| ji2mnsmIjm0 | lesson-01 | 200 | 200 | 200 | 200 |
+| Q8WzbEE5ges | lesson-01 | 200 | 200 | 200 | 200 |
+| EYPO52QuTLk | lesson-01 | 200 | 200 | 200 | 200 |
+| LWtdGXRKmgs | lesson-02 | 200 | 200 | 200 | 200 |
+| 6UFOKtyN1cE | lesson-02 | 200 | 200 | 200 | 200 |
+| konc1PXSnHo | lesson-02 | 200 | 200 | 200 | 200 |
+| xrrBF_1Q-rU | lesson-02 | 200 | 200 | 200 | 200 |
+| XHjGIOuGte8 | lesson-02 | 200 | 200 | 200 | 200 |
+
 ### Story image payload before/after
 | Asset set | Files | Total bytes | Size |
 |---|---|---|---|
@@ -54,7 +71,7 @@
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- perf: serve responsive WebP story pages with loading chips and 1600w zoom.
+- perf: preconnect to i.ytimg.com for video thumbnails.
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

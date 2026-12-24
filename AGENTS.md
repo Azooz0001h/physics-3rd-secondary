@@ -38,7 +38,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - LessonSummary: title, formulas: [{name, latex, note}], concepts: [{term, definition}], keyPoints: string[]; one copy-LaTeX button per formula (original `latex` prop)
 - SimulationEmbed: src (PhET embed URL), title, height? (default 500)
 - VideoScript: lessonTitle, sections: [{title, duration, content, visualCue?}], totalMinutes: number
-- VideoEmbed: youtubeId (string), title (string), lang?: 'ar'|'en', minutes?: number
+- VideoEmbed: youtubeId (string), title (string), lang?: 'ar'|'en', minutes?: number; facade img uses the highest-quality thumbnail chain stored as `data-srcs` JSON (see Videos rules) with 1280×720 `object-fit: cover`, decorative `alt=""`, lazy/async loading.
 - UnitTabs: no props (reads from src/data/units.ts)
 - UnderConstruction: lang: 'ar'|'en'
 - SearchBox: lang?: 'ar'|'en', variant?: 'header' | 'hero' (lazy-loads Pagefind UI from `${BASE_URL}pagefind/`, no props needed for indexing)
@@ -74,6 +74,7 @@ videos?: array of { part: string, youtubeId: string (11 chars), title?: string, 
 - Validation: youtubeId must be 11 chars [A-Za-z0-9_-].
 - In lesson page: renders a `<details>` block after meta tags, before `<Content />`.
 - `<VideoEmbed youtubeId="..." title="..." lang="ar|en" minutes={N} />` works anywhere in MDX too (under any section heading).
+- Thumbnail chain rule (VideoEmbed facade): the img `src` starts at candidate 1 and `data-srcs` stores the JSON array in order: `https://i.ytimg.com/vi_webp/{id}/maxresdefault.webp` → `https://i.ytimg.com/vi/{id}/maxresdefault.jpg` → `https://i.ytimg.com/vi/{id}/sddefault.jpg` → `https://i.ytimg.com/vi/{id}/hqdefault.jpg`. An `error` listener advances to the next entry and stops after the last one (guarded, no retry loop). Keep img 1280×720, `loading="lazy"`, `decoding="async"`, decorative `alt=""`, `object-fit: cover` (kills letterbox bars), brightness filter, hover zoom, play button, and meta overlay. `LessonLayout` head includes `<link rel="preconnect" href="https://i.ytimg.com" crossorigin>`.
 
 ## Rules
 - Every lesson uses all 5 components. Structural template = lesson-01 (read it ONLY when writing a new lesson).

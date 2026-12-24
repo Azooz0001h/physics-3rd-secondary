@@ -57,6 +57,8 @@
 
 - **Added hero visual identity:** new `src/components/HeroBackdrop.astro` renders an absolutely-positioned decorative inline SVG circuit (4 traces, battery + resistor glyphs, node circles) with `stroke: var(--primary)`, opacity .07 light / .10 dark, `pointer-events:none`, `inset:0`, `z-index:0`. Both homepages wrap title/tagline/greeting/buttons in `<header class="hero">` (order unchanged) before `<UpdatesBar>`; `theme.css` adds `.hero` (`position:relative; padding-block:2.5rem 1.5rem`), `::before` radial-gradient `color-mix(in srgb, var(--primary) 8%, transparent)`, content `z-index:1`, title `clamp(1.75rem, 4.5vw + 1rem, 2.75rem)` and tagline `clamp(1rem, 1.5vw + .8rem, 1.25rem)` in `var(--muted)`. Verified in headless Chrome ar/en light/dark: motif visible & subtle, never intercepts clicks, AA contrast, 320px no overflow, rest of page unchanged. Build 28 pages, tests 26/26.**
 
+- **Added story cover thumbnail to `StoryEntry`:** imports `storyPages` from `src/data/story.ts`, renders `<img class="story-cover">` as first flex child with base-path `src` from `storyPages[0].src800` (page-01-800.webp), 96×128 (72×96 ≤640px), `loading="lazy" decoding="async"`, bilingual alt, `object-fit:cover`, border-radius 10px, `1px solid var(--border)`, `flex-shrink:0`; gradient border/hover lift/badge/icon unchanged. Verified built `dist/index.html` + `dist/en/index.html` use `/physics-3rd-secondary/images/chapter-01-story/page-01-800.webp` (200) and 320px layout fits. Build 28 pages, tests 26/26.**
+
 ### Story image payload before/after
 | Asset set | Files | Total bytes | Size |
 |---|---|---|---|
@@ -73,7 +75,7 @@
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- feat: add hero visual identity with circuit backdrop (component + homepage hero wrapper + theme styles).
+- feat: add cover thumbnail to StoryEntry card.
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

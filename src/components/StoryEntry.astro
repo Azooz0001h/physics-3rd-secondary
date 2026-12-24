@@ -1,10 +1,14 @@
 ---
+import { storyPages } from '../data/story.ts'
+
 interface Props {
   lang?: 'ar' | 'en'
 }
 const { lang = 'ar' } = Astro.props
 const isEn = lang === 'en'
 const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const coverSrc = `${base}/${storyPages[0].src800}`
+const coverAlt = isEn ? 'Cover of the Chapter 1 illustrated story' : 'غلاف القصة المصورة للفصل الأول'
 const href = `${base}${isEn ? '/en' : ''}/story/chapter-01`
 const title = isEn ? 'Chapter 1 Illustrated Story' : 'القصة المصورة للفصل الأول'
 const subtitle = isEn
@@ -13,6 +17,15 @@ const subtitle = isEn
 const badge = isEn ? '12 pages' : '12 صفحة'
 ---
 <a class="story-entry" href={href} data-pagefind-ignore>
+  <img
+    class="story-cover"
+    src={coverSrc}
+    width="96"
+    height="128"
+    loading="lazy"
+    decoding="async"
+    alt={coverAlt}
+  />
   <span class="story-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2 4.5h6.5A3.5 3.5 0 0 1 12 8v12a3 3 0 0 0-3-3H2z" />
@@ -59,6 +72,16 @@ const badge = isEn ? '12 pages' : '12 صفحة'
   .story-entry:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
+  }
+  .story-cover {
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    display: block;
+    width: 96px;
+    height: 128px;
+    box-sizing: border-box;
   }
   .story-icon {
     display: inline-flex;
@@ -112,6 +135,10 @@ const badge = isEn ? '12 pages' : '12 صفحة'
     .story-entry {
       gap: 0.75rem;
       padding: 0.875rem 1rem;
+    }
+    .story-cover {
+      width: 72px;
+      height: 96px;
     }
     .story-icon {
       width: 42px;

@@ -968,21 +968,280 @@ const HTML = String.raw`<!doctype html>
     .form-grid { grid-template-columns: 1fr; }
     .toolbar { flex-wrap: wrap; }
   }
+
+  /* ---- UI polish ---- */
+  ::selection { background: rgba(59, 130, 246, .45); color: #fff; }
+  [hidden] { display: none !important; }
+  body {
+    background:
+      radial-gradient(900px 520px at 105% -10%, rgba(59, 130, 246, .12), transparent 62%),
+      radial-gradient(720px 440px at -10% 110%, rgba(245, 158, 11, .07), transparent 62%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  .toolbar {
+    min-height: 64px; padding: 12px 20px;
+    background: rgba(11, 18, 32, .82);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .brand { gap: 11px; font-size: 15px; }
+  .brand-dot {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary), #6366f1 60%, var(--accent));
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .16), 0 6px 16px rgba(59, 130, 246, .35);
+    position: relative;
+  }
+  .brand-dot::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #fff; opacity: .92; }
+  .brand small { font-size: 11px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; background: var(--surface); color: var(--muted); }
+  .toolbar-path {
+    font-family: Consolas, ui-monospace, monospace; font-size: 11.5px;
+    background: rgba(16, 26, 44, .75); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 12px;
+  }
+  .save-state {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 10px; background: var(--surface); font-size: 11.5px;
+  }
+  .save-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px rgba(74, 222, 128, .7); }
+  .save-state.dirty { color: var(--accent); border-color: rgba(245, 158, 11, .45); }
+  .save-state.dirty::before { background: var(--accent); box-shadow: 0 0 8px rgba(245, 158, 11, .7); }
+  .btn {
+    border-radius: 10px; transition: background .16s, border-color .16s, transform .12s, box-shadow .16s, filter .16s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .btn.primary {
+    background: linear-gradient(180deg, #4f8ff7, #2563eb);
+    border-color: #3b82f6; color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, .32);
+  }
+  .btn.primary:hover { filter: brightness(1.07); background: linear-gradient(180deg, #4f8ff7, #2563eb); }
+  .btn.success { border-color: rgba(74, 222, 128, .42); color: var(--success); background: rgba(74, 222, 128, .08); }
+  .btn.success:hover { background: rgba(74, 222, 128, .14); }
+  .btn.accent { border-color: rgba(245, 158, 11, .45); color: var(--accent); background: rgba(245, 158, 11, .07); }
+  .btn.accent:hover { background: rgba(245, 158, 11, .13); }
+  .btn.busy::after, .btn.is-busy::after {
+    content: ''; width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid currentColor; border-right-color: transparent;
+    animation: studio-spin .7s linear infinite;
+  }
+  @keyframes studio-spin { to { transform: rotate(360deg); } }
+  .btn.small { min-height: 30px; padding: 4px 11px; font-size: 12px; }
+  .icon-btn { width: 30px; height: 30px; border-radius: 8px; transition: all .15s; }
+  .app { grid-template-columns: 336px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+  .sidebar {
+    top: 64px; height: calc(100vh - 64px); padding: 16px 14px;
+    background: linear-gradient(180deg, rgba(16, 26, 44, .96), rgba(11, 18, 32, .96));
+    scrollbar-color: #2a3b57 transparent;
+  }
+  .search-wrap { position: relative; }
+  .search-icon {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 15px; pointer-events: none;
+  }
+  .search-input {
+    padding: 10px 12px 10px 34px; border-radius: 11px;
+    background: rgba(11, 18, 32, .85); transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, .18); outline: none; }
+  .nav-section-title {
+    margin: 4px 2px 8px; font-size: 10.5px; letter-spacing: .9px;
+  }
+  .nav-count { background: rgba(59, 130, 246, .12); border-color: rgba(59, 130, 246, .3); color: #9cc2ff; }
+  .nav-list { gap: 5px; margin-bottom: 16px; }
+  .nav-item {
+    padding: 8px 10px; border-radius: 11px; transition: background .15s, border-color .15s, transform .12s;
+  }
+  .nav-item:hover { transform: translateX(2px); border-color: rgba(59, 130, 246, .25); }
+  .nav-item.active {
+    background: linear-gradient(135deg, rgba(59, 130, 246, .22), rgba(99, 102, 241, .1));
+    border-color: rgba(59, 130, 246, .65);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, .18), inset 3px 0 0 var(--primary);
+  }
+  .nav-item .num {
+    min-width: 26px; height: 24px; border-radius: 7px;
+    background: linear-gradient(180deg, #1d3150, #14233b);
+    border: 1px solid rgba(255, 255, 255, .06); color: var(--accent);
+  }
+  .nav-item.active .num { background: linear-gradient(180deg, var(--primary), #2563eb); color: #fff; border-color: transparent; }
+  .nav-item .nav-title { font-size: 12.5px; font-weight: 600; }
+  .git-panel {
+    margin-top: auto; border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; gap: 9px;
+    background: linear-gradient(180deg, rgba(11, 18, 32, .9), rgba(11, 18, 32, .65));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+  }
+  .git-panel h3 { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+  .git-panel h3::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .git-status {
+    max-height: 132px; border-radius: 10px; padding: 9px 10px;
+    background: rgba(6, 11, 20, .75); border-color: rgba(34, 50, 74, .8);
+    font-size: 10.5px; color: #a9bad3;
+  }
+  .git-row { gap: 6px; }
+  .git-row input {
+    padding: 8px 10px; border-radius: 9px; background: rgba(6, 11, 20, .75);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .git-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, .16); }
+  .git-row .btn { flex: 1 1 auto; }
+  #btn-commit-push { flex: 1 1 100%; min-height: 34px; }
+  .backup-list { max-height: 200px; scrollbar-color: #2a3b57 transparent; }
+  .backup-group { border-radius: 10px; background: rgba(6, 11, 20, .65); }
+  .main { padding: 24px clamp(16px, 3vw, 36px) 70px; }
+  .card {
+    border-radius: 16px; padding: 18px 20px; margin-bottom: 18px;
+    background: linear-gradient(180deg, rgba(22, 36, 59, .82), rgba(16, 26, 44, .96));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .03);
+  }
+  .card h2 { display: flex; align-items: center; gap: 9px; font-size: 13.5px; letter-spacing: .3px; }
+  .card h2::before { content: ''; width: 4px; height: 16px; border-radius: 3px; background: linear-gradient(180deg, var(--accent), #f97316); }
+  .editor-head {
+    align-items: center; padding: 18px 20px; margin-bottom: 18px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, .13), rgba(16, 26, 44, .92) 55%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  }
+  .editor-head h1 { font-size: clamp(19px, 1.7vw, 24px); margin-bottom: 6px; }
+  .editor-sub { font-family: Consolas, ui-monospace, monospace; font-size: 11.5px; color: #9cb2d1; }
+  .editor-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px;
+    border-radius: 999px; border: 1px solid var(--border); background: rgba(11, 18, 32, .6);
+    color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .3px;
+  }
+  .chip.accent { color: var(--accent); border-color: rgba(245, 158, 11, .35); }
+  .preview-box { text-align: right; }
+  .preview-box .btn { min-height: 38px; padding: 8px 14px; }
+  .preview-hint {
+    margin-top: 6px; font-size: 11px; color: var(--muted);
+    background: rgba(11, 18, 32, .55); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 8px; display: inline-block;
+  }
+  .field label { font-size: 10.5px; letter-spacing: .6px; color: #8ea3c2; }
+  .field input, .field select, .field textarea, .table-input {
+    border-radius: 10px; padding: 9px 11px; background: rgba(6, 11, 20, .72);
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .field input:hover, .table-input:hover { border-color: #355078; }
+  .field input:focus, .field select:focus, .field textarea:focus, .table-input:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, .16);
+  }
+  .videos-table th, .updates-table th, .story-table th {
+    padding: 7px 6px; background: rgba(6, 11, 20, .45); border-bottom-color: var(--border);
+  }
+  .videos-table td, .updates-table td, .story-table td { padding: 6px 5px; }
+  .videos-table tbody tr:hover td, .updates-table tbody tr:hover td { background: rgba(59, 130, 246, .05); }
+  .snippet-bar { gap: 6px; padding: 8px; border: 1px dashed var(--border); border-radius: 12px; background: rgba(6, 11, 20, .35); margin-bottom: 10px; }
+  .snippet-bar .btn { font-size: 11px; border-radius: 8px; min-height: 28px; padding: 3px 9px; color: #cfe0fb; }
+  .snippet-bar .btn:hover { border-color: rgba(59, 130, 246, .55); color: #fff; }
+  #body-editor {
+    min-height: 520px; border-radius: 12px; padding: 14px;
+    background: rgba(6, 11, 20, .82); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .25);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #body-editor:focus { outline: none; border-color: var(--primary); box-shadow: inset 0 2px 12px rgba(0, 0, 0, .25), 0 0 0 3px rgba(59, 130, 246, .16); }
+  .story-table td:first-child, .updates-table td.date-cell { font-family: Consolas, ui-monospace, monospace; }
+  .welcome {
+    position: relative; overflow: hidden; border-radius: 20px; padding: 32px;
+    background: linear-gradient(160deg, rgba(22, 36, 59, .95), rgba(16, 26, 44, .96));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+  }
+  .welcome::before {
+    content: ''; position: absolute; width: 320px; height: 320px; right: -120px; top: -160px;
+    background: radial-gradient(circle, rgba(59, 130, 246, .28), transparent 68%);
+  }
+  .welcome-badge {
+    display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px;
+    padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    color: var(--success); background: rgba(74, 222, 128, .08); border: 1px solid rgba(74, 222, 128, .3);
+  }
+  .welcome h1 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.3px; margin-bottom: 6px; }
+  .welcome-lead { color: #b4c4dc !important; font-size: 14.5px; max-width: 54ch; }
+  .welcome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0; }
+  .welcome-card {
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    background: rgba(11, 18, 32, .55); display: flex; flex-direction: column; gap: 4px;
+  }
+  .welcome-card strong { font-size: 13px; }
+  .welcome-card span { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .welcome kbd, .welcome code {
+    font-family: Consolas, ui-monospace, monospace; font-size: 11.5px;
+    background: rgba(59, 130, 246, .1); border: 1px solid rgba(59, 130, 246, .28);
+    border-radius: 6px; padding: 1px 6px; color: #cfe0fb;
+  }
+  .toast {
+    border-radius: 11px; padding: 11px 14px; font-size: 13px;
+    background: linear-gradient(180deg, #152640, #101a2c);
+    border-left-width: 4px; box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+  }
+  .toast.success { border-color: rgba(74, 222, 128, .32); border-left-color: var(--success); }
+  .toast.error { border-color: rgba(248, 113, 113, .35); border-left-color: var(--danger); }
+  .toast.warn { border-left-color: var(--accent); }
+  .toasts { right: 20px; bottom: 20px; }
+  .error-box { border-radius: 12px; }
+
+  /* ---- centered commit / push flash ---- */
+  .center-flash {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    pointer-events: none; opacity: 0; transition: opacity .2s ease;
+    background: radial-gradient(circle at center, rgba(11, 18, 32, .38), rgba(11, 18, 32, .12) 55%, transparent 75%);
+  }
+  .center-flash.show { opacity: 1; }
+  .flash-card {
+    width: min(460px, 92vw); padding: 24px 26px 22px; text-align: center;
+    border: 1px solid rgba(74, 222, 128, .55); border-radius: 18px;
+    background: linear-gradient(180deg, #162640, #0e1728);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .62), 0 0 0 1px rgba(255, 255, 255, .03), 0 0 42px rgba(74, 222, 128, .12);
+    transform: translateY(14px) scale(.94); transition: transform .24s cubic-bezier(.2, .9, .3, 1.15);
+  }
+  .center-flash.show .flash-card { transform: translateY(0) scale(1); }
+  .center-flash.error .flash-card {
+    border-color: rgba(248, 113, 113, .6);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .62), 0 0 42px rgba(248, 113, 113, .14);
+  }
+  .flash-icon {
+    width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; color: #06210f;
+    background: linear-gradient(180deg, #86efac, #4ade80);
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, .14), 0 10px 24px rgba(74, 222, 128, .28);
+  }
+  .center-flash.error .flash-icon {
+    color: #2b0808; background: linear-gradient(180deg, #fca5a5, #f87171);
+    box-shadow: 0 0 0 8px rgba(248, 113, 113, .14), 0 10px 24px rgba(248, 113, 113, .28);
+  }
+  .flash-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; line-height: 1.4; }
+  .flash-detail { color: #a9bad3; font-size: 12.5px; line-height: 1.65; overflow-wrap: anywhere; }
+  .flash-detail:empty { display: none; }
+  .center-flash.error .flash-title { color: #fecaca; }
+
+  @media (max-width: 920px) {
+    .toolbar { min-height: 56px; padding: 10px 14px; }
+    .app { grid-template-columns: 1fr; min-height: calc(100vh - 56px); }
+    .sidebar { position: static; top: auto; height: auto; max-height: 46vh; border-right: none; border-bottom: 1px solid var(--border); }
+    .welcome-grid { grid-template-columns: 1fr; }
+    .welcome { padding: 22px 18px; }
+    .editor-head { padding: 14px; }
+  }
 </style>
 </head>
 <body>
 <header class="toolbar">
-  <div class="brand"><span class="brand-dot"></span><span>Content Studio</span><small>local admin</small></div>
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span><span>Content Studio</span><small>local admin</small></div>
   <div class="toolbar-path" id="toolbar-path">No file selected</div>
   <div class="toolbar-actions">
     <span class="save-state" id="save-state">Ready</span>
-    <button type="button" class="btn" id="btn-refresh" title="Reload tree and git status">Refresh</button>
-    <button type="button" class="btn primary" id="btn-save" title="Save current file (Ctrl+S)">Save</button>
+    <button type="button" class="btn" id="btn-refresh" title="Reload tree and git status">↻ Refresh</button>
+    <button type="button" class="btn primary" id="btn-save" title="Save current file (Ctrl+S)">💾 Save</button>
   </div>
 </header>
 <div class="app">
   <aside class="sidebar">
-    <div>
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">⌕</span>
       <input id="search" class="search-input" type="search" placeholder="Search lessons by title or slug…" autocomplete="off" aria-label="Search lessons by title or slug">
     </div>
     <nav id="nav" aria-label="Content tree"></nav>
@@ -996,7 +1255,7 @@ const HTML = String.raw`<!doctype html>
       <div class="git-row">
         <button type="button" class="btn primary small" id="btn-commit-push" title="Commit all changes and push to GitHub">Commit &amp; Push</button>
         <button type="button" class="btn small" id="btn-push">Push</button>
-        <button type="button" class="btn small" id="btn-git-refresh">Refresh</button>
+        <button type="button" class="btn small" id="btn-git-refresh">↻</button>
       </div>
       <h3>Backups</h3>
       <div class="backup-list" id="backup-list"><span class="muted">No backups yet.</span></div>
@@ -1006,13 +1265,26 @@ const HTML = String.raw`<!doctype html>
     <div id="error-box" class="error-box" role="alert" hidden></div>
     <div id="editor-root">
       <div class="welcome">
+        <span class="welcome-badge">● Local Admin Workspace</span>
         <h1>Content Studio</h1>
-        <p>Edit lessons, updates and story captions from this local admin. Every write is backed up to <code>.studio-backup/</code> first.</p>
+        <p class="welcome-lead">Edit lessons, updates and story captions from one clean workspace — every save is backed up first.</p>
+        <div class="welcome-grid">
+          <div class="welcome-card"><strong>✏️ Structured editors</strong><span>Frontmatter form, videos table, updates &amp; captions.</span></div>
+          <div class="welcome-card"><strong>⚡ Live preview</strong><span>Open the lesson on the dev server in Arabic or English.</span></div>
+          <div class="welcome-card"><strong>🚀 Commit &amp; Push</strong><span>One button: asks for a commit title, commits and pushes.</span></div>
+        </div>
         <p>Pick a lesson or data file from the sidebar. Press <kbd>Ctrl+S</kbd> to save. Run <code>npm run dev</code> in another terminal for live previews.</p>
         <p class="muted">Allowed write targets: <code>src/content/**</code>, <code>src/data/updates.ts</code>, <code>src/data/story.ts</code>.</p>
       </div>
     </div>
   </main>
+</div>
+<div class="center-flash" id="center-flash" role="status" aria-live="assertive" aria-atomic="true" hidden>
+  <div class="flash-card">
+    <div class="flash-icon" id="flash-icon" aria-hidden="true">✓</div>
+    <div class="flash-title" id="flash-title"></div>
+    <div class="flash-detail" id="flash-detail" dir="auto"></div>
+  </div>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
@@ -1047,6 +1319,23 @@ const HTML = String.raw`<!doctype html>
     var box = document.getElementById('toasts');
     box.appendChild(el);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4400);
+  }
+  var flashTimer = null;
+  function centerFlash(title, detail, type) {
+    var box = document.getElementById('center-flash');
+    if (!box) return;
+    box.className = 'center-flash ' + (type === 'error' ? 'error' : 'success');
+    document.getElementById('flash-icon').textContent = type === 'error' ? '!' : '✓';
+    document.getElementById('flash-title').textContent = title || '';
+    document.getElementById('flash-detail').textContent = detail || '';
+    box.hidden = false;
+    void box.offsetWidth;
+    box.classList.add('show');
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () {
+      box.classList.remove('show');
+      setTimeout(function () { if (!box.classList.contains('show')) box.hidden = true; }, 240);
+    }, type === 'error' ? 6000 : 3800);
   }
   function setSaveState(text, dirty) {
     saveStateEl.textContent = text;
@@ -1229,9 +1518,10 @@ const HTML = String.raw`<!doctype html>
     var snippets = ['VideoEmbed', 'Figure', 'InteractiveFormula', 'InteractiveQuiz', 'SimulationEmbed', 'LessonSummary', 'VideoScript'];
     var html = '<div class="editor">' +
       '<div class="editor-head">' +
-        '<div><h1 id="editor-title" dir="auto">' + esc(fm.title || cur.slug) + '</h1><div class="editor-sub">' + esc(cur.path) + '</div></div>' +
-        '<div><a class="btn accent" id="preview-link" href="' + esc(previewUrl(cur)) + '" target="_blank" rel="noopener">Live preview ↗</a>' +
-        '<div class="preview-hint">شغّل npm run dev في terminal تاني</div></div>' +
+        '<div><h1 id="editor-title" dir="auto">' + esc(fm.title || cur.slug) + '</h1><div class="editor-sub">' + esc(cur.path) + '</div>' +
+        '<div class="editor-meta"><span class="chip accent">' + (cur.lang === 'en' ? 'English' : 'العربية') + '</span><span class="chip">Lesson ' + esc(fm.lesson == null ? '?' : fm.lesson) + '</span><span class="chip">MDX</span></div></div>' +
+        '<div class="preview-box"><a class="btn accent" id="preview-link" href="' + esc(previewUrl(cur)) + '" target="_blank" rel="noopener">Live preview ↗</a>' +
+        '<div><div class="preview-hint">شغّل npm run dev في terminal تاني</div></div></div>' +
       '</div>' +
       '<div class="card"><h2>Frontmatter</h2><div class="form-grid">' +
         '<div class="field full"><label for="f-title">Title</label><input id="f-title" type="text" dir="auto" value="' + esc(fm.title || '') + '"></div>' +
@@ -1268,7 +1558,8 @@ const HTML = String.raw`<!doctype html>
   function renderUpdatesEditor(cur) {
     var rows = Array.isArray(cur.updates) ? cur.updates : [];
     var html = '<div class="editor">' +
-      '<div class="editor-head"><div><h1>Updates</h1><div class="editor-sub">' + esc(cur.path) + '</div></div></div>' +
+      '<div class="editor-head"><div><h1>Updates</h1><div class="editor-sub">' + esc(cur.path) + '</div>' +
+      '<div class="editor-meta"><span class="chip accent">' + rows.length + ' rows</span><span class="chip">updates.ts</span></div></div></div>' +
       '<div class="card"><h2>Updates rows</h2><div class="table-wrap"><table class="updates-table"><thead><tr>' +
       '<th>type</th><th>date (ISO)</th><th>ar</th><th>en</th><th></th></tr></thead><tbody id="updates-body">' +
       rows.map(updateRowHtml).join('') + '</tbody></table></div>' +
@@ -1290,7 +1581,8 @@ const HTML = String.raw`<!doctype html>
     }
     captions.sort(function (a, b) { return Number(a.n) - Number(b.n); });
     var html = '<div class="editor">' +
-      '<div class="editor-head"><div><h1>Story captions</h1><div class="editor-sub">' + esc(cur.path) + '</div></div></div>' +
+      '<div class="editor-head"><div><h1>Story captions</h1><div class="editor-sub">' + esc(cur.path) + '</div>' +
+      '<div class="editor-meta"><span class="chip accent">12 pages</span><span class="chip">captionAr / captionEn only</span></div></div></div>' +
       '<div class="card"><h2>12 story pages (captions only)</h2><div class="table-wrap"><table class="story-table"><thead><tr>' +
       '<th>Page</th><th>Caption AR</th><th>Caption EN</th></tr></thead><tbody id="story-body">' +
       captions.map(storyRowHtml).join('') + '</tbody></table></div></div></div>';
@@ -1466,11 +1758,32 @@ const HTML = String.raw`<!doctype html>
     return api('/api/backups').then(function (data) { renderBackups(data.backups); }).catch(function (e) { toast(e.message, 'error'); });
   }
 
+  var gitButtonByLabel = { commit: 'btn-commit', push: 'btn-push', 'commit-push': 'btn-commit-push' };
+  function setGitBusy(busy, label) {
+    ['btn-commit', 'btn-push', 'btn-commit-push'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = !!busy;
+      b.classList.toggle('is-busy', !!(busy && id === gitButtonByLabel[label]));
+    });
+  }
+  function flashGitResult(label, body, data) {
+    var msg = body && body.message ? String(body.message).trim() : '';
+    if (label === 'commit') {
+      centerFlash('تم عمل Commit بنجاح', msg ? 'Commit message: ' + msg : 'Changes committed locally', 'success');
+    } else if (label === 'push') {
+      centerFlash('تم الـ Push على GitHub بنجاح', 'Your commits are now on GitHub', 'success');
+    } else {
+      centerFlash('تم الـ Commit والـ Push بنجاح', msg ? msg : 'Changes committed and pushed to GitHub', 'success');
+    }
+  }
   function gitAction(url, body, okMsg, label) {
+    setGitBusy(true, label);
     api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
       .then(function (data) {
         setError(null);
         toast(okMsg, 'success');
+        flashGitResult(label, body, data);
         if (label === 'commit' || label === 'commit-push') document.getElementById('commit-msg').value = '';
         if (data.output) console.log(label + ': ' + data.output);
         loadStatus();
@@ -1482,8 +1795,10 @@ const HTML = String.raw`<!doctype html>
         if (e.data && e.data.output) lines = lines.concat(String(e.data.output).trim().split('\n').filter(Boolean));
         setError(lines, 'Git failed');
         toast(e.message, 'error');
+        centerFlash('فشلت العملية', lines.join(' — '), 'error');
         loadStatus();
-      });
+      })
+      .then(function () { setGitBusy(false, label); });
   }
 
   // ---- bindings ----

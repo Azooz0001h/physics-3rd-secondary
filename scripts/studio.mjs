@@ -86,8 +86,12 @@ function writeWithBackup(rel, content) {
 }
 
 // ---------- Frontmatter parsing / serialization ----------
+function detectEol(text) {
+  return text.includes('\r\n') ? '\r\n' : '\n'
+}
+
 function splitLines(text) {
-  return text.split('\n')
+  return text.split(/\r?\n/)
 }
 
 function parseQuoted(raw) {
@@ -225,6 +229,7 @@ function parseFrontmatter(fmLines) {
 
 function parseLessonRaw(raw) {
   const text = stripBom(raw)
+  const eol = detectEol(text)
   const lines = splitLines(text)
   if (lines[0] !== '---') {
     const first = lines[0] || ''
@@ -240,12 +245,13 @@ function parseLessonRaw(raw) {
   const parsedFm = parseFrontmatter(fmLines)
   return {
     raw: text,
+    eol,
     lines,
     close,
     fmLines,
     blocks: parsedFm.blocks,
     frontmatter: parsedFm.fm,
-    body: lines.slice(close + 1).join('\n'),
+    body: lines.slice(close + 1).join(eol),
   }
 }
 
@@ -340,8 +346,10 @@ function buildLessonFromStructured(oldRaw, incoming) {
     if (!Object.prototype.hasOwnProperty.call(desired, k) || originalKeySet.has(k)) continue
     outFm.push(...serializeBlock(k, desired[k]))
   }
-  const newBody = typeof incoming.body === 'string' ? incoming.body : parsed.body
-  const content = ['---', ...outFm, '---', newBody].join('\n')
+  const rawBody = typeof incoming.body === 'string' ? incoming.body : parsed.body
+  const bodyLf = rawBody.replace(/\r\n?/g, '\n')
+  const newBody = parsed.eol === '\r\n' ? bodyLf.replace(/\n/g, '\r\n') : bodyLf
+  const content = ['---', ...outFm, '---'].join(parsed.eol) + parsed.eol + newBody
   return { content, frontmatter: desired, body: newBody }
 }
 
@@ -520,6 +528,7 @@ function regenerateUpdates(src, rows) {
   })
   if (errors.length) throw new HttpError(400, 'Updates lint failed', { errors })
   const { open, close } = scanArrayBounds(src)
+  const eol = detectEol(src)
   const entries = rows.map((r) => {
     const lines = [
       '  {',
@@ -530,15 +539,15 @@ function regenerateUpdates(src, rows) {
     ]
     if (r.lesson !== undefined && r.lesson !== null && r.lesson !== '') lines.push('    lesson: ' + Number(r.lesson) + ',')
     lines.push('  }')
-    return lines.join('\n')
-  }).join(',\n')
-  const replacement = '[\n' + entries + '\n]'
+    return lines.join(eol)
+  }).join(',' + eol)
+  const replacement = '[' + eol + entries + eol + ']'
   return src.slice(0, open) + replacement + src.slice(close + 1)
 }
 
 function parseStory(src) {
   const pages = []
-  for (const line of src.split('\n')) {
+  for (const line of splitLines(src)) {
     const nm = /\bn:\s*(\d+),/.exec(line)
     if (!nm || !/captionAr\s*:/.test(line)) continue
     const ca = /captionAr:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/.exec(line)
@@ -561,7 +570,8 @@ function regenerateStory(src, captions) {
     if (map.has(n)) throw new HttpError(400, 'Duplicate story page ' + n)
     map.set(n, { captionAr: String(c.captionAr ?? ''), captionEn: String(c.captionEn ?? '') })
   }
-  const lines = src.split('\n')
+  const eol = detectEol(src)
+  const lines = splitLines(src)
   let changed = 0
   const out = lines.map((line) => {
     const nm = /\bn:\s*(\d+),/.exec(line)
@@ -575,7 +585,7 @@ function regenerateStory(src, captions) {
     return next
   })
   if (map.size !== 12) throw new HttpError(400, 'Story captions must include all 12 pages')
-  return { content: out.join('\n'), changed }
+  return { content: out.join(eol), changed }
 }
 
 // ---------- Git / backups ----------

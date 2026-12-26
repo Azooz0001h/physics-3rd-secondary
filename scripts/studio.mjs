@@ -803,6 +803,24 @@ async function handleApi(req, res, url) {
     if (push.status !== 0) return sendJson(res, 400, { ok: false, error: 'git push failed', output })
     return sendJson(res, 200, { ok: true, output })
   }
+  if (req.method === 'POST' && p === '/api/commit-push') {
+    const body = await readJsonBody(req)
+    const message = String(body.message ?? '').trim()
+    if (!message) throw new HttpError(400, 'Commit message is required')
+    ensureBackupIgnored()
+    const add = runGit(['add', '-A'])
+    if (add.status !== 0) {
+      return sendJson(res, 400, { ok: false, error: 'git add failed', output: (add.stderr || '') + (add.stdout || '') })
+    }
+    const commit = runGit(['commit', '-m', message])
+    const commitOutput = (commit.stdout || '') + (commit.stderr || '')
+    if (commit.status !== 0) return sendJson(res, 400, { ok: false, error: 'git commit failed (maybe nothing to commit?)', output: commitOutput })
+    const push = runGit(['push'])
+    const pushOutput = (push.stdout || '') + (push.stderr || '')
+    const output = commitOutput + pushOutput
+    if (push.status !== 0) return sendJson(res, 400, { ok: false, error: 'Committed locally, but git push failed', output })
+    return sendJson(res, 200, { ok: true, output })
+  }
   throw new HttpError(404, 'Unknown API route')
 }
 
@@ -882,7 +900,7 @@ const HTML = String.raw`<!doctype html>
   .git-panel { margin-top: auto; border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
   .git-panel h3 { margin: 0; font-size: 12px; letter-spacing: .7px; text-transform: uppercase; color: var(--accent); }
   .git-status { margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--muted); font: 11px/1.45 Consolas, ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 150px; overflow: auto; direction: ltr; text-align: left; }
-  .git-row { display: flex; gap: 6px; align-items: center; }
+  .git-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .git-row input { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
   .backup-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
   .backup-group { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: var(--bg); }
@@ -966,6 +984,7 @@ const HTML = String.raw`<!doctype html>
         <button type="button" class="btn success small" id="btn-commit">Commit</button>
       </div>
       <div class="git-row">
+        <button type="button" class="btn primary small" id="btn-commit-push" title="Commit all changes and push to GitHub">Commit &amp; Push</button>
         <button type="button" class="btn small" id="btn-push">Push</button>
         <button type="button" class="btn small" id="btn-git-refresh">Refresh</button>
       </div>
@@ -1442,7 +1461,7 @@ const HTML = String.raw`<!doctype html>
       .then(function (data) {
         setError(null);
         toast(okMsg, 'success');
-        if (label === 'commit') document.getElementById('commit-msg').value = '';
+        if (label === 'commit' || label === 'commit-push') document.getElementById('commit-msg').value = '';
         if (data.output) console.log(label + ': ' + data.output);
         loadStatus();
         loadBackups();
@@ -1479,6 +1498,15 @@ const HTML = String.raw`<!doctype html>
   });
   document.getElementById('btn-push').addEventListener('click', function () {
     gitAction('/api/push', {}, 'Pushed to origin', 'push');
+  });
+  document.getElementById('btn-commit-push').addEventListener('click', function () {
+    var input = document.getElementById('commit-msg');
+    var msg = window.prompt('اكتب عنوان الـ commit (Commit message):', input.value.trim());
+    if (msg === null) return;
+    msg = msg.trim();
+    if (!msg) { toast('Commit message is required', 'warn'); return; }
+    input.value = msg;
+    gitAction('/api/commit-push', { message: msg }, 'Committed and pushed to GitHub', 'commit-push');
   });
   document.getElementById('backup-list').addEventListener('click', function (e) {
     var btn = e.target.closest('[data-restore]');

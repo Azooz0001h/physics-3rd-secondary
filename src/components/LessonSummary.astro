@@ -171,7 +171,7 @@ const renderedFormulas = formulas.map(f => ({
   th { background: var(--accent-soft); color: var(--accent-strong); }
   .formula-cell { font-family: 'Cairo', system-ui; direction: ltr; text-align: center !important; color: var(--text); }
   .formula-cell-inner { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
-  .copy-btn { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.72rem; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .copy-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 44px; min-width: 44px; padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 0.8125rem; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
   .copy-btn:hover { color: var(--primary-strong); background: var(--primary-soft); border-color: var(--primary-border); }
   .copy-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .copy-btn.is-copied { color: var(--success); border-color: var(--success); background: var(--surface); }
@@ -186,7 +186,7 @@ const renderedFormulas = formulas.map(f => ({
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   }
   @media (max-width: 768px) {
-    .copy-btn { min-height: 44px; min-width: 44px; padding: 0.45rem 0.8rem; }
+    .copy-btn { padding: 0.45rem 0.8rem; }
   }
   @media (max-width: 640px) { dl { grid-template-columns: 1fr; } ul { columns: 1; } .table-hint { display: block; } }
   @media (max-width: 480px) {

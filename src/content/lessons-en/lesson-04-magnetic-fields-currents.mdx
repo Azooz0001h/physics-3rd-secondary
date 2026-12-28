@@ -14,7 +14,6 @@ import SimulationEmbed from '../../components/SimulationEmbed.astro'
 import LessonSummary from '../../components/LessonSummary.astro'
 import VideoScript from '../../components/VideoScript.astro'
 
-# Magnetic Field of Electric Current in Different Shapes
 
 > **Introduction:** **Oersted** discovered in 1820 that passing an electric current through a conductor causes deflection of a magnetic needle placed nearby, proving that **electric current produces a magnetic field** around it. This relationship between electricity and magnetism is the basis of electromagnetism and its wide applications (motors, generators, transformers, etc.).
 
@@ -180,10 +179,10 @@ $$\frac{B_{\text{circular}}}{B_{\text{solenoid}}} = \frac{L}{2r}$$
       explanation: "B_circular = μ₀NI/2r, B_solenoid = μ₀NI/L, ratio = L/2r"
     },
     {
-      question: "Ampere's right-hand rule determines field direction for:",
-      options: ["Circular loop only", "Straight wire only", "Solenoid only", "Straight wire and solenoid"],
-      correctIndex: 1,
-      explanation: "Right-hand rule is for straight wire; for loops/solenoids use right-hand grip rule"
+      question: "Ampere's right-hand rule is used to determine the magnetic field direction around:",
+      options: ["A straight current-carrying wire", "A current-carrying circular loop", "A current-carrying solenoid", "Both a circular loop and a solenoid"],
+      correctIndex: 0,
+      explanation: "Ampere's right-hand rule (thumb along current, fingers along the field) is for a straight wire; circular loops and solenoids use the right-hand screw rule"
     }
   ]}
 />
@@ -192,8 +191,8 @@ $$\frac{B_{\text{circular}}}{B_{\text{solenoid}}} = \frac{L}{2r}$$
 
 
 ## 8. Interactive simulation
-<SimulationEmbed
-  src="https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_ar.html"
+<SimulationEmbed lang="en"
+  src="https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_en.html"
   title="Simulation of Magnets and Electromagnets"
 />
 

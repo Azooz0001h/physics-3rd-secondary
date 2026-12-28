@@ -10,6 +10,12 @@ export interface Update {
 
 export const updates: Update[] = [
   {
+    date: '2026-12-28',
+    type: 'update',
+    ar: 'تحسينات الدروس: إزالة العنوان المكرر وتصحيح لغة المكونات والمحاكاة في النسخة الإنجليزية',
+    en: 'Lesson polish: removed duplicate headings and fixed component/simulation language on English pages',
+  },
+  {
     date: '2026-12-26',
     type: 'new',
     ar: 'مقدمة قانون أول للدائرة المغلقة',
@@ -59,9 +65,9 @@ export const updates: Update[] = [
 ]
 
 export const TYPE_COLORS: Record<UpdateType, string> = {
-  new: '#22c55e',
-  update: '#3b82f6',
-  soon: '#f59e0b',
+  new: 'var(--update-new)',
+  update: 'var(--update-update)',
+  soon: 'var(--update-soon)',
 }
 
 export const TYPE_LABELS: Record<UpdateType, { ar: string; en: string }> = {

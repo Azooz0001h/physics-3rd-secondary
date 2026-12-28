@@ -56,6 +56,19 @@ test('setQuizScore writes quiz data under physics-progress and keeps completed s
   assert.deepEqual(progress['lesson-1'].quiz, { score: 3, total: 3, at: 5678 })
 })
 
+test('setQuizScore stores valid answers for reload hydration and ignores malformed ones', () => {
+  const storage = createStorage()
+  setQuizScore('lesson-3', 2, 3, storage, 1234, [0, 2, 1])
+  assert.deepEqual(readProgress(storage)['lesson-3'].quiz, {
+    score: 2, total: 3, at: 1234, answers: [0, 2, 1]
+  })
+
+  setQuizScore('lesson-4', 1, 2, storage, 5678, [1])
+  assert.deepEqual(readProgress(storage)['lesson-4'].quiz, {
+    score: 1, total: 2, at: 5678
+  })
+})
+
 test('markCompleted preserves existing quiz score', () => {
   const storage = createStorage()
   setQuizScore('lesson-2', 1, 4, storage, 42)
@@ -92,12 +105,16 @@ test('corrupt or malformed progress JSON falls back safely', () => {
 
   storage.setItem(PROGRESS_KEY, JSON.stringify({
     valid: { completed: true, quiz: { score: 2, total: 3, at: 10 } },
+    withAnswers: { completed: false, quiz: { score: 2, total: 3, at: 11, answers: [0, 2, 1] } },
+    badAnswers: { completed: false, quiz: { score: 1, total: 2, at: 12, answers: [0, 'x'] } },
     badQuiz: { completed: 'yes', quiz: { score: 'x', total: 3, at: 10 } },
     nullEntry: null,
     arrayEntry: []
   }))
   assert.deepEqual(readProgress(storage), {
     valid: { completed: true, quiz: { score: 2, total: 3, at: 10 } },
+    withAnswers: { completed: false, quiz: { score: 2, total: 3, at: 11, answers: [0, 2, 1] } },
+    badAnswers: { completed: false, quiz: { score: 1, total: 2, at: 12 } },
     badQuiz: { completed: true, quiz: null }
   })
 

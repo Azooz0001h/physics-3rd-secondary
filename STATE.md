@@ -1,4 +1,4 @@
-# STATE — updated: 2026-12-18
+# STATE — updated: 2026-12-28
 ## Done
 - Corrected Arabic language in all 12 lessons (hamza/tanween/grammar/typos: أثلاث→ثلاثة, مضخافات→مضاعفات, جداً→جدًا, يلقاها→يلاقيها, بقاء→حفظ, etc.) and removed non-Arabic artifacts.
 - Merged each ar/en pair as a union: added Arabic-only content to English and English-only content to Arabic (examples, sections, simulations, quizzes, summaries, video scripts); both directions fully translated.
@@ -73,6 +73,17 @@
 
 - **Added studio desktop launcher + Commit & Push:** `scripts/launch-studio.ps1` checks port 4322, starts `node scripts/studio.mjs` minimized if needed, waits for readiness and opens `http://127.0.0.1:4322`; Desktop shortcut "Physics Content Studio" invokes it hidden. Studio git panel gains a "Commit & Push" button that prompts for a commit title (defaults to the input value), then calls `POST /api/commit-push` (`git add -A` → `git commit -m` → `git push`, reporting local-commit-but-push-failed clearly). Build 28 pages, tests 26/26.
 
+- **100x benchmark round 1 quick fixes (content gap F2 left for later by owner):**
+  - F3 quiz hydration from localStorage: `src/utils/progress.ts` now stores optional per-question `answers` (validated on read, new `setQuizScore(..., answers?)` param + test); `InteractiveQuiz.astro` hydrates score/selected answers/disabled options/explanations/saved message on load; lesson completion button/status hydrates from `completed` on reload. Verified in headless Chrome ar/en (6/6 persists after reload, 24 options disabled, completion text shown).
+  - F9 headings: all 24 MDX lessons had their duplicate `# title` removed via Content Studio (single `<h1>` in `LessonLayout` header); both homepage heroes changed to `<h1>` (`.hero h1` in theme.css). Built check: every page has exactly 1 `<h1>`, story readers unchanged.
+  - F5/F6 content language: added `lang="en"` to every EN `Figure`/`SimulationEmbed`, fixed EN lesson-01 Arabic heading/5 video titles + `lang="ar"`→`lang="en"`, translated heading, fixed 5 PhET `_ar`/`_en` mismatches across lessons 1/3/4/5 (ar+en) via Studio; `Figure.astro` accepts optional `lang`. Built check: zero Arabic in EN article text, all PhET iframes match page locale, all play labels/captions English.
+  - F7/F11 tap targets & copy text: 44px min targets for `.var-input input`, `.copy-btn` (font-size 13px), breadcrumb links, TOC links + mobile summary, quiz options, header search/theme/lang/logo, `.search-toggle`/`.search-close`, `.pagefind-ui__search-clear`, `.updates-toggle`, `.hero-feedback-btn`, `.hero-resume-btn`, search/header controls; measured ≥44×44 at 320px and desktop.
+  - F8 contrast: light `--primary:#1d4ed8`, `--primary-strong:#1e40af`, `--primary-hover:#1e40af`, `--success:#15803d`, new `--update-new/update/soon` tokens (`#15803d/#1d4ed8/#b45309`, dark `#4ade80/#60a5fa/#fbbf24`) and `TYPE_COLORS` uses them; measured light ratios 4.76–14.63:1 (badges 5.02–6.7:1; dark 7.36–11.22:1).
+  - F10 PhET console errors: added `allow="unload"` on `SimulationEmbed` iframe; headless Chrome on AR lessons 11/12 confirms PhET iframe loads (200) with zero console/permission errors.
+  - F12 TOC: immediate active lock on click, active/`aria-current` only in the visible shell (mobile vs desktop media query). Verified at 360/1280: one active link, correct hash/target.
+  - F4 lesson-04 Q4 was reworded in both languages so it unambiguously asks about the straight wire per the lesson's definitions (correctIndex 0); judge's claim that index 1 was wrong conflicted with the lesson's own rule naming (lines 47–48, 69–70, 96, 185).
+  - Story bar title hidden ≤480px (resolves visual-signoff truncation minor). Added `src/data/updates.ts` entry (2026-12-28, update). `npm test` 27/27, `npm run build` 28 pages / Pagefind 24 pages. Full triage notes in `.100x/review/triage.md`.
+
 ### Story image payload before/after
 | Asset set | Files | Total bytes | Size |
 |---|---|---|---|
@@ -84,12 +95,13 @@
 ## Next
 1. Enrich lessons 7-12 further with full book detail if desired (now structurally paired).
 ## Issues
+- **100x review round 1 — F2 blocker deferred by owner: lessons 7–12 have no InteractiveQuiz, lessons 4–12 no Figure diagrams, lessons 3–12 no VideoEmbed facades (ar+en).** Round cannot be formally closed while this blocker is open.
 - WEB3FORMS_KEY موجود في الكود (public key بالتصميم، وليس secret). OWNER_EMAIL نُقل إلى .env (مستبعد من git عبر .gitignore، مثال في .env.example). mailto fallback يشتغل لو المفتاح غير مضبوط أو الإيميل غير مضبوط.
 - لسه فيه hex جوه MDX: لينكات سلايدات lesson-01/lesson-02 (ar+en) فيها `style="background:#eff6ff;border:#bfdbfe;color:#1d4ed8"` — تفضل فاتحة في الداكن (مقروءة لكن مش متسقة) لأن ملفات المحتوى مش مسموحة في المهمة.
 - **خطوة يدوية للمالك: ضيف `public/og.png` مقاس 1200×630 (سكرين شوت للرئيسية مفيش مشكلة) — لحد ما يتضاف، `og:image`/`twitter:image` بيشاوروا على ملف 404 فالـ preview بيطلع بالعنوان والوصف بس.**
 - **Lighthouse على صفحة الدرس لسه عليه 3 ملاحظات a11y (الصفحة 98) وكلها مستحيل تتصلح من الملفات المسموحة: `heading-order` (h4 جوه VideoEmbed)، `label-content-name-mismatch` (aria-label "Play video" مش مطابق للنص الظاهر جوه الـ facade)، و`svg-img-alt` (MathJax SVG بيتولد بـ `role="img"` ومفيش accessible name). محتاجة تعديل `src/components/VideoEmbed.astro` و`src/utils/mathjax.ts` في مهمة منفصلة.**
 ## Last commit
-- feat: polish Content Studio UI and add centered commit/push flash.
+- fix: resolve 100x benchmark quick fixes (quiz hydration, h1, contrast, tap targets, EN leaks, TOC)
 
 ## Mobile status
 - 320/360/390/480/768 ar+en: no horizontal body scroll, tabs visible (short <480, full >=480), tables/math scroll in block, all controls >=44px; desktop lesson metrics identical to c5940a2.

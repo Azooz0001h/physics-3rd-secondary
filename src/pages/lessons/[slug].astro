@@ -63,9 +63,14 @@ const totalLessons = 12
 
     const apply = () => {
       const done = Boolean(lessonId && readProgress()[lessonId]?.completed)
-      if (done && btn) {
-        btn.classList.add('is-completed')
-        btn.textContent = isEn ? '✅ Lesson completed' : '✅ تم إنهاء الدرس'
+      if (btn) {
+        btn.classList.toggle('is-completed', done)
+        btn.textContent = done
+          ? (isEn ? '✅ Lesson completed' : '✅ تم إنهاء الدرس')
+          : (isEn ? '✅ Mark lesson complete' : '✅ إنهاء الدرس')
+      }
+      if (done && status && !status.textContent) {
+        status.textContent = isEn ? 'Saved locally ✓' : 'تم الحفظ محليًا ✓'
       }
       return done
     }

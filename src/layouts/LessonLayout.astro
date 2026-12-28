@@ -287,16 +287,24 @@ const t = isEn
 
         const links = Array.from(document.querySelectorAll('.toc-nav a[data-target]'))
         const header = document.querySelector('.site-header')
+        const desktopQuery = window.matchMedia('(min-width: 1024px)')
         let activeId = ''
+        let clickLockId = ''
+        let clickLockTimer = 0
 
         function headerOffset() {
           return (header ? header.getBoundingClientRect().height : 0) + 16
         }
 
+        function visibleNav() {
+          return desktopQuery.matches ? desktopNav : mobileNav
+        }
+
         function setActive(id) {
           activeId = id || ''
+          const nav = visibleNav()
           links.forEach(function(link) {
-            const on = link.dataset.target === activeId
+            const on = link.dataset.target === activeId && link.closest('.toc-nav') === nav
             link.classList.toggle('is-active', on)
             if (on) link.setAttribute('aria-current', 'location')
             else link.removeAttribute('aria-current')
@@ -304,6 +312,7 @@ const t = isEn
         }
 
         function updateActive(force) {
+          if (!force && clickLockId) return
           const offset = headerOffset() + 4
           const doc = document.documentElement
           const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2
@@ -316,6 +325,16 @@ const t = isEn
             })
           }
           if (force || current !== activeId) setActive(current)
+        }
+
+        function lockActive(id) {
+          clickLockId = id || ''
+          setActive(id)
+          window.clearTimeout(clickLockTimer)
+          clickLockTimer = window.setTimeout(function() {
+            clickLockId = ''
+            updateActive(true)
+          }, 900)
         }
 
         let observer = null
@@ -349,7 +368,10 @@ const t = isEn
         document.addEventListener('click', function(event) {
           const target = event.target instanceof Element ? event.target.closest('.toc-nav a[data-target]') : null
           if (!target) return
-          if (scrollToTarget(target)) event.preventDefault()
+          if (scrollToTarget(target)) {
+            event.preventDefault()
+            lockActive(target.dataset.target || '')
+          }
         })
 
         let ticking = false
@@ -364,8 +386,15 @@ const t = isEn
 
         window.addEventListener('resize', function() {
           setupObserver()
-          updateActive(false)
+          updateActive(true)
         }, { passive: true })
+        if (typeof desktopQuery.addEventListener === 'function') {
+          desktopQuery.addEventListener('change', function() {
+            clickLockId = ''
+            window.clearTimeout(clickLockTimer)
+            updateActive(true)
+          })
+        }
 
         setupObserver()
         updateActive(true)
@@ -396,8 +425,8 @@ const t = isEn
   .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .lang-switch { background: var(--primary-soft); color: var(--primary-strong) !important; padding: var(--space-1) var(--space-2); border-radius: 999px; font-size: var(--fs-0); border: 1px solid var(--primary-border); transition: background 0.2s; }
   .lang-switch:hover { background: var(--primary-hover-soft); }
-  .breadcrumb { padding: var(--space-2) 0; font-size: var(--fs-0); color: var(--muted); }
-  .breadcrumb a { color: var(--primary); text-decoration: none; }
+  .breadcrumb { padding: 0; font-size: var(--fs-0); color: var(--muted); }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-inline: 0.25rem; color: var(--primary); text-decoration: none; }
   .breadcrumb a:hover { text-decoration: underline; }
   .lesson-header { text-align: center; margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 2px solid var(--border); }
   .lesson-badge { background: var(--primary); color: var(--on-primary); padding: var(--space-1) var(--space-2); border-radius: 999px; font-size: var(--fs-0); font-weight: 600; }
@@ -421,13 +450,13 @@ const t = isEn
   .site-footer { text-align: center; padding: var(--space-4); color: var(--muted); font-size: var(--fs-0); }
   .site-footer a { color: var(--primary); }
   .toc-mobile { margin-top: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: var(--space-2); box-shadow: 0 2px 8px var(--shadow); }
-  .toc-mobile summary { cursor: pointer; font-weight: 700; color: var(--text-strong); font-size: var(--fs-0); }
+  .toc-mobile summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--text-strong); font-size: var(--fs-0); }
   .toc-mobile[open] summary { margin-bottom: var(--space-1); }
   .toc-desktop { display: none; }
   .toc-title { margin: 0 0 var(--space-1); font-size: var(--fs-0); font-weight: 800; color: var(--text-strong); }
   .toc-nav :global(ol) { list-style: none; margin: 0; padding: 0; }
   .toc-nav :global(li) { margin: calc(var(--space-1) / 3) 0; }
-  .toc-nav :global(a) { display: block; padding: var(--space-1); border-radius: 6px; border-inline-start: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: var(--fs-0); line-height: 1.45; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+  .toc-nav :global(a) { display: flex; align-items: center; min-height: 44px; padding: var(--space-1); border-radius: 6px; border-inline-start: 2px solid transparent; color: var(--muted); text-decoration: none; font-size: var(--fs-0); line-height: 1.45; transition: color 0.2s, background 0.2s, border-color 0.2s; }
   .toc-nav :global(a:hover) { color: var(--primary); background: var(--primary-soft); }
   .toc-nav :global(a:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
   .toc-nav :global(a.toc-link--h3) { padding-inline-start: var(--space-3); font-size: var(--fs-0); }
@@ -448,8 +477,6 @@ const t = isEn
     .lesson-header h1 { font-size: var(--fs-3); }
   }
   @media (max-width: 1023px) {
-    .toc-mobile summary { display: flex; align-items: center; min-height: 44px; }
-    .toc-nav :global(a) { min-height: 44px; display: flex; align-items: center; }
     .lesson-content :global(mjx-container) { padding-block: 2px; }
   }
   @media (max-width: 768px) {

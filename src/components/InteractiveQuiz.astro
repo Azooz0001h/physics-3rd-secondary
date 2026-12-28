@@ -55,7 +55,7 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
 </section>
 
 <script>
-  import { setQuizScore } from '../utils/progress'
+  import { readProgress, setQuizScore } from '../utils/progress'
 
   function initQuiz(root) {
     if (root.dataset.quizReady) return
@@ -69,13 +69,63 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     const segments = location.pathname.split('/').filter(Boolean)
     const lessonsIndex = segments.lastIndexOf('lessons')
     const lessonId = lessonsIndex >= 0 && segments[lessonsIndex + 1] ? segments[lessonsIndex + 1] : ''
+    const answers = new Array(total).fill(-1)
     let score = 0
     let answeredCount = 0
 
-    items.forEach((item) => {
+    function renderScore(value) {
+      if (!scoreEl) return
+      scoreEl.textContent = isEn
+        ? `Score: ${value} / ${total}`
+        : `النتيجة: ${value} / ${total}`
+    }
+
+    function applyAnswer(qIdx, chosen) {
+      const item = items[qIdx]
+      if (!item) return
       const correct = Number(item.dataset.correct)
       const buttons = item.querySelectorAll('.quiz-opt')
       const explanation = item.querySelector('.quiz-explanation')
+      buttons.forEach((b) => { b.disabled = true })
+      if (chosen === correct) {
+        if (buttons[chosen]) buttons[chosen].classList.add('is-correct')
+        score += 1
+      } else {
+        if (buttons[chosen]) buttons[chosen].classList.add('is-wrong')
+        if (buttons[correct]) buttons[correct].classList.add('is-correct')
+      }
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === buttons[chosen] ? 'true' : 'false'))
+      if (explanation) explanation.hidden = false
+      renderScore(score)
+      answeredCount += 1
+    }
+
+    function hydrate() {
+      if (!lessonId) return
+      const entry = readProgress()[lessonId]
+      const saved = entry?.quiz
+      if (!saved || saved.total !== total) return
+      if (Array.isArray(saved.answers) && saved.answers.length === total) {
+        saved.answers.forEach((chosen, qIdx) => {
+          const item = items[qIdx]
+          const buttons = item?.querySelectorAll('.quiz-opt')
+          const valid = Number.isInteger(chosen) && buttons && chosen >= 0 && chosen < buttons.length
+          answers[qIdx] = valid ? chosen : -1
+          if (valid) applyAnswer(qIdx, chosen)
+        })
+        if (answeredCount === total && score !== saved.score) {
+          score = Math.max(0, Math.min(total, saved.score))
+          renderScore(score)
+        }
+        if (savedEl) savedEl.hidden = false
+      } else {
+        renderScore(Math.max(0, Math.min(total, saved.score)))
+        if (savedEl) savedEl.hidden = false
+      }
+    }
+
+    items.forEach((item, qIdx) => {
+      const buttons = item.querySelectorAll('.quiz-opt')
       let answered = false
 
       buttons.forEach((btn) => {
@@ -83,24 +133,10 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
           if (answered) return
           answered = true
           const chosen = Number(btn.dataset.idx)
-          if (chosen === correct) {
-            btn.classList.add('is-correct')
-            score += 1
-          } else {
-            btn.classList.add('is-wrong')
-            if (buttons[correct]) buttons[correct].classList.add('is-correct')
-          }
-          buttons.forEach((b) => { b.disabled = true })
-          buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'))
-          if (explanation) explanation.hidden = false
-          if (scoreEl) {
-            scoreEl.textContent = isEn
-              ? `Score: ${score} / ${total}`
-              : `النتيجة: ${score} / ${total}`
-          }
-          answeredCount += 1
+          answers[qIdx] = chosen
+          applyAnswer(qIdx, chosen)
           if (answeredCount === total) {
-            if (lessonId) setQuizScore(lessonId, score, total)
+            if (lessonId) setQuizScore(lessonId, score, total, undefined, Date.now(), answers)
             if (savedEl) savedEl.hidden = false
             document.dispatchEvent(new CustomEvent('quiz-finished', {
               detail: { lessonId, score, total }
@@ -109,6 +145,8 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
         })
       })
     })
+
+    hydrate()
   }
 
   const initAll = () => document.querySelectorAll('.quiz-card').forEach(initQuiz)
@@ -171,6 +209,7 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     gap: 0.5rem;
   }
   .quiz-opt {
+    min-height: 44px;
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--border-strong);
     border-radius: 8px;
@@ -214,9 +253,6 @@ const heading = title || (isEn ? 'Interactive Practice Quiz' : 'اختبار ت�
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--success-deep);
-  }
-  @media (max-width: 768px) {
-    .quiz-opt { min-height: 44px; }
   }
   @media (max-width: 480px) {
     .quiz-card { padding: 1.25rem; margin: 1.125rem 0; }

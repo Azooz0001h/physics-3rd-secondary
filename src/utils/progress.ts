@@ -5,6 +5,7 @@ export interface QuizResult {
   score: number
   total: number
   at: number
+  answers?: number[]
 }
 
 export interface LessonProgress {
@@ -44,7 +45,14 @@ function normalizeProgress(raw: unknown): ProgressMap {
         typeof candidate.total === 'number' && Number.isFinite(candidate.total) &&
         typeof candidate.at === 'number' && Number.isFinite(candidate.at)
       ) {
-        quiz = { score: candidate.score, total: candidate.total, at: candidate.at }
+        const answers = Array.isArray(candidate.answers) &&
+          candidate.answers.length === candidate.total &&
+          candidate.answers.every((a) => typeof a === 'number' && Number.isFinite(a))
+          ? (candidate.answers as number[]).slice()
+          : undefined
+        quiz = answers
+          ? { score: candidate.score, total: candidate.total, at: candidate.at, answers }
+          : { score: candidate.score, total: candidate.total, at: candidate.at }
       }
     }
     out[lessonId] = { completed, quiz }
@@ -92,14 +100,17 @@ export function setQuizScore(
   score: number,
   total: number,
   storage?: ProgressStorage,
-  at: number = Date.now()
+  at: number = Date.now(),
+  answers?: number[]
 ): ProgressMap {
   const progress = readProgress(storage)
   if (!lessonId) return progress
   const previous = progress[lessonId]
+  const quiz: QuizResult = { score, total, at }
+  if (Array.isArray(answers) && answers.length === total) quiz.answers = answers.slice()
   progress[lessonId] = {
     completed: previous?.completed ?? false,
-    quiz: { score, total, at }
+    quiz
   }
   writeProgress(progress, storage)
   return progress

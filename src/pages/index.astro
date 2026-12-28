@@ -17,7 +17,7 @@ const chapterOf = (num: number) => (num <= 3 ? 1 : num <= 6 ? 2 : num <= 9 ? 3 :
   <section class="curriculum-overview" data-lessons={lessonSlugs}>
     <header class="hero">
       <HeroBackdrop />
-      <h2>📚 فيزياء ٣ ثانوي</h2>
+      <h1>📚 فيزياء ٣ ثانوي</h1>
       <p class="intro">منهج الفيزياء للثانوية العامة المصرية — شرح تفاعلي بالعربي والإنجليزي</p>
       <p data-hero-greeting class="hero-greeting"></p>
 
@@ -207,6 +207,8 @@ const chapterOf = (num: number) => (num <= 3 ? 1 : num <= 6 ? 2 : num <= 9 ? 3 :
   .hero-feedback-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-height: 44px;
     gap: 0.375rem;
     margin-top: var(--space-2);
     padding: var(--space-1) var(--space-2);
@@ -224,6 +226,8 @@ const chapterOf = (num: number) => (num <= 3 ? 1 : num <= 6 ? 2 : num <= 9 ? 3 :
   .hero-resume-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-height: 44px;
     gap: 0.375rem;
     margin-top: var(--space-2);
     margin-inline-start: var(--space-1);
@@ -248,10 +252,6 @@ const chapterOf = (num: number) => (num <= 3 ? 1 : num <= 6 ? 2 : num <= 9 ? 3 :
     font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
-  }
-  @media (max-width: 768px) {
-    .hero-feedback-btn { min-height: 44px; }
-    .hero-resume-btn { min-height: 44px; }
   }
   @media (max-width: 480px) {
     .hero-greeting { font-size: var(--fs-1); }
